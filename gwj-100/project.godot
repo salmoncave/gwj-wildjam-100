@@ -25,9 +25,11 @@ folder_colors={
 "res://assets/": "purple",
 "res://assets/audio/": "purple",
 "res://autoload/": "red",
-"res://game_scenes/": "orange",
-"res://misc_scripts/": "blue",
-"res://resource/": "gray"
+"res://common/": "gray",
+"res://common/resource/": "gray",
+"res://gamescenes/": "orange",
+"res://planets/": "yellow",
+"res://player/": "teal"
 }
 
 [physics]
