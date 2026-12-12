@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://oqxc5rq18ydc"]
+
+[ext_resource type="Script" uid="uid://ddjpyxmhdylhq" path="res://gamescenes/gamescene_level_select/gamescene_level_select.gd" id="1_1vj7r"]
+
+[node name="GameSceneLevelSelect" type="Node" unique_id=2100471291]
+script = ExtResource("1_1vj7r")
+metadata/_custom_type_script = "uid://ll1q27wkrjml"

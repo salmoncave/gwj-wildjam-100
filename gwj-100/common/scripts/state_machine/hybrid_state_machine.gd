@@ -1,0 +1,53 @@
+class_name HybridStateMachine extends Node
+
+enum States {
+	MAIN_MENU,
+	FIGHT,
+	LEVEL_SELECT,
+}
+
+@export var initial_state: States
+
+var current_state: States
+var current_game_scene: GameScene
+
+@onready var game_scene_fight: InstancePlaceholder = %GameSceneFight
+@onready var game_scene_level_select: InstancePlaceholder = %GameSceneLevelSelect
+@onready var game_scene_main_menu: InstancePlaceholder = %GameSceneMainMenu
+
+func _ready() -> void:
+	if initial_state:
+		change_state(initial_state)
+
+func change_state(new_state: States) -> void:
+	if current_state:
+		exit_state()
+	
+	#spawn loading screen here
+	#change music here
+	
+	enter_state(new_state)
+
+func enter_state(state: States) -> void:
+	var game_scene := _match_state_to_instance(state).create_instance() as GameScene
+	game_scene.enter()
+
+func exit_state() -> void:
+	if current_game_scene:
+		current_game_scene.exit()
+		current_game_scene.queue_free()
+		
+		current_game_scene = null
+
+func _match_state_to_instance(state: States) -> InstancePlaceholder:
+	var placeholder: InstancePlaceholder
+	
+	match state:
+		States.MAIN_MENU:
+			placeholder = game_scene_main_menu
+		States.FIGHT:
+			placeholder = game_scene_fight
+		States.LEVEL_SELECT:
+			placeholder = game_scene_level_select
+	
+	return placeholder
