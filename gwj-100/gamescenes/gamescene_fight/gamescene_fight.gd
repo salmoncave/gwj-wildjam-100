@@ -1,0 +1,1 @@
+class_name GameSceneFight extends GameScene

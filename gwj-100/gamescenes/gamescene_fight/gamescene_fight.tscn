@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cuyo17tna7bf0"]
+
+[ext_resource type="Script" uid="uid://b7dogev24edv2" path="res://gamescenes/gamescene_fight/gamescene_fight.gd" id="1_2fe6p"]
+[ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="2_2fe6p"]
+[ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="2_acnla"]
+[ext_resource type="Script" uid="uid://csvb76gxec81m" path="res://player/player_pivot.gd" id="3_lb0j7"]
+[ext_resource type="PackedScene" uid="uid://b7drfti4glr07" path="res://player/player.tscn" id="5_2fe6p"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2fe6p"]
+panorama = ExtResource("2_2fe6p")
+
+[sub_resource type="Sky" id="Sky_g2swk"]
+sky_material = SubResource("PanoramaSkyMaterial_2fe6p")
+
+[sub_resource type="Environment" id="Environment_8reic"]
+background_mode = 2
+sky = SubResource("Sky_g2swk")
+
+[node name="GameSceneFight" type="Node" unique_id=139172880]
+script = ExtResource("1_2fe6p")
+metadata/_custom_type_script = "uid://ll1q27wkrjml"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=505594061]
+environment = SubResource("Environment_8reic")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1381143418]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="FightSceneRoot" type="Node3D" parent="." unique_id=1467436448]
+
+[node name="Planet" parent="FightSceneRoot" unique_id=146446565 instance=ExtResource("2_acnla")]
+
+[node name="PlayerPivot" type="Marker3D" parent="FightSceneRoot" unique_id=868070176]
+script = ExtResource("3_lb0j7")
+pivot_dist_meters = 75.0
+_speed_rotation_degrees = 100.0
+metadata/_custom_type_script = "uid://csvb76gxec81m"
+
+[node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 instance=ExtResource("5_2fe6p")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="FightSceneRoot/PlayerPivot/Player" unique_id=912504453]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 2.25, 0)
+current = true

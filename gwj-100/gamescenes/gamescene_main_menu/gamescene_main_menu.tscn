@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ccnnswx8wsc0g"]
+
+[ext_resource type="Script" uid="uid://ckmfsn75iriyd" path="res://gamescenes/gamescene_main_menu/gamescene_main_menu.gd" id="1_hp7m8"]
+
+[node name="GameSceneMainMenu" type="Node" unique_id=784028767]
+script = ExtResource("1_hp7m8")
+metadata/_custom_type_script = "uid://ll1q27wkrjml"

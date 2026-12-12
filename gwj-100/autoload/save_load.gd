@@ -5,6 +5,7 @@ const USER_SAVE_FILE_PATH: String = "user://savedata/"
 ##Const used for _ data path 
 const _DATA_PATH : String = "_data.tres"
 
+@warning_ignore_start("unused_private_class_variable")
 ##Resouce is how we save
 var _current_resource : Resource = Resource.new()
 

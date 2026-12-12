@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://djrhh2xl030l4"]
-
-[ext_resource type="Script" uid="uid://duf0t12w3341s" path="res://planets/planet.gd" id="1_xgwrp"]
-
-[node name="Planet" type="Node3D" unique_id=146446565]
-script = ExtResource("1_xgwrp")
-metadata/_custom_type_script = "uid://duf0t12w3341s"

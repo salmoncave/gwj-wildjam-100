@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://djrhh2xl030l4"]
+
+[ext_resource type="Script" uid="uid://duf0t12w3341s" path="res://planets/planet.gd" id="1_m3n46"]
+[ext_resource type="Texture2D" uid="uid://c0uq712j1kkuk" path="res://assets/textures/planet/earth_texture.jpg" id="2_c48uv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgwrp"]
+shading_mode = 0
+albedo_texture = ExtResource("2_c48uv")
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_rkbax"]
+material = SubResource("StandardMaterial3D_xgwrp")
+radius = 25.0
+height = 50.0
+
+[sub_resource type="Animation" id="Animation_c48uv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_m3n46"]
+resource_name = "revolve"
+length = 60.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c48uv"]
+_data = {
+&"RESET": SubResource("Animation_c48uv"),
+&"revolve": SubResource("Animation_m3n46")
+}
+
+[node name="PlanetBase" type="Node3D" unique_id=146446565]
+script = ExtResource("1_m3n46")
+metadata/_custom_type_script = "uid://duf0t12w3341s"
+
+[node name="PlanetMesh" type="MeshInstance3D" parent="." unique_id=734624253]
+unique_name_in_owner = true
+mesh = SubResource("SphereMesh_rkbax")
+
+[node name="RevolutionAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1641438902]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_c48uv")
+autoplay = &"revolve"

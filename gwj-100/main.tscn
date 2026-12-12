@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://cg30gkegu2brr"]
 
 [ext_resource type="Script" uid="uid://ufkli8i8ggud" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cw0yikhmppunr" path="res://common/scripts/scene_manager.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cuyo17tna7bf0" path="res://gamescenes/gamescene_fight/gamescene_fight.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://ccnnswx8wsc0g" path="res://gamescenes/gamescene_main_menu/gamescene_main_menu.tscn" id="4_lquwl"]
 
 [node name="Main" type="Node" unique_id=2085196400]
 script = ExtResource("1_ig7tw")
+
+[node name="SceneManager" type="Node" parent="." unique_id=723817751 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_0xm2m")
+initial_state = NodePath("GameSceneFight")
+metadata/_custom_type_script = "uid://cw0yikhmppunr"
+
+[node name="GameSceneFight" parent="SceneManager" unique_id=139172880 instance=ExtResource("3_1bvp3")]
+
+[node name="GameSceneMainMenu" parent="SceneManager" unique_id=784028767 instance=ExtResource("4_lquwl")]
