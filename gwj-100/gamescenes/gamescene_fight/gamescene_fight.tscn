@@ -40,7 +40,3 @@ metadata/_custom_type_script = "uid://csvb76gxec81m"
 [node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 instance=ExtResource("5_2fe6p")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 0)
-
-[node name="Camera3D" type="Camera3D" parent="FightSceneRoot/PlayerPivot/Player" unique_id=912504453]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 2.25, 0)
-current = true
