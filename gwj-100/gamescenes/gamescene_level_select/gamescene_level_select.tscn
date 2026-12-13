@@ -72,12 +72,14 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=472666150]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 24
+alignment = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Control/MarginContainer/VBoxContainer" unique_id=2127286536]
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 2
 focus_mode = 2
 theme_override_font_sizes/normal_font_size = 64
 bbcode_enabled = true
@@ -87,41 +89,50 @@ autowrap_mode = 0
 selection_enabled = true
 
 [node name="MercuryButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1018982196 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Mercury"
 packed_game_scene = ExtResource("12_wgr11")
 
 [node name="MarsButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1311087513 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Mars"
 packed_game_scene = ExtResource("10_m5d4m")
 
 [node name="VenusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1746252852 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Venus"
 packed_game_scene = ExtResource("11_8yae7")
 
 [node name="EarthButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1729700687 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
 layout_mode = 2
 packed_game_scene = ExtResource("13_k858j")
 
 [node name="NeptuneButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1264545456 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Neptune"
 packed_game_scene = ExtResource("7_e8u33")
 
 [node name="UranusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=513083977 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Uranus"
 packed_game_scene = ExtResource("6_qk8qi")
 
 [node name="SaturnButton" parent="Control/MarginContainer/VBoxContainer" unique_id=452574343 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Saturn"
 packed_game_scene = ExtResource("8_vpshu")
 
 [node name="JupiterButton" parent="Control/MarginContainer/VBoxContainer" unique_id=254269634 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
 layout_mode = 2
+disabled = true
 text = "Jupiter"
 packed_game_scene = ExtResource("9_hy31s")
 
@@ -129,6 +140,5 @@ packed_game_scene = ExtResource("9_hy31s")
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 10
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 36
 text = "Back"

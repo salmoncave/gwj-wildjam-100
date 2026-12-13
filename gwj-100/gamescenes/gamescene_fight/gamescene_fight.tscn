@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="2_acnla"]
 [ext_resource type="Script" uid="uid://csvb76gxec81m" path="res://player/player_pivot.gd" id="3_lb0j7"]
 [ext_resource type="PackedScene" uid="uid://b7drfti4glr07" path="res://player/player.tscn" id="5_2fe6p"]
+[ext_resource type="Script" uid="uid://dxcgpeaoavxkp" path="res://player/camera_3d.gd" id="6_g2swk"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2fe6p"]
 panorama = ExtResource("2_2fe6p")
@@ -15,6 +16,9 @@ sky_material = SubResource("PanoramaSkyMaterial_2fe6p")
 [sub_resource type="Environment" id="Environment_8reic"]
 background_mode = 2
 sky = SubResource("Sky_g2swk")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2swk"]
+size = Vector3(1, 10, 10)
 
 [node name="GameSceneFight" type="Node" unique_id=139172880]
 script = ExtResource("1_2fe6p")
@@ -34,9 +38,31 @@ shadow_enabled = true
 [node name="PlayerPivot" type="Marker3D" parent="FightSceneRoot" unique_id=868070176]
 script = ExtResource("3_lb0j7")
 pivot_dist_meters = 75.0
-_speed_rotation_degrees = 100.0
+_speed_rotation_degrees = 50.0
+z_clamp_degrees_up = 30.0
+z_clamp_degrees_down = -30.0
 metadata/_custom_type_script = "uid://csvb76gxec81m"
 
-[node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 instance=ExtResource("5_2fe6p")]
+[node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 node_paths=PackedStringArray("look_at_target") instance=ExtResource("5_2fe6p")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 0)
+look_at_target = NodePath("../../Planet")
+move_speed = 30.0
+z_clamp_lr_meters = 7.5
+y_clamp_ud_meters = 7.5
+
+[node name="PlayerCamera" type="Camera3D" parent="FightSceneRoot/PlayerPivot/Player" unique_id=1585931909 node_paths=PackedStringArray("follow_node")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 0, 0)
+script = ExtResource("6_g2swk")
+follow_node = NodePath("../../../Planet")
+metadata/_custom_type_script = "uid://dxcgpeaoavxkp"
+
+[node name="PlayerMoveArea3D" type="Area3D" parent="FightSceneRoot/PlayerPivot" unique_id=1861900055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FightSceneRoot/PlayerPivot/PlayerMoveArea3D" unique_id=619707090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2119751, 0, 0)
+shape = SubResource("BoxShape3D_g2swk")
+
+[connection signal="area_entered" from="FightSceneRoot/PlayerPivot/PlayerMoveArea3D" to="FightSceneRoot/PlayerPivot" method="_on_player_move_area_3d_area_entered"]
+[connection signal="area_exited" from="FightSceneRoot/PlayerPivot/PlayerMoveArea3D" to="FightSceneRoot/PlayerPivot" method="_on_player_move_area_3d_area_exited"]

@@ -6,14 +6,29 @@ signal game_scene_selected(game_scene: PackedScene)
 
 @export var packed_game_scene: PackedScene
 
+var default_font_size: int
+var hover_font_size: int
+var click_font_size: int
+
+func _ready() -> void:
+	default_font_size = theme.get_font_size("font_size", "Button")
+	
+	hover_font_size = snappedi(default_font_size * 1.2, 8)
+	click_font_size = snappedi(hover_font_size * 1.2, 8)
 
 func _on_mouse_entered() -> void:
-	pass # Replace with function body.
-
+	if not disabled:
+		add_theme_font_size_override("font_size", hover_font_size)
 
 func _on_mouse_exited() -> void:
-	pass # Replace with function body.
-
+	if not disabled:
+		remove_theme_font_size_override("font_size")
 
 func _on_pressed() -> void:
 	game_scene_selected.emit(packed_game_scene)
+
+func _on_button_down() -> void:
+	add_theme_font_size_override("font_size", click_font_size)
+
+func _on_button_up() -> void:
+	remove_theme_font_size_override("font_size")

@@ -11,9 +11,15 @@ class_name PlayerPivot extends Marker3D
 
 @export var _speed_rotation_degrees: float = 5.0
 
+@export var z_clamp_degrees_movement := 90.0 
+
+@export_range(0.0, 90.0, 1.0) var z_clamp_degrees_up := 45.0
+@export_range(-90.0, 0.0, 1.0) var z_clamp_degrees_down := -45.0
+
 @onready var player: Player = %Player
 
 var _in_editor = Engine.is_editor_hint()
+var _player_in_move_area: bool = false
 
 func _ready() -> void:
 	#if not Engine.is_editor_hint():
@@ -21,14 +27,29 @@ func _ready() -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	if _in_editor:
+	if _in_editor or _player_in_move_area:
 		return
 	
 	var input_rot_y := Input.get_axis("left", "right")
 	var input_rot_z := Input.get_axis("down", "up")
+
+	rotation_degrees.y = wrapf(
+		rotation_degrees.y + _speed_rotation_degrees * input_rot_y * delta, 0.0, 360.0
+		)
 	
-	rotation_degrees.y += _speed_rotation_degrees * input_rot_y * delta
-	rotation_degrees.z += _speed_rotation_degrees * input_rot_z * delta
+	rotation_degrees.z = clampf(
+		rotation_degrees.z + _speed_rotation_degrees * input_rot_z * delta,
+		z_clamp_degrees_down, z_clamp_degrees_up
+		)
+	
 
 func _adjust_player_distance(new_dist_meters) -> void:
 	player.position.x = new_dist_meters
+
+func _on_player_move_area_3d_area_entered(area: Area3D) -> void:
+	if area.owner is Player:
+		_player_in_move_area = true
+
+func _on_player_move_area_3d_area_exited(area: Area3D) -> void:
+	if area.owner is Player:
+		_player_in_move_area = false

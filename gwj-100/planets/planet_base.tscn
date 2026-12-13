@@ -62,4 +62,3 @@ mesh = SubResource("SphereMesh_rkbax")
 [node name="RevolutionAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1641438902]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_c48uv")
-autoplay = &"revolve"
