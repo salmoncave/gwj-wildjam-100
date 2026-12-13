@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b3mm6guvsxgu4"]
+
+[ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_125al"]
+
+[node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_125al")]

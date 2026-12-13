@@ -1,7 +1,117 @@
 [gd_scene format=3 uid="uid://oqxc5rq18ydc"]
 
 [ext_resource type="Script" uid="uid://ddjpyxmhdylhq" path="res://gamescenes/gamescene_level_select/gamescene_level_select.gd" id="1_1vj7r"]
+[ext_resource type="Theme" uid="uid://c437kj2wq2md8" path="res://assets/themes/level_select_theme.tres" id="2_5qjyx"]
+[ext_resource type="Texture2D" uid="uid://be2diac1l2q51" path="res://assets/textures/paper_background_texture.jpg" id="2_tmxhl"]
+[ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="3_w2ho7"]
+[ext_resource type="PackedScene" uid="uid://cm1n3b2lmyyq" path="res://gamescenes/gamescene_level_select/level_select_button.tscn" id="5_6dd01"]
 
 [node name="GameSceneLevelSelect" type="Node" unique_id=2100471291]
 script = ExtResource("1_1vj7r")
 metadata/_custom_type_script = "uid://ll1q27wkrjml"
+
+[node name="Control" type="Control" parent="." unique_id=1288557562]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_5qjyx")
+
+[node name="TextureRect2" type="TextureRect" parent="Control" unique_id=83363167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -384.0
+offset_top = -316.0
+offset_right = 384.0
+offset_bottom = 316.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_w2ho7")
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=232649159]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -390.0
+offset_top = -259.5
+offset_right = 390.0
+offset_bottom = 259.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_rotation = 1.5707964
+texture = ExtResource("2_tmxhl")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=531567294]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=472666150]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/MarginContainer/VBoxContainer" unique_id=2127286536]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "Hit List:"
+fit_content = true
+autowrap_mode = 0
+selection_enabled = true
+
+[node name="UranusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=513083977 instance=ExtResource("5_6dd01")]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Uranus"
+
+[node name="NeptuneButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1264545456 instance=ExtResource("5_6dd01")]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Neptune"
+
+[node name="SaturnButton" parent="Control/MarginContainer/VBoxContainer" unique_id=452574343 instance=ExtResource("5_6dd01")]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Saturn"
+
+[node name="JupiterButton" parent="Control/MarginContainer/VBoxContainer" unique_id=254269634 instance=ExtResource("5_6dd01")]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Jupiter"
+
+[node name="MarsButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1311087513 instance=ExtResource("5_6dd01")]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Mars"
+
+[node name="VenusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1746252852 instance=ExtResource("5_6dd01")]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Venus"
+
+[node name="MercuryButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1018982196 instance=ExtResource("5_6dd01")]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Mercury"
+
+[node name="EarthButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1729700687 instance=ExtResource("5_6dd01")]
+layout_mode = 2
+size_flags_vertical = 3

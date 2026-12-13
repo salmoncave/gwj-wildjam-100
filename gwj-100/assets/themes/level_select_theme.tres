@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://c437kj2wq2md8"]
+
+[ext_resource type="FontFile" uid="uid://dhoyaogxkaflc" path="res://assets/fonts/Crunchyfont.otf" id="1_qct0w"]
+
+[resource]
+default_font = ExtResource("1_qct0w")
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
+RichTextLabel/font_sizes/normal_font_size = 48
