@@ -13,19 +13,6 @@ texture_filter = 0
 [sub_resource type="SphereMesh" id="SphereMesh_i2p60"]
 material = SubResource("StandardMaterial3D_cminf")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_rkbax"]
-size = Vector2(1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
-transparency = 1
-shading_mode = 0
-albedo_texture = ExtResource("3_g1dw6")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjkh3"]
-transparency = 1
-shading_mode = 0
-albedo_texture = ExtResource("4_yw30f")
-
 [sub_resource type="Animation" id="Animation_g1dw6"]
 length = 0.001
 tracks/0/type = "value"
@@ -65,6 +52,19 @@ _data = {
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i2p60"]
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_rkbax"]
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("3_g1dw6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjkh3"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("4_yw30f")
+
 [node name="Player" type="Node3D" unique_id=27876232]
 script = ExtResource("1_oul6g")
 metadata/_custom_type_script = "uid://duf0t12w3341s"
@@ -73,16 +73,6 @@ metadata/_custom_type_script = "uid://duf0t12w3341s"
 unique_name_in_owner = true
 mesh = SubResource("SphereMesh_i2p60")
 
-[node name="LeftArmMesh" type="MeshInstance3D" parent="PlayerMesh" unique_id=1169408]
-transform = Transform3D(-1, -8.742278e-08, -4.371139e-08, 4.371139e-08, 1.9106855e-15, -1, 8.742278e-08, -1, 1.9106855e-15, 0.7, 0.25, -3.059797e-08)
-mesh = SubResource("PlaneMesh_rkbax")
-surface_material_override/0 = SubResource("StandardMaterial3D_rkbax")
-
-[node name="RightArmMesh" type="MeshInstance3D" parent="PlayerMesh" unique_id=1872514501]
-transform = Transform3D(-1, -8.742278e-08, -4.371139e-08, 4.371139e-08, 1.9106855e-15, -1, 8.742278e-08, -1, 1.9106855e-15, -0.7, 0.25, 3.059797e-08)
-mesh = SubResource("PlaneMesh_rkbax")
-surface_material_override/0 = SubResource("StandardMaterial3D_qjkh3")
-
 [node name="RevolutionAnimationPlayer" type="AnimationPlayer" parent="." unique_id=862307712]
 libraries/ = SubResource("AnimationLibrary_g1dw6")
 
@@ -90,3 +80,13 @@ libraries/ = SubResource("AnimationLibrary_g1dw6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MovementDetectionArea3D" unique_id=1800625034]
 shape = SubResource("SphereShape3D_i2p60")
+
+[node name="LeftArmMesh" type="MeshInstance3D" parent="." unique_id=1169408]
+transform = Transform3D(1.3113416e-07, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, 1.3113416e-07, -5.7320566e-15, 0, 0.25, 0.7)
+mesh = SubResource("PlaneMesh_rkbax")
+surface_material_override/0 = SubResource("StandardMaterial3D_rkbax")
+
+[node name="RightArmMesh" type="MeshInstance3D" parent="." unique_id=1872514501]
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, -1, -1, -4.371139e-08, -4.371139e-08, 0, 0.25, -0.7)
+mesh = SubResource("PlaneMesh_rkbax")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjkh3")

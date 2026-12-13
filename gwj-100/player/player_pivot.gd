@@ -27,21 +27,21 @@ func _ready() -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	if _in_editor or _player_in_move_area:
+	if _in_editor:
 		return
 	
 	var input_rot_y := Input.get_axis("left", "right")
-	var input_rot_z := Input.get_axis("down", "up")
+	#var input_rot_z := Input.get_axis("down", "up")
 
 	rotation_degrees.y = wrapf(
 		rotation_degrees.y + _speed_rotation_degrees * input_rot_y * delta, 0.0, 360.0
 		)
 	
-	rotation_degrees.z = clampf(
-		rotation_degrees.z + _speed_rotation_degrees * input_rot_z * delta,
-		z_clamp_degrees_down, z_clamp_degrees_up
-		)
-	
+	#rotation_degrees.z = clampf(
+		#rotation_degrees.z + _speed_rotation_degrees * input_rot_z * delta,
+		#z_clamp_degrees_down, z_clamp_degrees_up
+		#)
+	#
 
 func _adjust_player_distance(new_dist_meters) -> void:
 	player.position.x = new_dist_meters
