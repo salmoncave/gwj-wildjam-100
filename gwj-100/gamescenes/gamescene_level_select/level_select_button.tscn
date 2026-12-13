@@ -3,16 +3,6 @@
 [ext_resource type="Script" uid="uid://buie5w0k56uan" path="res://gamescenes/gamescene_level_select/level_select_button.gd" id="1_4f362"]
 [ext_resource type="Theme" uid="uid://c437kj2wq2md8" path="res://assets/themes/level_select_theme.tres" id="1_gjs78"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gjs78"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uoxtp"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6k7nv"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hdby5"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ateda"]
-
 [node name="LevelSelectButton" type="Button" unique_id=513083977]
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,13 +10,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_gjs78")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxEmpty_gjs78")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_uoxtp")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_6k7nv")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_hdby5")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_ateda")
 text = "Earth"
 script = ExtResource("1_4f362")
 

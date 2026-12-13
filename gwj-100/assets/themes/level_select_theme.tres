@@ -2,7 +2,24 @@
 
 [ext_resource type="FontFile" uid="uid://dhoyaogxkaflc" path="res://assets/fonts/Crunchyfont.otf" id="1_qct0w"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kn3ie"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_47cuf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5bw3v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nhoir"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2qg3j"]
+
 [resource]
 default_font = ExtResource("1_qct0w")
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/font_sizes/font_size = 48
+Button/styles/disabled = SubResource("StyleBoxEmpty_kn3ie")
+Button/styles/focus = SubResource("StyleBoxEmpty_47cuf")
+Button/styles/hover = SubResource("StyleBoxEmpty_5bw3v")
+Button/styles/normal = SubResource("StyleBoxEmpty_nhoir")
+Button/styles/pressed = SubResource("StyleBoxEmpty_2qg3j")
 RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
 RichTextLabel/font_sizes/normal_font_size = 48
