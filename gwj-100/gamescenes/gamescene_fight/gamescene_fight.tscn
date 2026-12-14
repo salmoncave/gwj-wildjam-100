@@ -3,10 +3,16 @@
 [ext_resource type="Script" uid="uid://b7dogev24edv2" path="res://gamescenes/gamescene_fight/gamescene_fight.gd" id="1_2fe6p"]
 [ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="2_2fe6p"]
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="2_acnla"]
+[ext_resource type="Script" uid="uid://lrju7e6jclh3" path="res://common/resources/planet_data/planet_data.gd" id="2_jel1d"]
 [ext_resource type="Script" uid="uid://csvb76gxec81m" path="res://player/player_pivot.gd" id="3_lb0j7"]
 [ext_resource type="PackedScene" uid="uid://b7drfti4glr07" path="res://player/player.tscn" id="5_2fe6p"]
 [ext_resource type="Script" uid="uid://dxcgpeaoavxkp" path="res://player/camera_3d.gd" id="6_g2swk"]
 [ext_resource type="Script" uid="uid://bxekli8wejspa" path="res://gamescenes/gamescene_fight/test_node.gd" id="7_8reic"]
+
+[sub_resource type="Resource" id="Resource_jel1d"]
+script = ExtResource("2_jel1d")
+num_sections = 12
+metadata/_custom_type_script = "uid://lrju7e6jclh3"
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2fe6p"]
 panorama = ExtResource("2_2fe6p")
@@ -53,6 +59,7 @@ height = 30.0
 
 [node name="GameSceneFight" type="Node" unique_id=139172880]
 script = ExtResource("1_2fe6p")
+planet_data = SubResource("Resource_jel1d")
 metadata/_custom_type_script = "uid://ll1q27wkrjml"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=505594061]
@@ -67,9 +74,10 @@ shadow_enabled = true
 [node name="Planet" parent="FightSceneRoot" unique_id=146446565 instance=ExtResource("2_acnla")]
 
 [node name="PlayerPivot" type="Marker3D" parent="FightSceneRoot" unique_id=868070176]
+unique_name_in_owner = true
 script = ExtResource("3_lb0j7")
 pivot_dist_meters = 50.0
-_speed_rotation_degrees = 20.0
+_speed_rotation_degrees = 40.0
 metadata/_custom_type_script = "uid://csvb76gxec81m"
 
 [node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 node_paths=PackedStringArray("look_at_target") instance=ExtResource("5_2fe6p")]
