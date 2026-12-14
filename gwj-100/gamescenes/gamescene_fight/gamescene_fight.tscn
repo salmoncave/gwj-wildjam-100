@@ -46,6 +46,11 @@ _surfaces = [{
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_8reic"]
+top_radius = 50.0
+bottom_radius = 50.0
+height = 30.0
+
 [node name="GameSceneFight" type="Node" unique_id=139172880]
 script = ExtResource("1_2fe6p")
 metadata/_custom_type_script = "uid://ll1q27wkrjml"
@@ -81,6 +86,7 @@ follow_node = NodePath("../../../Planet")
 metadata/_custom_type_script = "uid://dxcgpeaoavxkp"
 
 [node name="SamplePivotGroup" type="Node3D" parent="FightSceneRoot" unique_id=445049385]
+visible = false
 script = ExtResource("7_8reic")
 curve = SubResource("Curve_8reic")
 
@@ -97,10 +103,10 @@ mesh = SubResource("ArrayMesh_g2swk")
 surface_material_override/0 = SubResource("StandardMaterial3D_8reic")
 
 [node name="Marker3D2" type="Marker3D" parent="FightSceneRoot/SamplePivotGroup" unique_id=844261209]
-transform = Transform3D(0.819152, 0, -0.5735764, 0, 1, 0, 0.5735764, 0, 0.819152, 0, 5, 0)
+transform = Transform3D(0.819152, 0, -0.5735764, 0, 1, 0, 0.5735764, 0, 0.819152, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FightSceneRoot/SamplePivotGroup/Marker3D2" unique_id=1202199835]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 5, 0)
 mesh = SubResource("SphereMesh_i2p60")
 surface_material_override/0 = SubResource("StandardMaterial3D_g2swk")
 
@@ -155,3 +161,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_g2swk")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FightSceneRoot/SamplePivotGroup/Marker3D6/MeshInstance3D" unique_id=787029256]
 mesh = SubResource("ArrayMesh_g2swk")
 surface_material_override/0 = SubResource("StandardMaterial3D_8reic")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FightSceneRoot/SamplePivotGroup" unique_id=2139516362]
+mesh = SubResource("CylinderMesh_8reic")

@@ -16,3 +16,6 @@ func _physics_process(delta: float) -> void:
 	var input_ud := Input.get_axis("down", "up")
 	
 	position.y = clampf(position.y + (input_ud * move_speed * delta), -y_clamp_ud_meters, y_clamp_ud_meters)
+
+func take_damage(damage: float) -> void:
+	pass
