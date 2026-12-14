@@ -1,13 +1,17 @@
 class_name ProjectileSpawner extends Node3D
 
 var x_pattern = preload("res://planets/projectiles/projectile_patterns/x_pattern.tscn")
-var PROJECTILE = preload("uid://c74up3tr88dbe")
 
-enum PATTERN {Straight, Spin, Wave, X}
+
+enum PATTERN {Straight, Spin, CurvePattern, X}
 
 @export var curve: Curve
 @export var set_pattern: PATTERN
 @onready var timer: Timer = $Timer
+
+@onready var projectile: InstancePlaceholder = %Projectile
+@onready var projectile_marker: Marker3D = $ProjectileMarker
+@onready var pivot_pattern_template: PivotPatternTemplate = $PatternMarker/PivotPatternTemplate
 
 var pattern_spawned = false
 
@@ -20,14 +24,8 @@ func _physics_process(delta: float) -> void:
 func spawn_pattern(delta) -> void:
 	pattern_spawned = true
 	
-	if set_pattern == PATTERN.Wave:
-		for point in range(curve.point_count):
-			var new_wave = PROJECTILE.instantiate()
-			$Marker3D.add_child(new_wave)
-			var wave_point = $Marker3D.get_child(point)
-			wave_point.speed = 60 * delta
-			wave_point.position.x = curve.get_point_position(point).x
-			wave_point.position.y = curve.get_point_position(point).y
+	if set_pattern == PATTERN.CurvePattern:
+		pivot_pattern_template._ready()
 			
 			
 	
@@ -36,7 +34,20 @@ func spawn_pattern(delta) -> void:
 		$Marker3D.add_child(new_pattern)
 		new_pattern.curve = curve
 		new_pattern.speed = 60 * delta
-
+	
+	if set_pattern == PATTERN.Spin:
+		var rotation_cap = 360.0
+		var projectile_count = 12
+		var offset_degrees = rotation_cap/projectile_count
+		for i in range(projectile_count):
+			var current_offset_degrees = offset_degrees * i
+			var normailized_dir: Vector2 = Vector2(sin(current_offset_degrees), cos(current_offset_degrees))
+			var new_projectile := projectile.create_instance() as Projectile
+			new_projectile.velocity = Vector3(normailized_dir.x, normailized_dir.y , 0) * (10 * delta)
+			new_projectile.position = Vector3(normailized_dir.x, normailized_dir.y, 0)
+			
+			
+			
 
 func _on_timer_timeout() -> void:
 	pattern_spawned = false
