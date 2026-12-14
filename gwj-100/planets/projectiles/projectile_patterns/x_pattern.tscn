@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cw23hgibwit6w"]
+
+[ext_resource type="Script" uid="uid://ccxuicyxmpwqt" path="res://planets/projectiles/projectile_patterns/x_pattern.gd" id="1_2d8dt"]
+[ext_resource type="PackedScene" uid="uid://c74up3tr88dbe" path="res://planets/projectiles/projectile.tscn" id="2_wq2tm"]
+
+[node name="XPattern" type="Node3D" unique_id=357605595]
+script = ExtResource("1_2d8dt")
+
+[node name="grouping" type="Node3D" parent="." unique_id=463937448]
+
+[node name="Projectile" parent="grouping" unique_id=519019635 instance=ExtResource("2_wq2tm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, 0)
+
+[node name="Projectile2" parent="grouping" unique_id=1496981446 instance=ExtResource("2_wq2tm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1, 0)
+
+[node name="Projectile3" parent="grouping" unique_id=1360607643 instance=ExtResource("2_wq2tm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 0)
+
+[node name="Projectile4" parent="grouping" unique_id=1043396715 instance=ExtResource("2_wq2tm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
+
+[node name="Projectile5" parent="grouping" unique_id=1445492664 instance=ExtResource("2_wq2tm")]

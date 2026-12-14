@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bp5oi42ydrmsf"]
+
+[ext_resource type="Script" uid="uid://bas56m63tqo4o" path="res://planets/projectiles/projectile_patterns/PivotPatternTemplate.gd" id="1_6y6pa"]
+
+[sub_resource type="Curve" id="Curve_rkmpu"]
+_limits = [-1.0, 1.0, 0.0, 180.0]
+_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(2, 1), 0.0, 0.0, 0, 0, Vector2(4, -1), 0.0, 0.0, 0, 0]
+point_count = 3
+metadata/_snap_enabled = true
+metadata/_snap_count = 2
+
+[node name="PivotPatternTemplate" type="Node3D" unique_id=613833017]
+script = ExtResource("1_6y6pa")
+pattern_curve = SubResource("Curve_rkmpu")
+
+[node name="Projectile" parent="." unique_id=519019635 instance_placeholder="res://planets/projectiles/projectile.tscn"]
+unique_name_in_owner = true
