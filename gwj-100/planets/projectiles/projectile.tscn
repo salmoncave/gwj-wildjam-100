@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://c74up3tr88dbe"]
+[gd_scene load_steps=7 format=4 uid="uid://c74up3tr88dbe"]
 
 [ext_resource type="Script" uid="uid://bx7p86dfmdhca" path="res://planets/projectiles/projectile.gd" id="1_owres"]
 
@@ -28,22 +28,23 @@ _surfaces = [{
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i7yku"]
 
-[node name="Projectile" type="Node3D" unique_id=519019635]
+[node name="Projectile" type="Node3D"]
 script = ExtResource("1_owres")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=174444232]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 unique_name_in_owner = true
 mesh = SubResource("SphereMesh_mc8wq")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=592634794]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D"]
 mesh = SubResource("ArrayMesh_nuqbg")
 
-[node name="Area3D" type="Area3D" parent="MeshInstance3D" unique_id=1201098377]
+[node name="Area3D" type="Area3D" parent="MeshInstance3D"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/Area3D" unique_id=1468627222]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/Area3D"]
 shape = SubResource("SphereShape3D_i7yku")
 
-[node name="Timer" type="Timer" parent="." unique_id=699004014]
+[node name="Timer" type="Timer" parent="."]
 one_shot = true
 
+[connection signal="area_entered" from="MeshInstance3D/Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
