@@ -11,7 +11,7 @@
 
 [sub_resource type="Resource" id="Resource_jel1d"]
 script = ExtResource("2_jel1d")
-num_sections = 12
+num_sections = 8
 metadata/_custom_type_script = "uid://lrju7e6jclh3"
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2fe6p"]

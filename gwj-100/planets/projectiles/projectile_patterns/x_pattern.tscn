@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cw23hgibwit6w"]
 
 [ext_resource type="Script" uid="uid://ccxuicyxmpwqt" path="res://planets/projectiles/projectile_patterns/x_pattern.gd" id="1_2d8dt"]
-[ext_resource type="PackedScene" uid="uid://c74up3tr88dbe" path="res://planets/projectiles/projectile.tscn" id="2_wq2tm"]
+[ext_resource type="PackedScene" uid="uid://c74up3tr88dbe" path="res://common/scenes/projectile.tscn" id="2_wq2tm"]
 
 [node name="XPattern" type="Node3D" unique_id=357605595]
 script = ExtResource("1_2d8dt")

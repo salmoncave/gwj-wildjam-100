@@ -42,7 +42,7 @@ func spawn_pattern(delta) -> void:
 		for i in range(projectile_count):
 			var current_offset_degrees = offset_degrees * i
 			var normailized_dir: Vector2 = Vector2(sin(current_offset_degrees), cos(current_offset_degrees))
-			var new_projectile := projectile.create_instance() as Projectile
+			var new_projectile := projectile.create_instance() as PlanetProjectile
 			new_projectile.velocity = Vector3(normailized_dir.x, normailized_dir.y , 0) * (10 * delta)
 			new_projectile.position = Vector3(normailized_dir.x, normailized_dir.y, 0)
 			

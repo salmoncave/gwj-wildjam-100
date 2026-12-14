@@ -35,8 +35,8 @@ func _physics_process(delta: float) -> void:
 	
 # Spawns projectiles using the placeholder
 # @Return a projectile
-func _spawn_projectile() -> Projectile:
-	var projectile := projectile_instance_placeholder.create_instance() as Projectile
+func _spawn_projectile() -> PlanetProjectile:
+	var projectile := projectile_instance_placeholder.create_instance() as PlanetProjectile
 	return projectile
 
 #Getter function that returns an array of points of our pattern curve

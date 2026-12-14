@@ -13,5 +13,5 @@ metadata/_snap_count = 2
 script = ExtResource("1_6y6pa")
 pattern_curve = SubResource("Curve_rkmpu")
 
-[node name="Projectile" parent="." unique_id=519019635 instance_placeholder="res://planets/projectiles/projectile.tscn"]
+[node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
 unique_name_in_owner = true

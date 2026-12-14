@@ -11,4 +11,4 @@ class_name PlanetData extends Resource
 @export var stagger_health: int = 100
 ##The number of sections that a planet gets sliced into, used to determine projectile
 ##spawn positioning and where to place weakpoints
-@export var num_sections: int = 4
+@export_range(2, 32, 2) var num_sections: int = 4
