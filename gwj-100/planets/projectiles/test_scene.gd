@@ -1,7 +1,5 @@
 extends Node3D
 
-
-@onready var projectile_spawner: ProjectileSpawner = $ProjectileSpawner
 @onready var camera_3d: Camera3D = $Camera3D
 @onready var camera_3d_2: Camera3D = $Camera3D2
 @onready var camera_3d_3: Camera3D = $Camera3D3
@@ -27,7 +25,6 @@ func _ready() -> void:
 	
 
 func _physics_process(delta: float) -> void:
-	projectile_spawner._physics_process(delta)
 	swap_camera()
 
 func swap_camera() -> void:	

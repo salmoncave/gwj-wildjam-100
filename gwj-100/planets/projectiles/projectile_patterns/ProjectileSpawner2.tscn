@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://uo71wkqhaokd"]
+
+[ext_resource type="Script" uid="uid://bdp1f74ljscjg" path="res://planets/projectiles/projectile_patterns/projectile_spawner_2.gd" id="1_4wd8s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7yku"]
+albedo_color = Color(0.97566444, 4.5724214e-06, 1.540184e-06, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mc8wq"]
+material = SubResource("StandardMaterial3D_i7yku")
+
+[node name="ProjectileSpawner2" type="Node3D" unique_id=1639172507]
+script = ExtResource("1_4wd8s")
+projectile_dir_change = 3.0
+projectile_count = 4
+projectile_dir_change_step = 2.984
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=145115966]
+mesh = SubResource("BoxMesh_mc8wq")
+
+[node name="ProjectilePivotPoint" parent="." unique_id=2017137349 instance_placeholder="res://planets/projectiles/projectile_pivot_point.tscn"]
+unique_name_in_owner = true
+projectile_dist_meters = 50.0
+speed = 250.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1334568474]
+
+[connection signal="timeout" from="Timer" to="." method="_spawn_timer_timeout"]
