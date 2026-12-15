@@ -4,7 +4,7 @@ class_name Projectile extends Node3D
 ## Variables for velocity, damage amount, lifetime timer, and mesh
 @export var velocity: Vector3
 @export var damage: float
-@onready var timer: Timer = $Timer
+@onready var lifetime: Timer = $Timer
 @onready var mesh_instance_3d: MeshInstance3D = %MeshInstance3D
 
 ## Projectile movement

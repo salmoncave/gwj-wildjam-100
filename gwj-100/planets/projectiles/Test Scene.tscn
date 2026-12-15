@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://befwltug4tabt"]
+
+[ext_resource type="Script" uid="uid://owhge44dcx5s" path="res://planets/projectiles/test_scene.gd" id="1_0js2k"]
+[ext_resource type="PackedScene" uid="uid://bcaqpdojg8114" path="res://planets/projectiles/projectile_spawner.tscn" id="2_tqgkc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7yku"]
+albedo_color = Color(9.62615e-08, 1.732707e-06, 0.89167774, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mc8wq"]
+material = SubResource("StandardMaterial3D_i7yku")
+
+[node name="TestScene" type="Node3D" unique_id=968337509]
+script = ExtResource("1_0js2k")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1476475521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.836908)
+current = true
+
+[node name="Camera3D2" type="Camera3D" parent="." unique_id=1863458080]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -22, 0, 0.004206836)
+
+[node name="Camera3D3" type="Camera3D" parent="." unique_id=791147788]
+transform = Transform3D(-0.61088574, -0.4068322, 0.6791953, 0.058830798, 0.83217674, 0.55138075, -0.78953, 0.37678823, -0.48443064, 10.997806, 8.00194, -6.160662)
+
+[node name="ProjectileSpawner" parent="." unique_id=2030029139 instance=ExtResource("2_tqgkc")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1306973955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.16309214)
+mesh = SubResource("BoxMesh_mc8wq")
+skeleton = NodePath("../Camera3D")
