@@ -16,9 +16,9 @@ enum PATTERN {Straight, Spin, CurvePattern, X}
 @export var projectile_pivot_meters: float
 
 @onready var timer: Timer = $Timer
-@onready var projectile: InstancePlaceholder = %Projectile
 @onready var projectile_marker: Marker3D = $ProjectileMarker
 @onready var pivot_pattern_template: PivotPatternTemplate = $PatternMarker/PivotPatternTemplate
+@onready var projectile_pivot_point: InstancePlaceholder = %ProjectilePivotPoint
 
 var pattern_spawned = false
 var theta: float = wrap(0.0, -2*PI, 2*PI)
@@ -69,15 +69,16 @@ func spawn_projectile(angle) -> void:
 	
 	theta = angle + projectile_dir_change
 	for i in range(projectile_count):
-		var active_projectile := projectile.create_instance() as PlanetProjectile
+		
+		var active_projectile := projectile_pivot_point.create_instance() as ProjectilePivotPoint
+		active_projectile.position = Vector3(0,0,0)
 		var normilized_dir = Vector2(sin(angle + (projectile_dir_change_step*i)), cos(angle + (projectile_dir_change_step*i)))
 		if normilized_dir.x < 0:
 			active_projectile.speed = active_projectile.speed * -1
 		active_projectile.rotation.y = normilized_dir.x
 		#active_projectile.position.y = normilized_dir.y
-		#active_projectile.mesh_instance_3d.position.y = active_projectile.rotation.y
-		active_projectile.mesh_instance_3d.position.x = projectile_pivot_meters
-		active_projectile.timer.start(6)
+		#active_projectile.projectile.mesh_instance_3d.position.y = active_projectile.rotation.y
+		#active_projectile.projectile..x = projectile_pivot_meters
 		
 		
 

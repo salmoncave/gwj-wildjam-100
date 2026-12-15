@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://befwltug4tabt"]
 
 [ext_resource type="Script" uid="uid://owhge44dcx5s" path="res://planets/projectiles/test_scene.gd" id="1_0js2k"]
-[ext_resource type="PackedScene" uid="uid://bcaqpdojg8114" path="res://planets/projectiles/projectile_spawner.tscn" id="2_tqgkc"]
+[ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_patterns/ProjectileSpawner2.tscn" id="2_0js2k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0js2k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -23,6 +23,9 @@ material = SubResource("StandardMaterial3D_i7yku")
 [node name="TestScene" type="Node3D" unique_id=968337509]
 script = ExtResource("1_0js2k")
 
+[node name="ProjectileSpawner2" parent="." unique_id=1639172507 instance=ExtResource("2_0js2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 0)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=330657190]
 environment = SubResource("Environment_2ergc")
 
@@ -35,7 +38,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 31.148438)
 current = true
 
 [node name="Camera3D2" type="Camera3D" parent="." unique_id=1863458080]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -32.57119, 0, 0.004206836)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 74.14056, 0, 0.004206836)
 
 [node name="Camera3D3" type="Camera3D" parent="." unique_id=791147788]
 transform = Transform3D(-0.61088574, -0.40683222, 0.6791953, 0.058830798, 0.8321768, 0.5513808, -0.78953, 0.37678826, -0.48443064, 24.140343, 8.001939, -18.028378)
@@ -45,12 +48,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 113.
 
 [node name="Camera3D5" type="Camera3D" parent="." unique_id=22675157]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 88, 0)
-
-[node name="ProjectileSpawner" parent="." unique_id=2030029139 instance=ExtResource("2_tqgkc")]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 50, 0, 0)
-projectile_dir_change = 1.0
-projectile_count = 10
-projectile_dir_change_step = 2.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1306973955]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.16309214)

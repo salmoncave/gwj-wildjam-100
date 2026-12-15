@@ -14,10 +14,7 @@ var rotation_direction: float
 
 ## Projectile movement
 func _physics_process(delta: float) -> void:
-	#rotation_degrees.y += speed * delta
-	#position.y += velocity.y 
 	pass
-
 ## Lifetime timer timeout
 func _on_timer_timeout() -> void:
 	queue_free()

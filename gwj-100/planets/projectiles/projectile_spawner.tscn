@@ -16,6 +16,7 @@ script = ExtResource("1_lpif3")
 player_pivot = NodePath("ProjectileMarker")
 curve = SubResource("Curve_lpif3")
 set_pattern = 1
+projectile_count = 10
 projectile_pivot_meters = 10.0
 
 [node name="PatternMarker" type="Marker3D" parent="." unique_id=1245100541]
@@ -29,11 +30,9 @@ metadata/_custom_type_script = "uid://bas56m63tqo4o"
 
 [node name="Timer" type="Timer" parent="ProjectileMarker" unique_id=1686099581]
 
-[node name="ProjectilePivotPoint" type="Marker3D" parent="ProjectileMarker" unique_id=2094574707]
+[node name="ProjectilePivotPoint" parent="ProjectileMarker" unique_id=2017137349 instance_placeholder="res://planets/projectiles/projectile_pivot_point.tscn"]
 unique_name_in_owner = true
-
-[node name="Projectile" parent="ProjectileMarker/ProjectilePivotPoint" unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
-unique_name_in_owner = true
+speed = 250.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1981905625]
 
