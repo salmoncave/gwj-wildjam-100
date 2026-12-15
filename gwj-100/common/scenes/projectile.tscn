@@ -30,6 +30,7 @@ _surfaces = [{
 
 [node name="Projectile" type="Node3D" unique_id=1473027682]
 script = ExtResource("1_w3a25")
+speed = 10.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1522552893]
 unique_name_in_owner = true
@@ -47,6 +48,7 @@ monitoring = false
 shape = SubResource("SphereShape3D_i7yku")
 
 [node name="Timer" type="Timer" parent="." unique_id=612959001]
+wait_time = 5.0
 one_shot = true
 
 [connection signal="area_entered" from="MeshInstance3D/Area3D" to="." method="_on_area_3d_area_entered"]

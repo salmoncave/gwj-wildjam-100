@@ -6,13 +6,17 @@ class_name Projectile extends Node3D
 @export var speed: float
 
 var velocity: Vector3
+var rotation_direction: float
+
 
 @onready var timer: Timer = $Timer
-@onready var mesh_instance_3d: MeshInstance3D = %MeshInstance3D
+@onready var mesh_instance_3d: MeshInstance3D = %MeshInstance3D	
 
 ## Projectile movement
-func _physics_process(_delta: float) -> void:
-	position += velocity
+func _physics_process(delta: float) -> void:
+	#rotation_degrees.y += speed * delta
+	#position.y += velocity.y 
+	pass
 
 ## Lifetime timer timeout
 func _on_timer_timeout() -> void:
