@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://duf0t12w3341s" path="res://planets/planet.gd" id="1_m3n46"]
 [ext_resource type="Texture2D" uid="uid://c0uq712j1kkuk" path="res://assets/textures/planet/earth_texture.jpg" id="2_c48uv"]
+[ext_resource type="PackedScene" uid="uid://dsk5yagwctsgh" path="res://planets/weakspot_area.tscn" id="3_c48uv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgwrp"]
 shading_mode = 0
@@ -51,6 +52,9 @@ _data = {
 &"revolve": SubResource("Animation_m3n46")
 }
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_m3n46"]
+radius = 20.0
+
 [node name="PlanetBase" type="Node3D" unique_id=146446565]
 script = ExtResource("1_m3n46")
 metadata/_custom_type_script = "uid://duf0t12w3341s"
@@ -62,3 +66,14 @@ mesh = SubResource("SphereMesh_rkbax")
 [node name="RevolutionAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1641438902]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_c48uv")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=789981674]
+collision_layer = 128
+collision_mask = 256
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1243777786]
+shape = SubResource("SphereShape3D_m3n46")
+
+[node name="WeakspotArea" parent="." unique_id=1478726299 instance=ExtResource("3_c48uv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 31, 0, 0)

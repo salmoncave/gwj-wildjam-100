@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://bmiyx0tvpf1nl"]
+
+[ext_resource type="FontFile" uid="uid://dc8vmg2mmgpmy" path="res://assets/fonts/80s-retro-future.ttf" id="1_0q2wx"]
+[ext_resource type="Script" uid="uid://cxjb8bjpb5ytw" path="res://gamescenes/gamescene_fight/gamescene_fight_gui/fight_gui.gd" id="2_ndmqh"]
+[ext_resource type="Shader" uid="uid://mvyggrn5dywh" path="res://common/shaders/glitch_shader.gdshader" id="3_ndmqh"]
+[ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://assets/icon.svg" id="4_1c3f8"]
+[ext_resource type="Shader" uid="uid://cem1ti33to4vd" path="res://common/shaders/vhs_shader.gdshader" id="5_ht0v8"]
+
+[sub_resource type="Theme" id="Theme_2a3mc"]
+default_font = ExtResource("1_0q2wx")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pg4hu"]
+bg_color = Color(0.6, 0.6, 0.6, 0.23137255)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yshm4"]
+bg_color = Color(0.2526118, 0.35534456, 0.21840408, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0muu5"]
+bg_color = Color(0.29411766, 0.29411766, 0.29411766, 0.3019608)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oeswy"]
+bg_color = Color(0.49803922, 0.69411767, 1, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndmqh"]
+shader = ExtResource("3_ndmqh")
+shader_parameter/intensity = 0.5
+shader_parameter/glitch_frequency = 2.0
+shader_parameter/glitch_duration = 0.1
+shader_parameter/red_displacement = 0.02
+shader_parameter/green_displacement = 0.02
+shader_parameter/blue_displacement = 0.02
+shader_parameter/scanline_intensity = 0.3
+shader_parameter/noise_intensity = 0.2
+shader_parameter/slice_intensity = 0.4
+shader_parameter/ghost_intensity = 0.1
+shader_parameter/negative_intensity = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1c3f8"]
+shader = ExtResource("5_ht0v8")
+shader_parameter/fog_density = 0.10000000149012
+shader_parameter/fog_speed = 0.3
+shader_parameter/noise_scale = 4.0
+shader_parameter/fog_opacity = 0.5
+
+[node name="FightGUI" type="Control" unique_id=1633305046]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_2a3mc")
+script = ExtResource("2_ndmqh")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=979198101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1727921328]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PlanetNameLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=461581945]
+unique_name_in_owner = true
+use_parent_material = true
+clip_contents = false
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.23921569, 0, 1)
+theme_override_constants/shadow_outline_size = 6
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 48
+bbcode_enabled = true
+text = "PLANET NAME"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HealthProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=164589088]
+unique_name_in_owner = true
+use_parent_material = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_pg4hu")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yshm4")
+value = 100.0
+show_percentage = false
+
+[node name="StaggerProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=1347363212]
+unique_name_in_owner = true
+use_parent_material = true
+custom_minimum_size = Vector2(700, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_0muu5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_oeswy")
+step = 1.0
+rounded = true
+show_percentage = false
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=304491672]
+visible = false
+material = SubResource("ShaderMaterial_ndmqh")
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_1c3f8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1715077270]
+visible = false
+material = SubResource("ShaderMaterial_1c3f8")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

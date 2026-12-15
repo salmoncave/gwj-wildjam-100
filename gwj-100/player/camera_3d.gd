@@ -1,6 +1,46 @@
 class_name PlayerCamera extends Camera3D
 
 @export var follow_node: Node3D
+@export var height_follow_offset_y := 10.0
+
+@export var noise_speed_shake: float = 30.0
+@export var noise_shake_strength: float = 60.0
+@export var shake_decay_rate: float = 5.0
+
+var noise: FastNoiseLite
+var rand := RandomNumberGenerator.new()
+
+var noise_i: float = 0.0
+var shake_strength: float = 0.0
+
+func _ready() -> void:
+	rand.randomize()
+	noise = FastNoiseLite.new()
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	noise.seed = rand.randi()
 
 func _physics_process(_delta: float) -> void:
-	look_at(follow_node.global_position)
+	pass
+	#if Input.is_action_just_pressed("shoot"):
+		#_start_screen_shake()
+	#
+
+func _process(delta: float) -> void:
+	#shake_strength = lerp(shake_strength, 0.0, shake_decay_rate * delta)
+	#
+	#var offset := _get_noise_offset(delta)
+	#h_offset = offset.x
+	#v_offset = offset.y
+	
+	look_at(follow_node.global_position + Vector3(0.0, height_follow_offset_y, 0.0))
+
+func _start_screen_shake() -> void:
+	shake_strength = noise_shake_strength
+
+func _get_noise_offset(delta: float) -> Vector2:
+	noise_i += delta * noise_speed_shake
+	
+	return Vector2(
+		noise.get_noise_2d(1, noise_i) * shake_strength,
+		noise.get_noise_2d(100, noise_i) * shake_strength
+	)

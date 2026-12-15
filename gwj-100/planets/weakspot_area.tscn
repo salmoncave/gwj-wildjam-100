@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dsk5yagwctsgh"]
+
+[ext_resource type="Script" uid="uid://dxch0omfqkirm" path="res://planets/weakspot_area.gd" id="1_hppew"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_amfri"]
+size = Vector3(10, 10, 15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x5y17"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 0.5137255)
+stencil_flags = 2
+stencil_color = Color(1, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qit0g"]
+material = SubResource("StandardMaterial3D_x5y17")
+size = Vector2(10, 10)
+orientation = 2
+
+[node name="WeakspotArea" type="Area3D" unique_id=1478726299]
+collision_layer = 128
+collision_mask = 256
+script = ExtResource("1_hppew")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=342224075]
+unique_name_in_owner = true
+shape = SubResource("BoxShape3D_amfri")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=919455191]
+unique_name_in_owner = true
+mesh = SubResource("PlaneMesh_qit0g")

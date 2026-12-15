@@ -5,9 +5,10 @@ class_name PlayerPivot extends Marker3D
 	set(value):
 		pivot_dist_meters = value
 		
-		if _in_editor:
-			if is_node_ready():
-				_adjust_player_distance(pivot_dist_meters)
+		#if _in_editor:
+		if is_node_ready():
+			_adjust_player_distance(pivot_dist_meters)
+			static_pivot_dist = pivot_dist_meters
 
 @export var _speed_rotation_degrees: float = 5.0
 
@@ -17,6 +18,9 @@ class_name PlayerPivot extends Marker3D
 @export_range(-90.0, 0.0, 1.0) var z_clamp_degrees_down := -45.0
 
 @onready var player: Player = %Player
+@onready var projectile_spawn_node_3d: Node3D = %ProjectileSpawnNode3D
+
+static var static_pivot_dist: float = 0.0
 
 var _in_editor = Engine.is_editor_hint()
 var _player_in_move_area: bool = false
@@ -45,6 +49,7 @@ func _physics_process(delta: float) -> void:
 
 func _adjust_player_distance(new_dist_meters) -> void:
 	player.position.x = new_dist_meters
+	projectile_spawn_node_3d.position.x = -player.position.x
 
 func _on_player_move_area_3d_area_entered(area: Area3D) -> void:
 	if area.owner is Player:

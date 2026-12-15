@@ -8,9 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://b7drfti4glr07" path="res://player/player.tscn" id="5_2fe6p"]
 [ext_resource type="Script" uid="uid://dxcgpeaoavxkp" path="res://player/camera_3d.gd" id="6_g2swk"]
 [ext_resource type="Script" uid="uid://bxekli8wejspa" path="res://gamescenes/gamescene_fight/test_node.gd" id="7_8reic"]
+[ext_resource type="PackedScene" uid="uid://bmiyx0tvpf1nl" path="res://gamescenes/gamescene_fight/gamescene_fight_gui/fight_gui.tscn" id="9_ct48p"]
 
 [sub_resource type="Resource" id="Resource_jel1d"]
 script = ExtResource("2_jel1d")
+planet_name = "EARTH"
 num_sections = 8
 metadata/_custom_type_script = "uid://lrju7e6jclh3"
 
@@ -80,18 +82,24 @@ pivot_dist_meters = 50.0
 _speed_rotation_degrees = 40.0
 metadata/_custom_type_script = "uid://csvb76gxec81m"
 
-[node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 node_paths=PackedStringArray("look_at_target") instance=ExtResource("5_2fe6p")]
+[node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 node_paths=PackedStringArray("projectile_target") instance=ExtResource("5_2fe6p")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 0)
-look_at_target = NodePath("../../Planet")
 move_speed = 20.0
 y_clamp_ud_meters = 25.0
+projectile_target = NodePath("../../Planet")
 
 [node name="PlayerCamera" type="Camera3D" parent="FightSceneRoot/PlayerPivot/Player" unique_id=1585931909 node_paths=PackedStringArray("follow_node")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 0, 0)
 script = ExtResource("6_g2swk")
 follow_node = NodePath("../../../Planet")
+noise_speed_shake = 20.0
+noise_shake_strength = 20.0
 metadata/_custom_type_script = "uid://dxcgpeaoavxkp"
+
+[node name="ProjectileSpawnNode3D" type="Node3D" parent="FightSceneRoot/PlayerPivot" unique_id=1709145464]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 0, 0)
 
 [node name="SamplePivotGroup" type="Node3D" parent="FightSceneRoot" unique_id=445049385]
 visible = false
@@ -172,3 +180,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_8reic")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FightSceneRoot/SamplePivotGroup" unique_id=2139516362]
 mesh = SubResource("CylinderMesh_8reic")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=52328164]
+
+[node name="FightGUI" parent="CanvasLayer" unique_id=1633305046 instance=ExtResource("9_ct48p")]
+unique_name_in_owner = true
+
+[connection signal="current_health_changed" from="FightSceneRoot/Planet" to="CanvasLayer/FightGUI" method="_on_planet_current_health_changed"]
+[connection signal="max_health_changed" from="FightSceneRoot/Planet" to="CanvasLayer/FightGUI" method="_on_planet_max_health_changed"]
+[connection signal="max_stagger_health_changed" from="FightSceneRoot/Planet" to="CanvasLayer/FightGUI" method="_on_planet_max_stagger_health_changed"]
+[connection signal="stagger_health_changed" from="FightSceneRoot/Planet" to="CanvasLayer/FightGUI" method="_on_planet_stagger_health_changed"]
