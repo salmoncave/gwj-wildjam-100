@@ -5,78 +5,81 @@ var x_pattern = preload("res://planets/projectiles/projectile_patterns/x_pattern
 
 enum PATTERN {Straight, Spin, CurvePattern, X}
 
+
 @export var player_pivot: PlayerPivot
 @export var curve: Curve
 @export var set_pattern: PATTERN
-@onready var timer: Timer = $Timer
 
+@export_range(0.0, 2*PI)var projectile_dir_change: float = 0.0
+@export	var projectile_count: int = 30
+@export_range(0.0, 2*PI)var projectile_dir_change_step: float = 0.0
+@export var projectile_pivot_meters: float
+
+@onready var timer: Timer = $Timer
 @onready var projectile: InstancePlaceholder = %Projectile
 @onready var projectile_marker: Marker3D = $ProjectileMarker
 @onready var pivot_pattern_template: PivotPatternTemplate = $PatternMarker/PivotPatternTemplate
 
 var pattern_spawned = false
-var player_pivot_dist: float
+var theta: float = wrap(0.0, -2*PI, 2*PI)
 
 func _ready() -> void:
-	player_pivot_dist = player_pivot.pivot_dist_meters
+	pass
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_pressed("ui_select") && pattern_spawned == false:
-		spawn_pattern(delta)
-		timer.start()
+		spawn_pattern()
 
-func spawn_pattern(delta) -> void:
-	pattern_spawned = true
-	
-	if set_pattern == PATTERN.CurvePattern:
-		pivot_pattern_template._ready()
-			
-			
-	
-	if set_pattern == PATTERN.X:
-		var new_pattern = x_pattern.instantiate()
-		$Marker3D.add_child(new_pattern)
-		new_pattern.curve = curve
-		new_pattern.speed = 60 * delta
-	
-	if set_pattern == PATTERN.Spin:
+func spawn_pattern() -> void:
+	if pattern_spawned == false:
+		pattern_spawned = true
+		timer.start(10)
+		if set_pattern == PATTERN.CurvePattern:
+			pivot_pattern_template._ready()
+				
+				
 		
-		## Current angle of Marker, we need to incremantally change the angle, we need to spawn a bullet and send it in the direction of the marker angle
-		var projectile_dir: float = 0.0
-		var projectile_dir_change: float = wrapf(1.0, 0.0, 2*PI)
-		var projectile_count: int = 10
-		var projectile_dir_change_step: float = wrapf(1.0, 0.0, 2*PI)
+		if set_pattern == PATTERN.X:
+			var new_pattern = x_pattern.instantiate()
+			$Marker3D.add_child(new_pattern)
+			new_pattern.curve = curve
+			new_pattern.speed = 60 
 		
-		var aimed_angle = projectile_marker.rotation.z
-		
-		for i in range(projectile_count):
-			var new_projectile := projectile.create_instance() as PlanetProjectile
-			new_projectile.rotation = Vector3(sin(projectile_dir + (projectile_dir_change_step*i)), cos(projectile_dir + (projectile_dir_change_step*i)), 0)
+		if set_pattern == PATTERN.Spin:
 			
-			new_projectile.rotation.y = new_projectile.rotation.x * (10 * delta)
-			new_projectile.position.y = new_projectile.rotation.y * (10 * delta)
-			new_projectile.mesh_instance_3d.position.x = player_pivot_dist
-			
-			new_projectile.lifetime.start(3)
-			
-			
-			projectile_dir = aimed_angle + projectile_dir_change
-		
-		
-		#var rotation_cap = 360.0
-		#var projectile_count = 12
-		#var offset_degrees = rotation_cap/projectile_count
-		#for i in range(projectile_count):
-			#var current_offset_degrees = offset_degrees * i
-			#var normailized_dir: Vector2 = Vector2(sin(current_offset_degrees), cos(current_offset_degrees))
-			#var new_projectile := projectile.create_instance() as PlanetProjectile
-			#new_projectile.velocity = Vector3(normailized_dir.x, normailized_dir.y , 0) * (10 * delta)
-			#new_projectile.position = Vector3(normailized_dir.x, normailized_dir.y, 0)
+			## Current angle of Marker, we need to incremantally change the angle, we need to spawn a bullet and send it in the direction of the marker angle
+			spawn_projectile(theta)
 			
 			
 			
+			#var rotation_cap = 360.0
+			#var projectile_count = 12
+			#var offset_degrees = rotation_cap/projectile_count
+			#for i in range(projectile_count):
+				#var current_offset_degrees = offset_degrees * i
+				#var normailized_dir: Vector2 = Vector2(sin(current_offset_degrees), cos(current_offset_degrees))
+				#var new_projectile := projectile.create_instance() as PlanetProjectile
+				#new_projectile.velocity = Vector3(normailized_dir.x, normailized_dir.y , 0) 
+				#new_projectile.position = Vector3(normailized_dir.x, normailized_dir.y, 0)
+				#new_projectile.mesh_instance_3d.position.x = projectile_pivot_meters
+				#
+				
+				
 
-
+func spawn_projectile(angle) -> void:
+	
+	theta = angle + projectile_dir_change
+	for i in range(projectile_count):
+		var active_projectile := projectile.create_instance() as PlanetProjectile
+		var normilized_dir = Vector2(sin(angle + (projectile_dir_change_step*i)), cos(angle + (projectile_dir_change_step*i)))
+		if normilized_dir.x < 0:
+			active_projectile.speed = active_projectile.speed * -1
+		active_projectile.rotation.y = normilized_dir.x
+		#active_projectile.position.y = normilized_dir.y
+		#active_projectile.mesh_instance_3d.position.y = active_projectile.rotation.y
+		active_projectile.mesh_instance_3d.position.x = projectile_pivot_meters
+		active_projectile.timer.start(6)
+		
+		
 
 func _pattern_on_timer_timeout() -> void:
 	pattern_spawned = false

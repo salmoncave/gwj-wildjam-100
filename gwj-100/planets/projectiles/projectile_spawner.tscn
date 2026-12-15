@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://lx5bp2sjhlrw" path="res://planets/projectiles/projectile_spawner.gd" id="1_lpif3"]
 [ext_resource type="Script" uid="uid://bas56m63tqo4o" path="res://planets/projectiles/projectile_patterns/PivotPatternTemplate.gd" id="2_a5wc7"]
-[ext_resource type="Script" uid="uid://csvb76gxec81m" path="res://player/player_pivot.gd" id="3_ra7fv"]
 
 [sub_resource type="Curve" id="Curve_lpif3"]
 _limits = [-0.5, 0.5, 0.0, 10.0]
@@ -17,6 +16,7 @@ script = ExtResource("1_lpif3")
 player_pivot = NodePath("ProjectileMarker")
 curve = SubResource("Curve_lpif3")
 set_pattern = 1
+projectile_pivot_meters = 10.0
 
 [node name="PatternMarker" type="Marker3D" parent="." unique_id=1245100541]
 
@@ -26,15 +26,15 @@ pattern_curve = SubResource("Curve_b727k")
 metadata/_custom_type_script = "uid://bas56m63tqo4o"
 
 [node name="ProjectileMarker" type="Marker3D" parent="." unique_id=900690566]
-script = ExtResource("3_ra7fv")
-pivot_dist_meters = 10.0
-
-[node name="Projectile" parent="ProjectileMarker" unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
-unique_name_in_owner = true
 
 [node name="Timer" type="Timer" parent="ProjectileMarker" unique_id=1686099581]
 
+[node name="ProjectilePivotPoint" type="Marker3D" parent="ProjectileMarker" unique_id=2094574707]
+unique_name_in_owner = true
+
+[node name="Projectile" parent="ProjectileMarker/ProjectilePivotPoint" unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
+unique_name_in_owner = true
+
 [node name="Timer" type="Timer" parent="." unique_id=1981905625]
-wait_time = 0.5
 
 [connection signal="timeout" from="Timer" to="." method="_pattern_on_timer_timeout"]
