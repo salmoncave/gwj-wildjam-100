@@ -16,7 +16,7 @@ class_name PivotPatternTemplate extends Node3D
 
 
 func _ready() -> void:
-	var player_pivot_dist := player_pivot.pivot_dist_meters
+	#var player_pivot_dist := player_pivot.pivot_dist_meters
 	
 	var projectile_pattern := _get_curve_point_array(pattern_curve)
 	
@@ -26,7 +26,7 @@ func _ready() -> void:
 		var new_projectile := _spawn_projectile()
 		new_projectile.rotation.y = point.x
 		new_projectile.position.y = point.y
-		new_projectile.mesh_instance_3d.x = player_pivot_dist
+		#new_projectile.mesh_instance_3d.x = player_pivot_dist
 		new_projectile.timer.start(lifetime)
 
 #Sets the the projectile speed of the rotation around the planet
