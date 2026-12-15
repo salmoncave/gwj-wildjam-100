@@ -1,21 +1,22 @@
 class_name PlayerProjectile extends Projectile
 
 const STAGGER_DAMAGE_NORMAL: int = 2
-const STAGGER_DAMAGE_WEAKSPOT: int = 20
+const STAGGER_DAMAGE_WEAKSPOT: int = 100
 
 var weakspot_hit: bool = false
 
-var target: Node3D
+var target: Planet
 
 func _physics_process(delta: float) -> void:
 	if target:
 		global_position = global_position.move_toward(target.global_position, delta * speed)
-		#print(global_position)
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area is WeakspotArea:
 		weakspot_hit = true
 		area.queue_free()
+		
+		target.consume_weakpoint()
 		return
 	
 	if area.owner is Planet:

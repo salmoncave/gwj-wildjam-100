@@ -21,20 +21,27 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	pass
-	#if Input.is_action_just_pressed("shoot"):
+	#if Input.is_action_just_pressed("dash"):
 		#_start_screen_shake()
-	#
+	##
 
 func _process(delta: float) -> void:
-	#shake_strength = lerp(shake_strength, 0.0, shake_decay_rate * delta)
-	#
-	#var offset := _get_noise_offset(delta)
-	#h_offset = offset.x
-	#v_offset = offset.y
+	shake_strength = lerp(shake_strength, 0.0, shake_decay_rate * delta)
 	
-	look_at(follow_node.global_position + Vector3(0.0, height_follow_offset_y, 0.0))
+	var offset := _get_noise_offset(delta)
+	h_offset = offset.x
+	v_offset = offset.y
+	if follow_node:
+		look_at(follow_node.global_position + Vector3(0.0, height_follow_offset_y, 0.0))
+
+func perform_screen_shakes(num_times: int, delay_seconds: float) -> void:
+	for i in range(num_times):
+		_start_screen_shake()
+		
+		await get_tree().create_timer(delay_seconds).timeout
 
 func _start_screen_shake() -> void:
+	noise.seed = rand.randi()
 	shake_strength = noise_shake_strength
 
 func _get_noise_offset(delta: float) -> Vector2:

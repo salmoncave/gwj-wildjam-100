@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://dxcgpeaoavxkp" path="res://player/camera_3d.gd" id="6_g2swk"]
 [ext_resource type="Script" uid="uid://bxekli8wejspa" path="res://gamescenes/gamescene_fight/test_node.gd" id="7_8reic"]
 [ext_resource type="PackedScene" uid="uid://bmiyx0tvpf1nl" path="res://gamescenes/gamescene_fight/gamescene_fight_gui/fight_gui.tscn" id="9_ct48p"]
+[ext_resource type="Shader" uid="uid://cem1ti33to4vd" path="res://common/shaders/vhs_shader.gdshader" id="10_1y3nd"]
 
 [sub_resource type="Resource" id="Resource_jel1d"]
 script = ExtResource("2_jel1d")
@@ -59,6 +60,13 @@ top_radius = 50.0
 bottom_radius = 50.0
 height = 30.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kn3ie"]
+shader = ExtResource("10_1y3nd")
+shader_parameter/fog_density = 0.10000000149012
+shader_parameter/fog_speed = 0.3
+shader_parameter/noise_scale = 4.0
+shader_parameter/fog_opacity = 0.5
+
 [node name="GameSceneFight" type="Node" unique_id=139172880]
 script = ExtResource("1_2fe6p")
 planet_data = SubResource("Resource_jel1d")
@@ -82,19 +90,23 @@ pivot_dist_meters = 50.0
 _speed_rotation_degrees = 40.0
 metadata/_custom_type_script = "uid://csvb76gxec81m"
 
-[node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 node_paths=PackedStringArray("projectile_target") instance=ExtResource("5_2fe6p")]
+[node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 node_paths=PackedStringArray("planet", "player_pivot") instance=ExtResource("5_2fe6p")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 0)
 move_speed = 20.0
 y_clamp_ud_meters = 25.0
-projectile_target = NodePath("../../Planet")
+planet = NodePath("../../Planet")
+player_pivot = NodePath("..")
+_speed_rotation_degrees = 40.0
 
 [node name="PlayerCamera" type="Camera3D" parent="FightSceneRoot/PlayerPivot/Player" unique_id=1585931909 node_paths=PackedStringArray("follow_node")]
+unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 0, 0)
 script = ExtResource("6_g2swk")
 follow_node = NodePath("../../../Planet")
-noise_speed_shake = 20.0
-noise_shake_strength = 20.0
+noise_speed_shake = 3.0
+noise_shake_strength = 3.0
+shake_decay_rate = 2.0
 metadata/_custom_type_script = "uid://dxcgpeaoavxkp"
 
 [node name="ProjectileSpawnNode3D" type="Node3D" parent="FightSceneRoot/PlayerPivot" unique_id=1709145464]
@@ -185,6 +197,14 @@ mesh = SubResource("CylinderMesh_8reic")
 
 [node name="FightGUI" parent="CanvasLayer" unique_id=1633305046 instance=ExtResource("9_ct48p")]
 unique_name_in_owner = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1608689567]
+material = SubResource("ShaderMaterial_kn3ie")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="current_health_changed" from="FightSceneRoot/Planet" to="CanvasLayer/FightGUI" method="_on_planet_current_health_changed"]
 [connection signal="max_health_changed" from="FightSceneRoot/Planet" to="CanvasLayer/FightGUI" method="_on_planet_max_health_changed"]

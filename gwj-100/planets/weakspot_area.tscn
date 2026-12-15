@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://dxch0omfqkirm" path="res://planets/weakspot_area.gd" id="1_hppew"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_amfri"]
-size = Vector3(10, 10, 15)
+size = Vector3(12, 12, 8)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x5y17"]
 transparency = 1
+cull_mode = 2
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 0.5137255)
 stencil_flags = 2

@@ -128,3 +128,12 @@ one_shot = true
 
 [node name="DashCooldownTimer" type="Timer" parent="." unique_id=654811018]
 unique_name_in_owner = true
+one_shot = true
+
+[node name="DashTimer" type="Timer" parent="." unique_id=1751251165]
+unique_name_in_owner = true
+wait_time = 0.1
+one_shot = true
+
+[connection signal="timeout" from="DashCooldownTimer" to="." method="_on_dash_cooldown_timer_timeout"]
+[connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

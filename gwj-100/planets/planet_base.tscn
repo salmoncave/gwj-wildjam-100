@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://duf0t12w3341s" path="res://planets/planet.gd" id="1_m3n46"]
 [ext_resource type="Texture2D" uid="uid://c0uq712j1kkuk" path="res://assets/textures/planet/earth_texture.jpg" id="2_c48uv"]
-[ext_resource type="PackedScene" uid="uid://dsk5yagwctsgh" path="res://planets/weakspot_area.tscn" id="3_c48uv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgwrp"]
 shading_mode = 0
@@ -75,5 +74,9 @@ monitoring = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1243777786]
 shape = SubResource("SphereShape3D_m3n46")
 
-[node name="WeakspotArea" parent="." unique_id=1478726299 instance=ExtResource("3_c48uv")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 31, 0, 0)
+[node name="WeakspotPivot" type="Node3D" parent="." unique_id=1257364308]
+unique_name_in_owner = true
+
+[node name="WeakspotArea" parent="WeakspotPivot" unique_id=1478726299 instance_placeholder="res://planets/weakspot_area.tscn"]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25, 0, 0)
