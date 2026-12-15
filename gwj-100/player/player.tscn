@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dhorsyombp6sp" path="res://assets/textures/player/right_arm.png" id="4_yw30f"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cminf"]
+render_priority = 1
 shading_mode = 0
 albedo_texture = ExtResource("2_rkbax")
 texture_filter = 0

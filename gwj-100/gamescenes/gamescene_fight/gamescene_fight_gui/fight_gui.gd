@@ -1,5 +1,8 @@
 class_name FightGUI extends Control
 
+var _stagger_health_tween: Tween
+var _current_health_tween: Tween
+
 @onready var planet_name_label: RichTextLabel = %PlanetNameLabel
 @onready var health_progress_bar: ProgressBar = %HealthProgressBar
 @onready var stagger_progress_bar: ProgressBar = %StaggerProgressBar
@@ -15,7 +18,11 @@ func set_planet_name(name_string: String) -> void:
 	planet_name_label.text = name_string
 
 func _on_planet_current_health_changed(new_current_health: int) -> void:
-	health_progress_bar.value = new_current_health
+	var diff := absi(int(health_progress_bar.value) - new_current_health)
+	if diff >= 10:
+		_tween_progressbar_value(health_progress_bar, new_current_health)
+	else:
+		health_progress_bar.value = new_current_health
 
 func _on_planet_max_health_changed(new_max_health: int) -> void:
 	health_progress_bar.max_value = new_max_health
@@ -24,7 +31,11 @@ func _on_planet_max_stagger_health_changed(new_max_stagger_health: int) -> void:
 	stagger_progress_bar.max_value = new_max_stagger_health
 
 func _on_planet_stagger_health_changed(new_stagger_health: int) -> void:
-	stagger_progress_bar.value = new_stagger_health
+	var diff := absi(int(stagger_progress_bar.value) - new_stagger_health)
+	if diff >= 10:
+		_tween_progressbar_value(stagger_progress_bar, new_stagger_health)
+	else:
+		stagger_progress_bar.value = new_stagger_health
 
 func tween_black_bars(tween_duration: float, on_screen_duration: float) -> void:
 	var tween := create_tween()
@@ -64,3 +75,21 @@ func tween_temporary_speed_lines(on_screen_duration: float, fade_in_duration: fl
 
 func _set_speed_line_mask_size(new_mask_size: float) -> void:
 	speed_line_color_rect.material.set_shader_parameter('mask_size', new_mask_size)
+
+func _tween_progressbar_value(progress_bar: ProgressBar, new_value: float) -> void:
+	var tween_duration := 0.5
+	var tween: Tween
+	
+	match progress_bar:
+		health_progress_bar:
+			tween = _current_health_tween
+		stagger_progress_bar:
+			tween = _stagger_health_tween
+	
+	if tween and tween.is_running():
+		tween.stop()
+	
+	tween = create_tween()
+	tween.tween_property(
+		progress_bar, "value", new_value, tween_duration
+	)

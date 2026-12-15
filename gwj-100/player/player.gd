@@ -99,6 +99,9 @@ func _take_stagger() -> void:
 	
 	await pos_tween.finished
 	player_camera.perform_screen_shakes(6, 0.75)
+	
+	##very last step
+	planet.reset_stagger()
 
 func _start_dash() -> void:
 	if can_dash:

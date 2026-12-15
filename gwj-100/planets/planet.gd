@@ -1,5 +1,6 @@
 class_name Planet extends Node3D
 
+#region
 signal planet_destroyed
 
 signal stagger_reached
@@ -9,15 +10,31 @@ signal stagger_health_changed(new_stagger_health: int)
 signal max_stagger_health_changed(new_max_stagger_health: int)
 signal current_health_changed(new_current_health: int)
 signal max_health_changed(new_max_health: int)
+#endregion
 
 @export var planet_data: PlanetData = null
+
+@export_group("Noise")
+@export var noise_speed_shake: float = 30.0
+@export var noise_shake_strength: float = 60.0
+@export var shake_decay_rate: float = 5.0
 
 var active_weakspot: WeakspotArea = null
 var stagger_active: bool = false
 
+#region Noise
+var noise: FastNoiseLite
+var rand := RandomNumberGenerator.new()
+
+var noise_i: float = 0.0
+var shake_strength: float = 0.0
+#endregion
+
 @onready var weakspot_area: InstancePlaceholder = %WeakspotArea
 @onready var weakspot_pivot: Node3D = %WeakspotPivot
+@onready var player_camera: PlayerCamera = %PlayerCamera
 
+#region Health Properties
 ##Counts down to zero
 var _current_health: int = 100:
 	set(value):
@@ -41,18 +58,61 @@ var _current_stagger_health: int = 0:
 		if _current_stagger_health >= _stagger_max_health:
 			stagger_reached.emit()
 			stagger_active = true
-			reset_stagger()
 
 var _stagger_max_health: int = 100:
 	set(value):
 		_stagger_max_health = value
 		max_stagger_health_changed.emit(_stagger_max_health)
+#endregion
 
 @onready var planet_mesh: MeshInstance3D = %PlanetMesh
 
 func _ready() -> void:
 	_spawn_weakpoint()
+	_setup_noise()
 
+func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("debug_01"):
+		_start_shake()
+
+func _process(delta: float) -> void:
+	shake_strength = lerp(shake_strength, 0.0, shake_decay_rate * delta)
+	
+	var offset := _get_noise_offset(delta)
+	position = offset
+
+func perform_screen_shakes(num_times: int, delay_seconds: float) -> void:
+	for i in range(num_times):
+		_start_shake()
+		
+		await get_tree().create_timer(delay_seconds).timeout
+
+func _setup_noise() -> void:
+	rand.randomize()
+	noise = FastNoiseLite.new()
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	noise.seed = rand.randi()
+
+func _start_shake() -> void:
+	player_camera.follow_node = null
+	
+	noise.seed = rand.randi()
+	shake_strength = noise_shake_strength
+	
+	player_camera.follow_node = self
+
+func _get_noise_offset(delta: float) -> Vector3:
+	noise_i += delta * noise_speed_shake
+	
+	return Vector3(
+		noise.get_noise_2d(1, noise_i) * shake_strength,
+		noise.get_noise_2d(10, noise_i) * shake_strength,
+		noise.get_noise_2d(100, noise_i) * shake_strength,
+	)
+	
+
+
+#region Health Methods
 func take_damage(damage: int, stagger_damage: int) -> void:
 	_current_health -= damage
 	_current_stagger_health += stagger_damage
@@ -76,6 +136,10 @@ func _spawn_weakpoint() -> void:
 	var planet_mesh_radius := planet_mesh.mesh.radius as float
 	var new_weakspot_instance := weakspot_area.create_instance() as WeakspotArea
 	
+	new_weakspot_instance.weakpoint_broken.connect(
+		_on_weakspot_area_weakpoint_broken
+	)
+	
 	var rand_rotation_z := randf_range(-15.0, 15.0)
 	var rand_rotation_y := randf_range(0.0, 360.0)
 	
@@ -84,4 +148,10 @@ func _spawn_weakpoint() -> void:
 	new_weakspot_instance.position.x = planet_mesh_radius
 	weakspot_pivot.rotation_degrees.z = rand_rotation_z
 	weakspot_pivot.rotation_degrees.y = rand_rotation_y
-	
+#endregion
+
+
+func _on_weakspot_area_weakpoint_broken() -> void:
+	_current_stagger_health += PlayerProjectile.STAGGER_DAMAGE_WEAKSPOT
+	_start_shake()
+	consume_weakpoint()
