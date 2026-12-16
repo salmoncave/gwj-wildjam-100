@@ -28,15 +28,18 @@ var can_dash: bool = true
 var health: int = 5 
 var invulnerable: bool = false
 
+var can_shoot: bool = true
+var punch_id: int = 0
+
 @onready var player_mesh: MeshInstance3D = %PlayerMesh
 @onready var fight_gui: FightGUI = %FightGUI
 @onready var player_camera: PlayerCamera = %PlayerCamera
 
 @onready var projectile: InstancePlaceholder = %Projectile
-@onready var shoot_cooldown_timer: Timer = %ShootCooldownTimer
 
 @onready var dash_cooldown_timer: Timer = %DashCooldownTimer
 @onready var dash_timer: Timer = %DashTimer
+@onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 func _ready() -> void:
 	default_speed_rotation = _speed_rotation_degrees
@@ -48,8 +51,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("debug_00"):
 		_take_stagger()
-	if Input.is_action_just_pressed("debug_01"):
-		take_damage(1)
 	
 	if taking_stagger:
 		return
@@ -88,7 +89,6 @@ func _tween_hitflash() -> Tween:
 	return _tween_flash(HITFLASH_TINT_COLOR, 0.25)
 
 func _tween_invulnerability_flash() -> Tween:
-	print('a')
 	return _tween_flash(INVULN_TINT_COLOR, 0.33, 3)
 
 func _tween_flash(flash_color: Color, total_duration: float, _loops: int = 0) -> Tween:
@@ -137,7 +137,8 @@ func _take_stagger() -> void:
 	)
 	
 	await pos_tween.finished
-	player_camera.perform_screen_shakes(6, 0.75)
+	planet.perform_screen_shakes(5, 0.25)
+	#player_camera.perform_screen_shakes(6, 0.75)
 	
 	##very last step
 	planet.reset_stagger()
@@ -166,14 +167,29 @@ func _on_dash_timer_timeout() -> void:
 
 #region shooting methods
 func _shoot() -> void:
-	if shoot_cooldown_timer.is_stopped():
+	if can_shoot:
 		_spawn_projectile()
-		shoot_cooldown_timer.start()
+		can_shoot = false
+		
+		if punch_id == 0:
+			punch_id = 1
+			animation_player.play("fist_punch_right")
+			
+		else:
+			punch_id = 0
+			animation_player.play("fist_punch_left")
+			
+		
+		#shoot_cooldown_timer.start()
+		await animation_player.animation_finished
+		can_shoot = true
+		animation_player.play("idle_fist_float")
 
 func _spawn_projectile() -> Projectile:
+	var lifetime := 10.0
 	var new_projectile := projectile.create_instance() as PlayerProjectile
 	new_projectile.target = planet
 	new_projectile.reparent(get_tree().root)
-	new_projectile.timer.start(10.0)
+	new_projectile.timer.start(lifetime)
 	return new_projectile
 #endregion

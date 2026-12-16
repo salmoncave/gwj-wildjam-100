@@ -32,7 +32,8 @@ func _process(delta: float) -> void:
 	h_offset = offset.x
 	v_offset = offset.y
 	if follow_node:
-		look_at(follow_node.global_position + Vector3(0.0, height_follow_offset_y, 0.0))
+		look_at(Vector3(0.0, height_follow_offset_y, 0.0))
+		#look_at(follow_node.global_position + Vector3(0.0, height_follow_offset_y, 0.0))
 
 func perform_screen_shakes(num_times: int, delay_seconds: float) -> void:
 	for i in range(num_times):
