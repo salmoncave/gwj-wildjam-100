@@ -250,11 +250,10 @@ mesh = SubResource("PlaneMesh_rkbax")
 surface_material_override/0 = SubResource("StandardMaterial3D_qjkh3")
 
 [node name="ShootMarker3D" type="Marker3D" parent="." unique_id=354903288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 0)
 
 [node name="Projectile" parent="ShootMarker3D" unique_id=1473027682 instance_placeholder="res://player/player_projectile.tscn"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
 visible = false
 damage = 1
 speed = 100.0
@@ -310,6 +309,10 @@ skeleton = NodePath("../../..")
 [node name="GloveRMarker3D" type="Marker3D" parent="PlayerMesh/ArmRoot/BoxingGloveR" unique_id=1195674429]
 unique_name_in_owner = true
 transform = Transform3D(1, 7.450581e-09, 5.9604645e-08, 7.450581e-09, 0.99999976, -1.4901161e-08, -2.9802322e-08, -5.9604645e-08, 1, 0, 1.5, 0.1)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1138199333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3125441, 0, 0)
+omni_range = 6.613084
 
 [connection signal="timeout" from="DashCooldownTimer" to="." method="_on_dash_cooldown_timer_timeout"]
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

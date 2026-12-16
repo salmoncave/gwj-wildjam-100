@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode unshaded;
 
 uniform bool use_alpha_channel;
 uniform vec4 line_color: source_color;
