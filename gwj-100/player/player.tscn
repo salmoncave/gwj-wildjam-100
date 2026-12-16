@@ -7,6 +7,7 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cminf"]
 render_priority = 1
+transparency = 1
 shading_mode = 0
 albedo_texture = ExtResource("2_rkbax")
 texture_filter = 0
@@ -134,6 +135,10 @@ one_shot = true
 [node name="DashTimer" type="Timer" parent="." unique_id=1751251165]
 unique_name_in_owner = true
 wait_time = 0.1
+one_shot = true
+
+[node name="InvulnerabilityTimer" type="Timer" parent="." unique_id=1104644047]
+unique_name_in_owner = true
 one_shot = true
 
 [connection signal="timeout" from="DashCooldownTimer" to="." method="_on_dash_cooldown_timer_timeout"]

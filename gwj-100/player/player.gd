@@ -1,5 +1,10 @@
 class_name Player extends Node3D
 
+signal player_died
+
+const HITFLASH_TINT_COLOR := Color(1.0, 0.0, 0.0, 0.50)
+const INVULN_TINT_COLOR := Color(1.0, 1.0, 1.0, 0.294)
+
 @export_group("Movement")
 @export var move_speed: float = 10.0
 @export var move_speed_dash_multiplier: float = 5.0
@@ -12,25 +17,25 @@ class_name Player extends Node3D
 @export var planet: Planet
 @export var player_pivot: PlayerPivot
 
-
 var taking_stagger: bool = false
+
 var default_speed_rotation: float
 var default_speed_move: float
 var dash_speed_rotation: float
 var dash_speed_move: float
 var can_dash: bool = true
-#var is_dashing: bool = false
 
-#Should move around like you are actually revolving around the planet you are fighting
-#
-#Camera should stay fixed, focused on the planet at all times. Either first or third person.
+var health: int = 5 
+var invulnerable: bool = false
+
 @onready var player_mesh: MeshInstance3D = %PlayerMesh
+@onready var fight_gui: FightGUI = %FightGUI
+@onready var player_camera: PlayerCamera = %PlayerCamera
 
 @onready var projectile: InstancePlaceholder = %Projectile
 @onready var shoot_cooldown_timer: Timer = %ShootCooldownTimer
+
 @onready var dash_cooldown_timer: Timer = %DashCooldownTimer
-@onready var fight_gui: FightGUI = %FightGUI
-@onready var player_camera: PlayerCamera = %PlayerCamera
 @onready var dash_timer: Timer = %DashTimer
 
 func _ready() -> void:
@@ -43,6 +48,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("debug_00"):
 		_take_stagger()
+	if Input.is_action_just_pressed("debug_01"):
+		take_damage(1)
 	
 	if taking_stagger:
 		return
@@ -64,8 +71,40 @@ func _physics_process(delta: float) -> void:
 	if planet.stagger_active and Input.is_action_just_pressed("shoot"):
 		_take_stagger()
 
-func take_damage(damage: float) -> void:
-	pass
+#region damage methods
+func take_damage(damage: int) -> void:
+	health -= 1
+	
+	if health <= 0:
+		player_died.emit()
+		return
+	
+	invulnerable = true
+	await _tween_hitflash().finished
+	await _tween_invulnerability_flash().finished
+	invulnerable = false
+
+func _tween_hitflash() -> Tween:
+	return _tween_flash(HITFLASH_TINT_COLOR, 0.25)
+
+func _tween_invulnerability_flash() -> Tween:
+	print('a')
+	return _tween_flash(INVULN_TINT_COLOR, 0.33, 3)
+
+func _tween_flash(flash_color: Color, total_duration: float, _loops: int = 0) -> Tween:
+	var tween := create_tween()
+	var mesh := player_mesh.mesh
+	var nodepath := "material:albedo_color"
+	var half_duration := total_duration * 0.5
+	
+	if _loops > 0:
+		tween.set_loops(_loops)
+	
+	tween.tween_property(mesh, nodepath, flash_color, half_duration)
+	tween.tween_property(mesh, nodepath, Color.WHITE, half_duration)
+	
+	return tween
+#endregion
 
 func _take_stagger() -> void:
 	taking_stagger = true
@@ -103,6 +142,7 @@ func _take_stagger() -> void:
 	##very last step
 	planet.reset_stagger()
 
+#region dash methods
 func _start_dash() -> void:
 	if can_dash:
 		can_dash = false
@@ -116,6 +156,15 @@ func _dash() -> void:
 	dash_cooldown_timer.start()
 	dash_timer.start()
 
+func _on_dash_cooldown_timer_timeout() -> void:
+	can_dash = true
+
+func _on_dash_timer_timeout() -> void:
+	_speed_rotation_degrees = default_speed_rotation
+	move_speed = default_speed_move
+#endregion
+
+#region shooting methods
 func _shoot() -> void:
 	if shoot_cooldown_timer.is_stopped():
 		_spawn_projectile()
@@ -127,10 +176,4 @@ func _spawn_projectile() -> Projectile:
 	new_projectile.reparent(get_tree().root)
 	new_projectile.timer.start(10.0)
 	return new_projectile
-
-func _on_dash_cooldown_timer_timeout() -> void:
-	can_dash = true
-
-func _on_dash_timer_timeout() -> void:
-	_speed_rotation_degrees = default_speed_rotation
-	move_speed = default_speed_move
+#endregion

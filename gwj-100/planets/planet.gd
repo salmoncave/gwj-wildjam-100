@@ -71,9 +71,9 @@ func _ready() -> void:
 	_spawn_weakpoint()
 	_setup_noise()
 
-func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("debug_01"):
-		_start_shake()
+#func _physics_process(delta: float) -> void:
+	#if Input.is_action_just_pressed("debug_01"):
+		#_start_shake()
 
 func _process(delta: float) -> void:
 	shake_strength = lerp(shake_strength, 0.0, shake_decay_rate * delta)
