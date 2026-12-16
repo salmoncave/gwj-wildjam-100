@@ -34,6 +34,8 @@ var shake_strength: float = 0.0
 @onready var weakspot_pivot: Node3D = %WeakspotPivot
 @onready var player_camera: PlayerCamera = %PlayerCamera
 
+@onready var vfx_hit: InstancePlaceholder = %VfxHit
+
 #region Health Properties
 ##Counts down to zero
 var _current_health: int = 100:
@@ -113,10 +115,19 @@ func _get_noise_offset(delta: float) -> Vector3:
 
 
 #region Health Methods
-func take_damage(damage: int, stagger_damage: int) -> void:
+func take_damage(damage: int, stagger_damage: int, collision_position: Vector3) -> void:
 	_current_health -= damage
 	_current_stagger_health += stagger_damage
+	_spawn_hit_vfx(collision_position)
 	_start_shake()
+
+func _spawn_hit_vfx(collision_position: Vector3) -> void:
+	var hit_vfx := vfx_hit.create_instance() as GPUParticles3D
+	hit_vfx.global_position = collision_position
+	hit_vfx.finished.connect(
+		hit_vfx.queue_free
+	)
+	hit_vfx.emitting = true
 
 func reset_stagger() -> void:
 	_current_stagger_health = 0

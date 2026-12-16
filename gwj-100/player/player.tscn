@@ -7,6 +7,199 @@
 [ext_resource type="ArrayMesh" uid="uid://cmbglm5wiyybv" path="res://assets/models/boxing_glove_l.obj" id="5_g6k8r"]
 [ext_resource type="ArrayMesh" uid="uid://dvx4f3argtk4q" path="res://assets/models/boxing_glove_r.obj" id="6_boad6"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_i2p60"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rkbax"]
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("3_g1dw6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjkh3"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("4_yw30f")
+
+[sub_resource type="Animation" id="Animation_boad6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerMesh/ArmRoot/BoxingGloveL:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.874, -0.5, 1.249)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerMesh/ArmRoot/BoxingGloveR:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.897, -0.5, -1.274)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerMesh/ArmRoot/BoxingGloveR:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.2617994, -2.6179938, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PlayerMesh/ArmRoot/BoxingGloveL:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.26179942, 2.6179938, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PlayerMesh/ArmRoot:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hg6s5"]
+resource_name = "fist_punch_left"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerMesh/ArmRoot/BoxingGloveL:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.874, -0.25, 1.249), Vector3(0, 0, 1.929), Vector3(-2.8, -0.25, 1.8), Vector3(-0.874, -0.25, 1.249)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerMesh/ArmRoot/BoxingGloveL:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.26179942, 2.6179938, 0), Vector3(1.5707964, 4.574508, -0.5934119), Vector3(0.26179942, 2.6179938, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerMesh/ArmRoot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 0), Vector3(0, 2.0943952, 0), Vector3(0, 1.0471976, 0), Vector3(0, 1.5707964, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rgyib"]
+resource_name = "fist_punch_right"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerMesh/ArmRoot/BoxingGloveR:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.897, -0.25, -1.274), Vector3(0, 0, -1.929), Vector3(-2.805, -0.25, -1.859), Vector3(-0.897, -0.25, -1.274)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerMesh/ArmRoot/BoxingGloveR:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.2617994, 3.6651914, 0), Vector3(-1.5707964, 1.7086773, -0.6021386), Vector3(-0.2617994, 3.6651914, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerMesh/ArmRoot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 0), Vector3(0, 1.0471976, 0), Vector3(0, 2.0943952, 0), Vector3(0, 1.5707964, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_g6k8r"]
+resource_name = "idle_fist_float"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerMesh/ArmRoot/BoxingGloveL:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.874, -0.25, 1.249), Vector3(-0.874, -0.5, 1.249), Vector3(-0.874, -0.25, 1.249), Vector3(-0.874, -0.5, 1.249), Vector3(-0.874, -0.25, 1.249)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerMesh/ArmRoot/BoxingGloveR:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.897, -0.25, -1.274), Vector3(-0.897, -0.5, -1.274), Vector3(-0.897, -0.25, -1.274), Vector3(-0.897, -0.5, -1.274), Vector3(-0.897, -0.25, -1.274)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_boad6"]
+_data = {
+&"RESET": SubResource("Animation_boad6"),
+&"fist_punch_left": SubResource("Animation_hg6s5"),
+&"fist_punch_right": SubResource("Animation_rgyib"),
+&"idle_fist_float": SubResource("Animation_g6k8r")
+}
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cminf"]
 render_priority = 1
 transparency = 1
@@ -33,220 +226,9 @@ _surfaces = [{
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yw30f"]
 shading_mode = 0
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_i2p60"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_rkbax"]
-size = Vector2(1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
-transparency = 1
-shading_mode = 0
-albedo_texture = ExtResource("3_g1dw6")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjkh3"]
-transparency = 1
-shading_mode = 0
-albedo_texture = ExtResource("4_yw30f")
-
-[sub_resource type="Animation" id="Animation_boad6"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PlayerMesh/BoxingGloveL:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.874, -0.5, 1.249)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("PlayerMesh/BoxingGloveR:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.897, -0.5, -1.274)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("PlayerMesh/BoxingGloveR:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.2617994, -2.6179938, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("PlayerMesh:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("PlayerMesh/BoxingGloveL:rotation")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.26179942, 2.6179938, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_hg6s5"]
-resource_name = "fist_punch_left"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PlayerMesh:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0.5235988, 0), Vector3(0, -0.5235988, 0), Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("PlayerMesh/BoxingGloveL:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.874, -0.25, 1.249), Vector3(0, 0, 1.929), Vector3(-2.8, -0.25, 1.8), Vector3(-0.874, -0.25, 1.249)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("PlayerMesh/BoxingGloveL:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(0.26179942, 2.6179938, 0), Vector3(1.5707964, 4.574508, -0.5934119), Vector3(0.26179942, 2.6179938, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_rgyib"]
-resource_name = "fist_punch_right"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PlayerMesh/BoxingGloveR:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.897, -0.25, -1.274), Vector3(0, 0, -1.929), Vector3(-2.805, -0.25, -1.859), Vector3(-0.897, -0.25, -1.274)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("PlayerMesh/BoxingGloveR:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.2617994, 3.6651914, 0), Vector3(-1.5707964, 1.7086773, -0.6021386), Vector3(-0.2617994, 3.6651914, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("PlayerMesh:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.5235988, 0), Vector3(0, 0.5235988, 0), Vector3(0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_g6k8r"]
-resource_name = "idle_fist_float"
-length = 2.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PlayerMesh/BoxingGloveL:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.874, -0.25, 1.249), Vector3(-0.874, -0.5, 1.249), Vector3(-0.874, -0.25, 1.249), Vector3(-0.874, -0.5, 1.249), Vector3(-0.874, -0.25, 1.249)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("PlayerMesh/BoxingGloveR:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.897, -0.25, -1.274), Vector3(-0.897, -0.5, -1.274), Vector3(-0.897, -0.25, -1.274), Vector3(-0.897, -0.5, -1.274), Vector3(-0.897, -0.25, -1.274)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_boad6"]
-_data = {
-&"RESET": SubResource("Animation_boad6"),
-&"fist_punch_left": SubResource("Animation_hg6s5"),
-&"fist_punch_right": SubResource("Animation_rgyib"),
-&"idle_fist_float": SubResource("Animation_g6k8r")
-}
-
 [node name="Player" type="Node3D" unique_id=27876232]
 script = ExtResource("1_oul6g")
 metadata/_custom_type_script = "uid://duf0t12w3341s"
-
-[node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=373077868]
-unique_name_in_owner = true
-mesh = SubResource("SphereMesh_i2p60")
-
-[node name="OutlineMeshInstance3D" type="MeshInstance3D" parent="PlayerMesh" unique_id=2043577822]
-mesh = SubResource("ArrayMesh_yw30f")
-surface_material_override/0 = SubResource("StandardMaterial3D_yw30f")
-
-[node name="BoxingGloveL" type="MeshInstance3D" parent="PlayerMesh" unique_id=290953657]
-transform = Transform3D(-0.8660255, 0.12940952, 0.48296297, 0, 0.96592563, -0.25881907, -0.5000001, -0.22414385, -0.83651626, -0.874, -0.5, 1.249)
-mesh = ExtResource("5_g6k8r")
-skeleton = NodePath("../..")
-
-[node name="BoxingGloveR" type="MeshInstance3D" parent="PlayerMesh" unique_id=1740396214]
-transform = Transform3D(-0.8660254, 0.12940952, -0.48296303, 0, 0.9659257, 0.25881907, 0.50000006, 0.22414383, -0.8365164, -0.897, -0.5, -1.274)
-mesh = ExtResource("6_boad6")
-skeleton = NodePath("../..")
 
 [node name="MovementDetectionArea3D" type="Area3D" parent="." unique_id=1966774318]
 collision_layer = 64
@@ -272,6 +254,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 
 [node name="Projectile" parent="ShootMarker3D" unique_id=1473027682 instance_placeholder="res://player/player_projectile.tscn"]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
 visible = false
 damage = 1
 speed = 100.0
@@ -294,6 +277,39 @@ unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_boad6")
 autoplay = &"idle_fist_float"
 speed_scale = 2.0
+
+[node name="VfxHit" parent="." unique_id=1876835996 instance_placeholder="res://assets/particles/vfx_hit.tscn"]
+unique_name_in_owner = true
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=373077868]
+unique_name_in_owner = true
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 0, 0)
+mesh = SubResource("SphereMesh_i2p60")
+
+[node name="OutlineMeshInstance3D" type="MeshInstance3D" parent="PlayerMesh" unique_id=2043577822]
+mesh = SubResource("ArrayMesh_yw30f")
+surface_material_override/0 = SubResource("StandardMaterial3D_yw30f")
+
+[node name="ArmRoot" type="Node3D" parent="PlayerMesh" unique_id=3721522]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="BoxingGloveL" type="MeshInstance3D" parent="PlayerMesh/ArmRoot" unique_id=290953657]
+transform = Transform3D(-0.8660255, 0.1294095, 0.48296297, 0, 0.9659255, -0.25881907, -0.5000001, -0.22414383, -0.83651626, -0.874, -0.5, 1.249)
+mesh = ExtResource("5_g6k8r")
+skeleton = NodePath("../../..")
+
+[node name="GloveLMarker3D" type="Marker3D" parent="PlayerMesh/ArmRoot/BoxingGloveL" unique_id=1219312022]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.1)
+
+[node name="BoxingGloveR" type="MeshInstance3D" parent="PlayerMesh/ArmRoot" unique_id=1740396214]
+transform = Transform3D(-0.8660254, 0.12940949, -0.48296303, 0, 0.9659255, 0.25881907, 0.50000006, 0.2241438, -0.8365164, -0.897, -0.5, -1.274)
+mesh = ExtResource("6_boad6")
+skeleton = NodePath("../../..")
+
+[node name="GloveRMarker3D" type="Marker3D" parent="PlayerMesh/ArmRoot/BoxingGloveR" unique_id=1195674429]
+unique_name_in_owner = true
+transform = Transform3D(1, 7.450581e-09, 5.9604645e-08, 7.450581e-09, 0.99999976, -1.4901161e-08, -2.9802322e-08, -5.9604645e-08, 1, 0, 1.5, 0.1)
 
 [connection signal="timeout" from="DashCooldownTimer" to="." method="_on_dash_cooldown_timer_timeout"]
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

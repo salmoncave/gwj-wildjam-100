@@ -26,6 +26,8 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		#if weakspot_hit:
 			#planet.take_damage(damage, STAGGER_DAMAGE_WEAKSPOT)
 		#else:
-		planet.take_damage(damage, STAGGER_DAMAGE_NORMAL)
+		var collision_position = self.global_position
+		#print(collision_position)
+		planet.take_damage(damage, STAGGER_DAMAGE_NORMAL, collision_position)
 		
 		queue_free()

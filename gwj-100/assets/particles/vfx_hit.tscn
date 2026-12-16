@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://chwysa8nak8qo"]
+
+[sub_resource type="Curve" id="Curve_jnomi"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5952381, 0.9887641), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.2251515, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_jdbdj"]
+curve = SubResource("Curve_jnomi")
+
+[sub_resource type="CurveTexture" id="CurveTexture_5k3ii"]
+curve = SubResource("Curve_jnomi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x760r"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(10, 0, 0)
+radial_velocity_min = 14.999977
+radial_velocity_max = 19.999977
+gravity = Vector3(0, 0, 0)
+scale_min = 0.25
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_5k3ii")
+alpha_curve = SubResource("CurveTexture_jdbdj")
+hue_variation_min = -0.35000002
+hue_variation_max = 0.34999996
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_c48uv"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m3n46"]
+noise = SubResource("FastNoiseLite_c48uv")
+seamless = true
+in_3d_space = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aekwn"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0.47179657, 0.5210589, 1)
+albedo_texture = SubResource("NoiseTexture2D_m3n46")
+
+[sub_resource type="SphereMesh" id="SphereMesh_x760r"]
+material = SubResource("StandardMaterial3D_aekwn")
+
+[node name="VfxHit" type="GPUParticles3D" unique_id=1876835996]
+emitting = false
+amount = 25
+lifetime = 2.5
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_x760r")
+draw_pass_1 = SubResource("SphereMesh_x760r")

@@ -41,6 +41,10 @@ var punch_id: int = 0
 @onready var dash_timer: Timer = %DashTimer
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 
+#@onready var vfx_hit: InstancePlaceholder = %VfxHit
+@onready var glove_l_marker_3d: Marker3D = %GloveLMarker3D
+@onready var glove_r_marker_3d: Marker3D = %GloveRMarker3D
+
 func _ready() -> void:
 	default_speed_rotation = _speed_rotation_degrees
 	dash_speed_rotation = default_speed_rotation * rotation_speed_dash_multiplier
@@ -49,6 +53,7 @@ func _ready() -> void:
 	dash_speed_move = default_speed_move * move_speed_dash_multiplier
 
 func _physics_process(delta: float) -> void:
+	player_mesh.look_at(planet.global_position, Vector3(0, 1, 0), true)
 	if Input.is_action_just_pressed("ui_cancel"):
 		get_tree().quit()
 	if Input.is_action_just_pressed("debug_00"):
@@ -194,7 +199,21 @@ func _spawn_projectile() -> Projectile:
 	var lifetime := 10.0
 	var new_projectile := projectile.create_instance() as PlayerProjectile
 	new_projectile.target = planet
-	new_projectile.reparent(get_tree().root)
+	#new_projectile.reparent(get_tree().root)
 	new_projectile.timer.start(lifetime)
 	return new_projectile
+
+#func _spawn_hit_vfx_left_hand() -> void:
+	#_spawn_hit_vfx(glove_l_marker_3d.global_position)
+#
+#func _spawn_hit_vfx_right_hand() -> void:
+	#_spawn_hit_vfx(glove_r_marker_3d.global_position)
+#
+#func _spawn_hit_vfx(collision_position: Vector3) -> void:
+	#var hit_vfx := vfx_hit.create_instance() as GPUParticles3D
+	#hit_vfx.global_position = collision_position
+	#hit_vfx.finished.connect(
+		#hit_vfx.queue_free
+	#)
+	#hit_vfx.emitting = true
 #endregion
