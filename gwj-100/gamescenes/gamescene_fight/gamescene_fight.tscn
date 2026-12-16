@@ -82,8 +82,9 @@ shadow_enabled = true
 [node name="FightSceneRoot" type="Node3D" parent="." unique_id=1467436448]
 
 [node name="Planet" parent="FightSceneRoot" unique_id=146446565 instance=ExtResource("2_acnla")]
-noise_speed_shake = 40.0
-noise_shake_strength = 5.0
+noise_speed_shake = 20.0
+noise_shake_strength = 2.0
+shake_decay_rate = 2.0
 
 [node name="PlayerPivot" type="Marker3D" parent="FightSceneRoot" unique_id=868070176]
 unique_name_in_owner = true

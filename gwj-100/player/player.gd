@@ -49,6 +49,8 @@ func _ready() -> void:
 	dash_speed_move = default_speed_move * move_speed_dash_multiplier
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		get_tree().quit()
 	if Input.is_action_just_pressed("debug_00"):
 		_take_stagger()
 	
@@ -82,14 +84,14 @@ func take_damage(damage: int) -> void:
 	
 	invulnerable = true
 	await _tween_hitflash().finished
-	await _tween_invulnerability_flash().finished
+	await _tween_invulnerability_flash(0.33, 3).finished
 	invulnerable = false
 
 func _tween_hitflash() -> Tween:
 	return _tween_flash(HITFLASH_TINT_COLOR, 0.25)
 
-func _tween_invulnerability_flash() -> Tween:
-	return _tween_flash(INVULN_TINT_COLOR, 0.33, 3)
+func _tween_invulnerability_flash(total_duration: float, _loops: int = 0) -> Tween:
+	return _tween_flash(INVULN_TINT_COLOR, total_duration, _loops)
 
 func _tween_flash(flash_color: Color, total_duration: float, _loops: int = 0) -> Tween:
 	var tween := create_tween()
@@ -147,6 +149,7 @@ func _take_stagger() -> void:
 func _start_dash() -> void:
 	if can_dash:
 		can_dash = false
+		invulnerable = true
 		_dash()
 
 func _dash() -> void:
@@ -163,6 +166,8 @@ func _on_dash_cooldown_timer_timeout() -> void:
 func _on_dash_timer_timeout() -> void:
 	_speed_rotation_degrees = default_speed_rotation
 	move_speed = default_speed_move
+	invulnerable = true
+	_tween_invulnerability_flash(0.1, 0)
 #endregion
 
 #region shooting methods
