@@ -2,8 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://dc8vmg2mmgpmy" path="res://assets/fonts/80s-retro-future.ttf" id="1_0q2wx"]
 [ext_resource type="Script" uid="uid://cxjb8bjpb5ytw" path="res://gamescenes/gamescene_fight/gamescene_fight_gui/fight_gui.gd" id="2_ndmqh"]
-[ext_resource type="Shader" uid="uid://mvyggrn5dywh" path="res://common/shaders/glitch_shader.gdshader" id="3_ndmqh"]
-[ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://assets/icon.svg" id="4_1c3f8"]
+[ext_resource type="Texture2D" uid="uid://u8ed058qs427" path="res://assets/textures/pluto_96.png" id="4_ht0v8"]
 [ext_resource type="Shader" uid="uid://c5qn5grj01biy" path="res://common/shaders/speed_lines.gdshader" id="5_ht0v8"]
 [ext_resource type="Texture2D" uid="uid://s3py0lxpy618" path="res://assets/textures/dash_arrow.png" id="6_03sn3"]
 
@@ -39,20 +38,6 @@ border_width_left = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndmqh"]
-shader = ExtResource("3_ndmqh")
-shader_parameter/intensity = 0.5
-shader_parameter/glitch_frequency = 2.0
-shader_parameter/glitch_duration = 0.1
-shader_parameter/red_displacement = 0.02
-shader_parameter/green_displacement = 0.02
-shader_parameter/blue_displacement = 0.02
-shader_parameter/scanline_intensity = 0.3
-shader_parameter/noise_intensity = 0.2
-shader_parameter/slice_intensity = 0.4
-shader_parameter/ghost_intensity = 0.1
-shader_parameter/negative_intensity = 0.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nq3oe"]
 bg_color = Color(1, 1, 1, 1)
@@ -147,69 +132,110 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 80
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VisRoot/MarginContainer" unique_id=1727921328]
 layout_mode = 2
+size_flags_horizontal = 6
 theme_override_constants/separation = 0
 
-[node name="PlanetNameLabel" type="RichTextLabel" parent="VisRoot/MarginContainer/VBoxContainer" unique_id=461581945]
-unique_name_in_owner = true
-use_parent_material = true
-clip_contents = false
+[node name="Control" type="Control" parent="VisRoot/MarginContainer/VBoxContainer" unique_id=50837383]
+visible = false
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 0, 1)
-theme_override_colors/font_shadow_color = Color(1, 0.23921569, 0, 1)
-theme_override_constants/shadow_outline_size = 6
-theme_override_constants/shadow_offset_x = -2
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/normal_font_size = 48
-theme_override_font_sizes/bold_font_size = 48
-bbcode_enabled = true
-text = "PLANET NAME"
-fit_content = true
-autowrap_mode = 0
 
 [node name="HealthProgressBar" type="ProgressBar" parent="VisRoot/MarginContainer/VBoxContainer" unique_id=164589088]
 unique_name_in_owner = true
 use_parent_material = true
-custom_minimum_size = Vector2(0, 36)
+custom_minimum_size = Vector2(880, 24)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_styles/background = SubResource("StyleBoxFlat_pg4hu")
 theme_override_styles/fill = SubResource("StyleBoxFlat_yshm4")
 value = 100.0
 show_percentage = false
 
-[node name="StaggerProgressBar" type="ProgressBar" parent="VisRoot/MarginContainer/VBoxContainer" unique_id=1347363212]
+[node name="HBoxContainer" type="HBoxContainer" parent="VisRoot/MarginContainer/VBoxContainer" unique_id=1327234586]
+layout_mode = 2
+alignment = 1
+
+[node name="Control" type="Control" parent="VisRoot/MarginContainer/VBoxContainer/HBoxContainer" unique_id=116875050]
+layout_mode = 2
+
+[node name="PlanetNameLabel" type="RichTextLabel" parent="VisRoot/MarginContainer/VBoxContainer/HBoxContainer" unique_id=461581945]
 unique_name_in_owner = true
 use_parent_material = true
-custom_minimum_size = Vector2(700, 8)
+clip_contents = false
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.23921569, 0, 1)
+theme_override_constants/shadow_outline_size = 6
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/bold_font_size = 48
+bbcode_enabled = true
+text = "EARTH"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="StaggerProgressBar" type="ProgressBar" parent="VisRoot/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1347363212]
+unique_name_in_owner = true
+use_parent_material = true
+custom_minimum_size = Vector2(512, 8)
+layout_mode = 2
+size_flags_horizontal = 6
 theme_override_styles/background = SubResource("StyleBoxFlat_0muu5")
 theme_override_styles/fill = SubResource("StyleBoxFlat_oeswy")
 step = 1.0
 rounded = true
 show_percentage = false
 
-[node name="TextureRect" type="TextureRect" parent="VisRoot/MarginContainer" unique_id=304491672]
-visible = false
-material = SubResource("ShaderMaterial_ndmqh")
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("4_1c3f8")
-
-[node name="DashProgressBar" type="ProgressBar" parent="VisRoot/MarginContainer" unique_id=1598901621]
+[node name="TimerLabel" type="RichTextLabel" parent="VisRoot/MarginContainer/VBoxContainer/HBoxContainer" unique_id=808009177]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 96)
+use_parent_material = true
+clip_contents = false
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 10
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.23921569, 0, 1)
+theme_override_constants/shadow_outline_size = 6
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/bold_font_size = 48
+bbcode_enabled = true
+text = "00:00"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="VisRoot" unique_id=1635354074]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="DashProgressBar" type="ProgressBar" parent="VisRoot/MarginContainer2" unique_id=1598901621]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_styles/background = SubResource("StyleBoxFlat_nq3oe")
 theme_override_styles/fill = SubResource("StyleBoxFlat_uukso")
@@ -217,7 +243,7 @@ value = 100.0
 fill_mode = 3
 show_percentage = false
 
-[node name="TextureRect" type="TextureRect" parent="VisRoot/MarginContainer/DashProgressBar" unique_id=212353963]
+[node name="TextureRect" type="TextureRect" parent="VisRoot/MarginContainer2/DashProgressBar" unique_id=212353963]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -225,6 +251,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_03sn3")
+expand_mode = 2
+
+[node name="PlayerHealthProgressBar" type="TextureProgressBar" parent="VisRoot/MarginContainer2" unique_id=1770004092]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+max_value = 5.0
+value = 5.0
+rounded = true
+fill_mode = 3
+texture_under = ExtResource("4_ht0v8")
+texture_progress = ExtResource("4_ht0v8")
+tint_under = Color(0.2520276, 0.25202766, 0.25202763, 1)
 
 [node name="SpeedLineColorRect" type="ColorRect" parent="." unique_id=568535624]
 unique_name_in_owner = true

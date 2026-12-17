@@ -1,6 +1,8 @@
 class_name Player extends Node3D
 
 signal player_died
+signal current_health_changed(new_health: int)
+signal max_health_changed(new_max_health: int)
 
 const HITFLASH_TINT_COLOR := Color(1.0, 0.0, 0.0, 0.50)
 const INVULN_TINT_COLOR := Color(1.0, 1.0, 1.0, 0.294)
@@ -28,7 +30,18 @@ var dash_speed_rotation: float
 var dash_speed_move: float
 var can_dash: bool = true
 
-var health: int = 5 
+var current_health: int = 5:
+	set(value):
+		current_health = value
+		current_health_changed.emit(value)
+
+var max_health: int = 5:
+	set(value):
+		max_health = value
+		max_health_changed.emit(value)
+		if value <= 0:
+			player_died.emit()
+
 var invulnerable: bool = false
 
 var can_shoot: bool = true
@@ -50,11 +63,7 @@ var punch_id: int = 0
 @onready var dash_gui_timer: Timer = %DashGuiTimer
 
 func _ready() -> void:
-	default_speed_rotation = _speed_rotation_degrees
-	dash_speed_rotation = default_speed_rotation * rotation_speed_dash_multiplier
-	
-	default_speed_move = move_speed
-	dash_speed_move = default_speed_move * move_speed_dash_multiplier
+	current_health = max_health
 
 func _physics_process(delta: float) -> void:
 	if not dash_cooldown_timer.is_stopped():
@@ -64,10 +73,8 @@ func _physics_process(delta: float) -> void:
 	
 	if planet:
 		player_mesh.look_at(planet.global_position, Vector3(0, 1, 0), true)
-	if Input.is_action_just_pressed("ui_cancel"):
-		get_tree().quit()
 	if Input.is_action_just_pressed("debug_00"):
-		_take_stagger()
+		take_damage(1)
 	
 	if taking_stagger:
 		return
@@ -91,12 +98,18 @@ func _physics_process(delta: float) -> void:
 	if planet.stagger_active and Input.is_action_just_pressed("shoot"):
 		_take_stagger()
 
+func load_player_movement() -> void:
+	default_speed_rotation = _speed_rotation_degrees
+	dash_speed_rotation = default_speed_rotation * rotation_speed_dash_multiplier
+	
+	default_speed_move = move_speed
+	dash_speed_move = default_speed_move * move_speed_dash_multiplier
+
 #region damage methods
 func take_damage(damage: int) -> void:
-	health -= 1
+	current_health -= 1
 	
-	if health <= 0:
-		player_died.emit()
+	if current_health <= 0:
 		return
 	
 	invulnerable = true
@@ -217,7 +230,6 @@ func _dash() -> void:
 	fight_gui.tween_temporary_speed_lines(0.15)
 	_speed_rotation_degrees = dash_speed_rotation
 	move_speed = dash_speed_move
-	
 	dash_cooldown_timer.start()
 	dash_timer.start()
 
