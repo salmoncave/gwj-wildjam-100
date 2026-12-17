@@ -20,12 +20,12 @@ metadata/_custom_type_script = "uid://lrju7e6jclh3"
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2fe6p"]
 panorama = ExtResource("2_2fe6p")
 
-[sub_resource type="Sky" id="Sky_g2swk"]
+[sub_resource type="Sky" id="Sky_1y3nd"]
 sky_material = SubResource("PanoramaSkyMaterial_2fe6p")
 
 [sub_resource type="Environment" id="Environment_8reic"]
 background_mode = 2
-sky = SubResource("Sky_g2swk")
+sky = SubResource("Sky_1y3nd")
 
 [sub_resource type="Curve" id="Curve_8reic"]
 _limits = [-25.0, 25.0, 0.0, 360.0]

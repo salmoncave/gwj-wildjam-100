@@ -1,0 +1,371 @@
+[gd_scene format=3 uid="uid://v0ks2g7neln1"]
+
+[ext_resource type="Script" uid="uid://ll1q27wkrjml" path="res://gamescenes/game_scene.gd" id="1_j4dwv"]
+[ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="2_87ddi"]
+[ext_resource type="Texture2D" uid="uid://poh6mprim1lg" path="res://assets/textures/eye_brow_test.png" id="3_mrs16"]
+[ext_resource type="FontFile" uid="uid://dhoyaogxkaflc" path="res://assets/fonts/Crunchyfont.otf" id="4_2g8yd"]
+[ext_resource type="ArrayMesh" uid="uid://cmbglm5wiyybv" path="res://assets/models/boxing_glove_l.obj" id="4_gru6i"]
+[ext_resource type="Material" uid="uid://v8eemur674uw" path="res://assets/models/glove_texture.tres" id="5_ykrtm"]
+[ext_resource type="ArrayMesh" uid="uid://dvx4f3argtk4q" path="res://assets/models/boxing_glove_r.obj" id="6_fb6o5"]
+
+[sub_resource type="Animation" id="Animation_2g8yd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(7.0441623, -2.1855694e-08, -2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node3D/Camera3D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.1832372, 2.2704027)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node3D/Camera3D:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.08989177, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MeshInstance3D/MeshInstance3D:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5601376, -0.7439267, -2.5360417)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MeshInstance3D/MeshInstance3D2:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.32692, -2.6574345, -3.0212169)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Node3D2/BoxingGloveL:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Node3D2/BoxingGloveR:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_mrs16"]
+resource_name = "cutscene"
+length = 21.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(12.209, 0, -2), Vector3(-18.511, 0, -2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2, 2.5, 3, 10, 11, 14, 15, 18.5, 21),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.34906584), Vector3(0, 0, -0.34906584), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 1.5707964, 0), Vector3(0, 4.712389, 0), Vector3(0, 6.2831855, 0), Vector3(0, 6.2831855, 0), Vector3(0.7853982, 6.2831855, 0), Vector3(0.7853982, 6.2831855, 0), Vector3(0.08726646, 6.2831855, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 10, 15, 15.15, 15.2, 15.25, 15.3, 15.35, 15.4, 15.45, 15.5, 15.55, 15.6, 15.65, 15.700001, 15.75, 15.8, 15.849999, 15.9, 15.95, 16, 16.05, 16.099998, 16.15, 16.2, 16.25, 16.3, 16.35, 16.4, 16.45, 16.5, 16.55, 16.6, 16.650002, 16.7, 16.75, 16.8, 16.85, 16.900002, 16.95, 17, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-0.032247048, 0.02052085, 0), Vector3(-0.11, 0.07, 0), Vector3(0.085, 0.075, 0), Vector3(-0.02, -0.09, 0), Vector3(0, 0, 0), Vector3(0.09, 0.085, 0), Vector3(-0.02, -0.09, 0), Vector3(-0.11, -0.055, 0), Vector3(-0.11, 0.07, 0), Vector3(-0.11, -0.055, 0), Vector3(0, 0, 0), Vector3(0.085, -0.17, 0), Vector3(-0.11, -0.055, 0), Vector3(-0.095, 0.06, 0), Vector3(-0.11, 0.07, 0), Vector3(0.085, 0.075, 0), Vector3(-0.02, -0.09, 0), Vector3(0, 0, 0), Vector3(0.09, 0.085, 0), Vector3(-0.02, -0.09, 0), Vector3(-0.11, -0.055, 0), Vector3(-0.11, 0.07, 0), Vector3(-0.11, -0.055, 0), Vector3(0, 0, 0), Vector3(0.085, -0.17, 0), Vector3(-0.11, -0.055, 0), Vector3(-0.095, 0.06, 0), Vector3(-0.032247048, 0.02052085, 0), Vector3(-0.11, 0.07, 0), Vector3(0.085, 0.075, 0), Vector3(-0.02, -0.09, 0), Vector3(0, 0, 0), Vector3(0.09, 0.085, 0), Vector3(-0.02, -0.09, 0), Vector3(-0.11, -0.055, 0), Vector3(-0.11, 0.07, 0), Vector3(-0.11, -0.055, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node3D/Camera3D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.1832372, 2.2704027), Vector3(0, 0.1832372, 2.2704027)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node3D/Camera3D:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.08989177, 0, 0), Vector3(-0.08989177, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MeshInstance3D/MeshInstance3D:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 4.733333, 5, 11, 12.9, 13),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5601376, -0.7439267, -2.5360417), Vector3(-1.5601376, -0.7439267, -2.5360417), Vector3(-1.0629056, -1.1100295, -2.0472713), Vector3(-1.0629056, -1.1100295, -2.0472713), Vector3(-1.0629056, -1.1100295, -2.0472713), Vector3(-2.3195426, -1.1100295, -2.0472713)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MeshInstance3D/MeshInstance3D2:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 4.733333, 5, 11, 12.9, 13),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1.32692, -2.6574345, -3.0212169), Vector3(1.32692, -2.6574345, -3.0212169), Vector3(1.0438681, -0.78180176, -0.7640315), Vector3(1.0438681, -0.7818017, -0.7640314), Vector3(1.0438681, -0.7818017, -0.7640314), Vector3(1.0197614, 1.6042125, 1.432448)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Node3D2/BoxingGloveL:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 17.9, 18),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Node3D2/BoxingGloveR:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 17.9, 18),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2g8yd"]
+_data = {
+&"RESET": SubResource("Animation_2g8yd"),
+&"cutscene": SubResource("Animation_mrs16")
+}
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_87ddi"]
+panorama = ExtResource("2_87ddi")
+
+[sub_resource type="Sky" id="Sky_1y3nd"]
+sky_material = SubResource("PanoramaSkyMaterial_87ddi")
+
+[sub_resource type="Environment" id="Environment_mrs16"]
+background_mode = 2
+sky = SubResource("Sky_1y3nd")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_87ddi"]
+load_path = "res://.godot/imported/pluto_texture.jpg-a1514ac00948a44026a1d145b214d092.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mrs16"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("CompressedTexture2D_87ddi")
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_2g8yd"]
+material = SubResource("StandardMaterial3D_mrs16")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cminf"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("3_mrs16")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i2p60"]
+material = SubResource("StandardMaterial3D_cminf")
+size = Vector2(0.3, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dc07o"]
+shading_mode = 0
+albedo_color = Color(0.20152658, 0.20152658, 0.20152658, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mhw8u"]
+material = SubResource("StandardMaterial3D_dc07o")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2g8yd"]
+shading_mode = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mrs16"]
+material = SubResource("StandardMaterial3D_2g8yd")
+top_radius = 0.01
+bottom_radius = 0.01
+height = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhw8u"]
+shading_mode = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2g8yd"]
+material = SubResource("StandardMaterial3D_mhw8u")
+orientation = 2
+
+[node name="GamesceneIntroCutscene" type="Node" unique_id=1467619009]
+script = ExtResource("1_j4dwv")
+metadata/_custom_type_script = "uid://ll1q27wkrjml"
+
+[node name="3DRoot" type="Node3D" parent="." unique_id=1732279237]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="3DRoot" unique_id=1029335047]
+libraries/ = SubResource("AnimationLibrary_2g8yd")
+autoplay = &"cutscene"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="3DRoot" unique_id=1044229609]
+environment = SubResource("Environment_mrs16")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="3DRoot" unique_id=1430827163]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="3DRoot" unique_id=1605411378]
+mesh = SubResource("SphereMesh_2g8yd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="3DRoot/MeshInstance3D" unique_id=1668119468]
+transform = Transform3D(-0.9904194, -0.13790296, -0.0072177453, -0.006066976, -0.008763293, 0.99994314, -0.13795833, 0.99040693, 0.007842681, -0.18461657, 0.10467261, 0.40961283)
+mesh = SubResource("PlaneMesh_i2p60")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="3DRoot/MeshInstance3D" unique_id=163858777]
+transform = Transform3D(0.9329041, 0.34213817, -0.11239368, -0.028996527, -0.23971887, -0.97040987, -0.35895675, 0.9085582, -0.21371378, 0.1988201, 0.104118496, 0.4436277)
+mesh = SubResource("PlaneMesh_i2p60")
+
+[node name="Node3D2" type="Node3D" parent="3DRoot" unique_id=1681444883]
+transform = Transform3D(-1.6734587e-07, 1.2363448e-07, 1, 0.24691793, 0.9690364, -7.848564e-08, -0.9690364, 0.24691793, -1.926918e-07, 0, 0, 0)
+
+[node name="BoxingGloveL" type="MeshInstance3D" parent="3DRoot/Node3D2" unique_id=236884094]
+transform = Transform3D(-0.24617271, -0.100621246, 0.4234081, -0.13865109, 0.4792375, 0.033276122, -0.41252267, -0.101028666, -0.2638529, -0.81457746, -0.5, 0.3899664)
+visible = false
+mesh = ExtResource("4_gru6i")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("5_ykrtm")
+
+[node name="BoxingGloveR" type="MeshInstance3D" parent="3DRoot/Node3D2" unique_id=1906605354]
+transform = Transform3D(-0.2180204, -6.587461e-09, -0.44996345, -0.13562216, 0.47674778, 0.065712884, 0.42903817, 0.15070353, -0.20788148, -0.8970001, -0.5, -0.40168685)
+visible = false
+mesh = ExtResource("6_fb6o5")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("5_ykrtm")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="3DRoot/Node3D2" unique_id=511425580]
+transform = Transform3D(2.0858124e-09, -0.50960517, -0.8604085, 8.0462016e-08, 0.8604085, -0.50960517, 1, -6.816724e-08, 4.2798504e-08, -1.3224115, -0.16311318, 1.5882733e-08)
+
+[node name="Node3D" type="Node3D" parent="3DRoot" unique_id=829739256]
+
+[node name="Camera3D" type="Camera3D" parent="3DRoot/Node3D" unique_id=1409501821]
+transform = Transform3D(1, 0, 0, 0, 0.99596244, 0.08977076, 0, -0.08977076, 0.99596244, 0, 0.1832372, 2.2704027)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="3DRoot" unique_id=496397337]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 7.0441623, -2.1855694e-08, -2)
+mesh = SubResource("CylinderMesh_mhw8u")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="3DRoot/MeshInstance3D2" unique_id=760353666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.123617e-08, -0.7146001, 0)
+mesh = SubResource("CylinderMesh_mrs16")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="3DRoot/MeshInstance3D2/MeshInstance3D3" unique_id=140846323]
+transform = Transform3D(0.30000004, 2.842171e-14, 0, 0, 5.1876087, 0, 0, 0, 1, -2.50825e-07, -5.738207, 0)
+mesh = SubResource("PlaneMesh_2g8yd")
+
+[node name="Label3D" type="Label3D" parent="3DRoot/MeshInstance3D2/MeshInstance3D3" unique_id=1864595439]
+transform = Transform3D(-4.3711395e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -2.4998468e-07, -5.7189846, 0.015354633)
+modulate = Color(0.15487596, 0.154876, 0.15487596, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "UR NOT A PLANET ANYMORE LOL - EARTH"
+font = ExtResource("4_2g8yd")
+font_size = 128
