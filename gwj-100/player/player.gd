@@ -46,6 +46,7 @@ var punch_id: int = 0
 
 @onready var glove_l_marker_3d: Marker3D = %GloveLMarker3D
 @onready var glove_r_marker_3d: Marker3D = %GloveRMarker3D
+@onready var dash_gui_timer: Timer = %DashGuiTimer
 
 func _ready() -> void:
 	default_speed_rotation = _speed_rotation_degrees
@@ -55,6 +56,11 @@ func _ready() -> void:
 	dash_speed_move = default_speed_move * move_speed_dash_multiplier
 
 func _physics_process(delta: float) -> void:
+	if not dash_cooldown_timer.is_stopped():
+		fight_gui.dash_progress_bar.value = (
+		fight_gui.dash_progress_bar.max_value - dash_cooldown_timer.time_left
+		)
+	
 	player_mesh.look_at(planet.global_position, Vector3(0, 1, 0), true)
 	if Input.is_action_just_pressed("ui_cancel"):
 		get_tree().quit()
@@ -78,6 +84,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("shoot"):
 		if not planet.stagger_active:
 			_shoot()
+	#elif Input.is_action_just_released("shoot"):
+		#fight_gui.toggle_grey_out_dash_indicator(false)
 	if planet.stagger_active and Input.is_action_just_pressed("shoot"):
 		_take_stagger()
 
@@ -198,6 +206,7 @@ func _perform_stagger_hit() -> void:
 #region dash methods
 func _start_dash() -> void:
 	if can_dash and not is_punching:
+		fight_gui.toggle_grey_out_dash_indicator(true)
 		can_dash = false
 		invulnerable = true
 		_dash()
@@ -211,6 +220,8 @@ func _dash() -> void:
 	dash_timer.start()
 
 func _on_dash_cooldown_timer_timeout() -> void:
+	if not is_punching:
+		fight_gui.toggle_grey_out_dash_indicator(false)
 	can_dash = true
 
 func _on_dash_timer_timeout() -> void:
@@ -229,8 +240,9 @@ func _shoot() -> void:
 		
 		_spawn_projectile()
 		
-		is_punching = true
+		fight_gui.toggle_grey_out_dash_indicator(true)
 		can_shoot = false
+		is_punching = true
 		
 		if punch_id == 0:
 			punch_id = 1
@@ -249,6 +261,7 @@ func _shoot() -> void:
 		
 		can_shoot = true
 		is_punching = false
+		dash_gui_timer.start()
 		animation_player.play("idle_fist_float")
 
 func _spawn_projectile() -> Projectile:
@@ -260,3 +273,8 @@ func _spawn_projectile() -> Projectile:
 	return new_projectile
 
 #endregion
+
+
+func _on_dash_gui_timer_timeout() -> void:
+	if not is_punching:
+		fight_gui.toggle_grey_out_dash_indicator(false)

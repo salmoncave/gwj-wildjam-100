@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://mvyggrn5dywh" path="res://common/shaders/glitch_shader.gdshader" id="3_ndmqh"]
 [ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://assets/icon.svg" id="4_1c3f8"]
 [ext_resource type="Shader" uid="uid://c5qn5grj01biy" path="res://common/shaders/speed_lines.gdshader" id="5_ht0v8"]
+[ext_resource type="Texture2D" uid="uid://s3py0lxpy618" path="res://assets/textures/dash_arrow.png" id="6_03sn3"]
 
 [sub_resource type="Theme" id="Theme_2a3mc"]
 default_font = ExtResource("1_0q2wx")
@@ -52,6 +53,31 @@ shader_parameter/noise_intensity = 0.2
 shader_parameter/slice_intensity = 0.4
 shader_parameter/ghost_intensity = 0.1
 shader_parameter/negative_intensity = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nq3oe"]
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uukso"]
+bg_color = Color(0.21176471, 0.21176471, 0.21176471, 0.49019608)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_nq3oe"]
 noise_type = 5
@@ -178,6 +204,27 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("4_1c3f8")
+
+[node name="DashProgressBar" type="ProgressBar" parent="VisRoot/MarginContainer" unique_id=1598901621]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_styles/background = SubResource("StyleBoxFlat_nq3oe")
+theme_override_styles/fill = SubResource("StyleBoxFlat_uukso")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="TextureRect" type="TextureRect" parent="VisRoot/MarginContainer/DashProgressBar" unique_id=212353963]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_03sn3")
 
 [node name="SpeedLineColorRect" type="ColorRect" parent="." unique_id=568535624]
 unique_name_in_owner = true

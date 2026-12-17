@@ -11,12 +11,18 @@ var _current_health_tween: Tween
 @onready var black_bar_2: ColorRect = %BlackBar2
 @onready var vis_root: Control = %VisRoot
 @onready var speed_line_color_rect: ColorRect = %SpeedLineColorRect
+@onready var dash_progress_bar: ProgressBar = %DashProgressBar
+
+@onready var player: Player = %Player
 
 var _speed_line_tween: Tween
 var _black_bar_1_y: float
 var _black_bar_2_y: float
 
 func _ready() -> void:
+	dash_progress_bar.max_value = player.dash_cooldown_timer.wait_time
+	dash_progress_bar.value = dash_progress_bar.max_value
+	
 	_black_bar_1_y = black_bar_1.position.y
 	_black_bar_2_y = black_bar_2.position.y
 
@@ -66,6 +72,12 @@ func tween_black_bars(tween_duration: float, _tween_in: bool = true) -> void:
 	tween.parallel().tween_property(
 		black_bar_2, "position:y", black_bar_2_y, tween_duration
 		)
+
+func toggle_grey_out_dash_indicator(toggle: bool) -> void:
+	if toggle:
+		dash_progress_bar.modulate = Color(0.119, 0.119, 0.119, 1.0)
+	else:
+		dash_progress_bar.modulate = Color.WHITE
 
 func tween_temporary_speed_lines(fade_duration: float, _is_tween_in: bool = true, _hide_after: bool = true) -> void:
 	var starting_mask_size := 0.5
