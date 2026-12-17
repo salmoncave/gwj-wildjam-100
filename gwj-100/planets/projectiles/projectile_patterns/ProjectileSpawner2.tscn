@@ -13,6 +13,7 @@ script = ExtResource("1_4wd8s")
 projectile_dir_change = 1.0
 projectile_count = 4
 projectile_dir_change_step = 1.0
+projectile_dist_meters = 50.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=145115966]
 mesh = SubResource("BoxMesh_mc8wq")

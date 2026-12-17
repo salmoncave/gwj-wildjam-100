@@ -13,8 +13,8 @@ var rotation_direction: Vector3
 @onready var mesh_instance_3d: MeshInstance3D = %MeshInstance3D	
 
 ## Projectile movement
-func _physics_process(delta: float) -> void:
-	pass
+
+
 ## Lifetime timer timeout
 func _on_timer_timeout() -> void:
 	queue_free()
