@@ -24,7 +24,9 @@ material = SubResource("StandardMaterial3D_i7yku")
 script = ExtResource("1_0js2k")
 
 [node name="ProjectileSpawner2" parent="." unique_id=1639172507 instance=ExtResource("2_0js2k")]
-projectile_dir_change = 2.735
+projectile_dir_change = 20.0
+projectile_count = 10
+projectile_dir_change_step = 10.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=330657190]
 environment = SubResource("Environment_2ergc")
