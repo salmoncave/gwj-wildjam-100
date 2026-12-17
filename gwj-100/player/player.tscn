@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dhorsyombp6sp" path="res://assets/textures/player/right_arm.png" id="4_yw30f"]
 [ext_resource type="ArrayMesh" uid="uid://cmbglm5wiyybv" path="res://assets/models/boxing_glove_l.obj" id="5_g6k8r"]
 [ext_resource type="ArrayMesh" uid="uid://dvx4f3argtk4q" path="res://assets/models/boxing_glove_r.obj" id="6_boad6"]
+[ext_resource type="Material" uid="uid://v8eemur674uw" path="res://assets/models/glove_texture.tres" id="6_rgyib"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i2p60"]
 
@@ -293,6 +294,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 transform = Transform3D(-0.8660255, 0.1294095, 0.48296297, 0, 0.9659255, -0.25881907, -0.5000001, -0.22414383, -0.83651626, -0.874, -0.5, 1.249)
 mesh = ExtResource("5_g6k8r")
 skeleton = NodePath("../../..")
+surface_material_override/0 = ExtResource("6_rgyib")
 
 [node name="GloveLMarker3D" type="Marker3D" parent="PlayerMesh/ArmRoot/BoxingGloveL" unique_id=1219312022]
 unique_name_in_owner = true
@@ -302,6 +304,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.1)
 transform = Transform3D(-0.8660254, 0.12940949, -0.48296303, 0, 0.9659255, 0.25881907, 0.50000006, 0.2241438, -0.8365164, -0.897, -0.5, -1.274)
 mesh = ExtResource("6_boad6")
 skeleton = NodePath("../../..")
+surface_material_override/0 = ExtResource("6_rgyib")
 
 [node name="GloveRMarker3D" type="Marker3D" parent="PlayerMesh/ArmRoot/BoxingGloveR" unique_id=1195674429]
 unique_name_in_owner = true
