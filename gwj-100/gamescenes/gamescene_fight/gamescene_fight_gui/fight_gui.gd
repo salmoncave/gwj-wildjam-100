@@ -13,6 +13,23 @@ var _current_health_tween: Tween
 @onready var speed_line_color_rect: ColorRect = %SpeedLineColorRect
 
 var _speed_line_tween: Tween
+var _black_bar_1_y: float
+var _black_bar_2_y: float
+
+func _ready() -> void:
+	_black_bar_1_y = black_bar_1.position.y
+	_black_bar_2_y = black_bar_2.position.y
+
+func toggle_planet_gui_visibility(toggle: bool, _toggle_health_only: bool = false) -> void:
+	if _toggle_health_only:
+		planet_name_label.self_modulate = Color(1.0, 1.0, 1.0, 0.0)
+		planet_name_label.visible = toggle
+		health_progress_bar.visible = toggle
+	else:
+		planet_name_label.self_modulate = Color(1.0, 1.0, 1.0, 1.0)
+		planet_name_label.visible = toggle
+		stagger_progress_bar.visible = toggle
+		health_progress_bar.visible = toggle
 
 func set_planet_name(name_string: String) -> void:
 	planet_name_label.text = name_string
@@ -37,19 +54,20 @@ func _on_planet_stagger_health_changed(new_stagger_health: int) -> void:
 	else:
 		stagger_progress_bar.value = new_stagger_health
 
-func tween_black_bars(tween_duration: float, on_screen_duration: float) -> void:
+func tween_black_bars(tween_duration: float, _tween_in: bool = true) -> void:
 	var tween := create_tween()
+	var black_bar_1_y = 0.0 if _tween_in else _black_bar_1_y
+	var black_bar_2_y = black_bar_2.position.y - black_bar_2.size.y if _tween_in else _black_bar_2_y
 	
 	#tween.set_parallel(true)
 	tween.tween_property(
-		black_bar_1, "position:y", 0.0, tween_duration
+		black_bar_1, "position:y", black_bar_1_y, tween_duration
 		)
 	tween.parallel().tween_property(
-		black_bar_2, "position:y", black_bar_2.position.y - black_bar_2.size.y, tween_duration
+		black_bar_2, "position:y", black_bar_2_y, tween_duration
 		)
-	
 
-func tween_temporary_speed_lines(on_screen_duration: float, fade_in_duration: float, fade_out_duration: float) -> void:
+func tween_temporary_speed_lines(fade_duration: float, _is_tween_in: bool = true, _hide_after: bool = true) -> void:
 	var starting_mask_size := 0.5
 	var ending_mask_size := 0.1
 	
@@ -58,20 +76,25 @@ func tween_temporary_speed_lines(on_screen_duration: float, fade_in_duration: fl
 	
 	_speed_line_tween = create_tween()
 	
-	_set_speed_line_mask_size(starting_mask_size)
+	if _is_tween_in:
+		_set_speed_line_mask_size(starting_mask_size)
+	else:
+		_set_speed_line_mask_size(ending_mask_size)
 	
 	speed_line_color_rect.visible = true
 	
-	_speed_line_tween.tween_method(
-		_set_speed_line_mask_size, starting_mask_size, ending_mask_size, fade_in_duration
-		)
+	if _is_tween_in:
+		_speed_line_tween.tween_method(
+			_set_speed_line_mask_size, starting_mask_size, ending_mask_size, fade_duration
+			)
+	else:
+		_speed_line_tween.tween_method(
+			_set_speed_line_mask_size, ending_mask_size, starting_mask_size, fade_duration
+			)
 	
-	_speed_line_tween.tween_method(
-		_set_speed_line_mask_size, ending_mask_size, starting_mask_size, fade_out_duration
-		).set_delay(on_screen_duration)
-	
-	await _speed_line_tween.finished
-	speed_line_color_rect.visible = false
+	if _hide_after:
+		await _speed_line_tween.finished
+		speed_line_color_rect.visible = false
 
 func _set_speed_line_mask_size(new_mask_size: float) -> void:
 	speed_line_color_rect.material.set_shader_parameter('mask_size', new_mask_size)

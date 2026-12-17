@@ -115,10 +115,15 @@ func _get_noise_offset(delta: float) -> Vector3:
 
 
 #region Health Methods
-func take_damage(damage: int, stagger_damage: int, collision_position: Vector3) -> void:
+func take_percentage_health_damage(percentage: float) -> void:
+	var percentage_health := int(percentage * _current_health)
+	take_damage(percentage_health, 0)
+
+func take_damage(damage: int, stagger_damage: int, _collision_position: Vector3 = Vector3.ZERO) -> void:
 	_current_health -= damage
 	_current_stagger_health += stagger_damage
-	_spawn_hit_vfx(collision_position)
+	if not _collision_position == Vector3.ZERO:
+		_spawn_hit_vfx(_collision_position)
 	_start_shake()
 
 func _spawn_hit_vfx(collision_position: Vector3) -> void:
@@ -131,6 +136,7 @@ func _spawn_hit_vfx(collision_position: Vector3) -> void:
 
 func reset_stagger() -> void:
 	_current_stagger_health = 0
+	stagger_active = false
 	stagger_reset.emit()
 
 func spawn_new_weakpoint() -> void:

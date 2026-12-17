@@ -114,8 +114,14 @@ func _tween_flash(flash_color: Color, total_duration: float, _loops: int = 0) ->
 #endregion
 
 func _take_stagger() -> void:
+	var previous_y := global_position.y
+	var previous_height_follow_offset := player_camera.height_follow_offset_y
+	var previous_camera_x_pos := player_camera.position.x
+	var previous_pivot_dist := player_pivot.pivot_dist_meters
+	
 	taking_stagger = true
-	fight_gui.vis_root.visible = false
+	fight_gui.toggle_planet_gui_visibility(false)
+	
 	if planet.active_weakspot:
 		planet.active_weakspot.visible = false
 	
@@ -123,13 +129,13 @@ func _take_stagger() -> void:
 	var radius_offset: float = 5.0
 	var tween_duration: float = 1.0
 	
-	var pos_tween := create_tween()
-	
-	fight_gui.tween_black_bars(tween_duration, 1.0)
-	fight_gui.tween_temporary_speed_lines(5.0, tween_duration, tween_duration)
+	fight_gui.tween_black_bars(tween_duration, true)
+	fight_gui.tween_temporary_speed_lines(1.5, true, false)
 	#player_camera.follow_node = null
 	
+	var pos_tween := create_tween()
 	pos_tween.set_parallel(true)
+	
 	pos_tween.tween_property(
 		self, "position:y", 0.0, tween_duration
 	)
@@ -144,11 +150,48 @@ func _take_stagger() -> void:
 	)
 	
 	await pos_tween.finished
-	planet.perform_screen_shakes(5, 0.25)
+	
+	fight_gui.toggle_planet_gui_visibility(true, true)
+	#move to animated method that shakes on hit
+	#planet.perform_screen_shakes(5, 0.25)
+	for i in range(5):
+		_perform_stagger_hit()
+		await get_tree().create_timer(0.5).timeout
 	#player_camera.perform_screen_shakes(6, 0.75)
 	
-	##very last step
+	#AFTER STAGGER
+	fight_gui.tween_temporary_speed_lines(1.5, false)
+	fight_gui.tween_black_bars(tween_duration, false)
+	
+	pos_tween = create_tween()
+	pos_tween.set_parallel(true)
+	
+	pos_tween.tween_property(
+		self, "position:y", previous_y, tween_duration
+	)
+	pos_tween.tween_property(
+		player_pivot, "pivot_dist_meters", previous_pivot_dist, tween_duration
+		)
+	pos_tween.tween_property(
+		player_camera, "height_follow_offset_y", previous_height_follow_offset, tween_duration
+	)
+	pos_tween.tween_property(
+		player_camera, "position:x", previous_camera_x_pos, tween_duration
+	)
+	
 	planet.reset_stagger()
+	await pos_tween.finished
+	
+	if planet.active_weakspot:
+		planet.active_weakspot.visible = true
+	
+	fight_gui.toggle_planet_gui_visibility(true)
+	##very last step
+	taking_stagger = false
+
+
+func _perform_stagger_hit() -> void:
+	planet.take_percentage_health_damage(0.05)
 
 #region dash methods
 func _start_dash() -> void:
@@ -158,7 +201,7 @@ func _start_dash() -> void:
 		_dash()
 
 func _dash() -> void:
-	fight_gui.tween_temporary_speed_lines(0.15, 0.1, 0.1)
+	fight_gui.tween_temporary_speed_lines(0.15)
 	_speed_rotation_degrees = dash_speed_rotation
 	move_speed = dash_speed_move
 	
@@ -173,6 +216,7 @@ func _on_dash_timer_timeout() -> void:
 	move_speed = default_speed_move
 	invulnerable = true
 	_tween_invulnerability_flash(0.1, 0)
+	fight_gui.tween_temporary_speed_lines(0.15, false)
 #endregion
 
 #region shooting methods
