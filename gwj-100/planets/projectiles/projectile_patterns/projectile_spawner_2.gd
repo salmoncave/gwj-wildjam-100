@@ -15,22 +15,24 @@ func _ready() -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	#if Input.is_action_just_released("ui_select"):
-	spawn_projectile(theta)
+	if Input.is_action_just_released("ui_select"):
+		spawn_projectile(theta)
 
 func spawn_projectile(angle) -> Projectile:
 	var active_projectile_pivot : Projectile
 	
 	if spawned_projectiles == false:
 		spawned_projectiles = true
-		spawn_timer.start(2)
+		spawn_timer.start(6)
 		
 		theta = angle + projectile_dir_change
 		for i in range(projectile_count):
 			active_projectile_pivot = projectile_pivot.create_instance() as Projectile
 			var active_projectile = active_projectile_pivot.mesh_instance_3d
-			active_projectile.position.x = projectile_dist_meters
 			active_projectile.rotation = Vector3(sin(angle + (projectile_dir_change_step * i)), cos(angle + (projectile_dir_change_step * i)), 0)
+			active_projectile.position.x = projectile_dist_meters
+			#active_projectile.position.y = active_projectile.position.y + active_projectile.rotation.y 
+			
 	
 	
 	return active_projectile_pivot
