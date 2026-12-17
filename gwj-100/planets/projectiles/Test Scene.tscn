@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://befwltug4tabt"]
 
 [ext_resource type="Script" uid="uid://owhge44dcx5s" path="res://planets/projectiles/test_scene.gd" id="1_0js2k"]
-[ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_patterns/ProjectileSpawner2.tscn" id="2_0js2k"]
+[ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_spawners/pringle_projectile_spawner.tscn" id="2_0js2k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0js2k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

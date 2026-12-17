@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://uo71wkqhaokd"]
 
-[ext_resource type="Script" uid="uid://bdp1f74ljscjg" path="res://planets/projectiles/projectile_patterns/projectile_spawner_2.gd" id="1_4wd8s"]
+[ext_resource type="Script" uid="uid://bdp1f74ljscjg" path="res://planets/projectiles/projectile_spawners/PringleProjectileSpawner.gd" id="1_4wd8s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7yku"]
 albedo_color = Color(0.97566444, 4.5724214e-06, 1.540184e-06, 1)
