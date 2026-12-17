@@ -33,6 +33,7 @@ func _spawn_planet(load_planet_data: PlanetData) -> Planet:
 	_section_degrees = 360.0 / float(_num_sections)
 	
 	_set_player_parameters(load_planet_data)
+	player.load_player_movement()
 	
 	return spawned_planet
 

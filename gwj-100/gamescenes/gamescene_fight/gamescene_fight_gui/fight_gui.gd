@@ -6,12 +6,14 @@ var _current_health_tween: Tween
 @onready var planet_name_label: RichTextLabel = %PlanetNameLabel
 @onready var health_progress_bar: ProgressBar = %HealthProgressBar
 @onready var stagger_progress_bar: ProgressBar = %StaggerProgressBar
+@onready var player_health_progress_bar: TextureProgressBar = %PlayerHealthProgressBar
 
 @onready var black_bar_1: ColorRect = %BlackBar1
 @onready var black_bar_2: ColorRect = %BlackBar2
 @onready var vis_root: Control = %VisRoot
 @onready var speed_line_color_rect: ColorRect = %SpeedLineColorRect
 @onready var dash_progress_bar: ProgressBar = %DashProgressBar
+@onready var timer_label: RichTextLabel = %TimerLabel
 
 @onready var player: Player = %Player
 
@@ -19,12 +21,30 @@ var _speed_line_tween: Tween
 var _black_bar_1_y: float
 var _black_bar_2_y: float
 
+var time: float = 0.0
+
 func _ready() -> void:
 	dash_progress_bar.max_value = player.dash_cooldown_timer.wait_time
 	dash_progress_bar.value = dash_progress_bar.max_value
 	
 	_black_bar_1_y = black_bar_1.position.y
 	_black_bar_2_y = black_bar_2.position.y
+	
+	player.current_health_changed.connect(_on_player_current_health_changed)
+	player.max_health_changed.connect(_on_player_max_health_changed)
+	player.player_died.connect(_on_player_player_died)
+	
+	player_health_progress_bar.value = player.current_health
+	player_health_progress_bar.max_value = player.max_health
+
+func _physics_process(_delta: float) -> void:
+	time += _delta
+	
+	var minutes := int(time / 60.0)
+	var sec := int(time) % 60
+	var msec := int((time - int(time)) * 100.0)
+	
+	timer_label.text = "%02d:%02d.%02d" % [minutes, sec, msec]
 
 func toggle_planet_gui_visibility(toggle: bool, _toggle_health_only: bool = false) -> void:
 	if _toggle_health_only:
@@ -36,6 +56,7 @@ func toggle_planet_gui_visibility(toggle: bool, _toggle_health_only: bool = fals
 		planet_name_label.visible = toggle
 		stagger_progress_bar.visible = toggle
 		health_progress_bar.visible = toggle
+		timer_label.visible = toggle
 
 func set_planet_name(name_string: String) -> void:
 	planet_name_label.text = name_string
@@ -142,3 +163,27 @@ func _tween_progressbar_value(progress_bar: ProgressBar, new_value: float) -> vo
 	tween.tween_property(
 		progress_bar, "value", new_value, tween_duration
 	)
+
+func _tween_critical_health_indicator() -> void:
+	var tint := Color(1.0, 0.0, 0.0, 1.0)
+	var tween_duration: float = 0.25
+	var critical_tween := create_tween()
+	
+	critical_tween.set_loops()
+	critical_tween.tween_property(
+		player_health_progress_bar, "self_modulate", tint, tween_duration
+	)
+	critical_tween.tween_property(
+		player_health_progress_bar, "self_modulate", Color.WHITE, tween_duration
+	)
+
+func _on_player_player_died() -> void:
+	pass # Replace with function body.
+
+func _on_player_current_health_changed(new_health: int) -> void:
+	player_health_progress_bar.value = new_health
+	if new_health == 1:
+		_tween_critical_health_indicator()
+
+func _on_player_max_health_changed(new_max_health: int) -> void:
+	player_health_progress_bar.max_value = new_max_health
