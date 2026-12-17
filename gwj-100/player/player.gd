@@ -5,6 +5,8 @@ signal player_died
 const HITFLASH_TINT_COLOR := Color(1.0, 0.0, 0.0, 0.50)
 const INVULN_TINT_COLOR := Color(1.0, 1.0, 1.0, 0.294)
 
+const ATTACK_MOVE_SPEED_MULTIPLIER: float = 0.50
+
 @export_group("Movement")
 @export var move_speed: float = 10.0
 @export var move_speed_dash_multiplier: float = 5.0
@@ -29,6 +31,7 @@ var health: int = 5
 var invulnerable: bool = false
 
 var can_shoot: bool = true
+var is_punching: bool = false
 var punch_id: int = 0
 
 @onready var player_mesh: MeshInstance3D = %PlayerMesh
@@ -41,7 +44,6 @@ var punch_id: int = 0
 @onready var dash_timer: Timer = %DashTimer
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 
-#@onready var vfx_hit: InstancePlaceholder = %VfxHit
 @onready var glove_l_marker_3d: Marker3D = %GloveLMarker3D
 @onready var glove_r_marker_3d: Marker3D = %GloveRMarker3D
 
@@ -195,7 +197,7 @@ func _perform_stagger_hit() -> void:
 
 #region dash methods
 func _start_dash() -> void:
-	if can_dash:
+	if can_dash and not is_punching:
 		can_dash = false
 		invulnerable = true
 		_dash()
@@ -222,7 +224,12 @@ func _on_dash_timer_timeout() -> void:
 #region shooting methods
 func _shoot() -> void:
 	if can_shoot:
+		move_speed = default_speed_move * ATTACK_MOVE_SPEED_MULTIPLIER
+		_speed_rotation_degrees = default_speed_rotation * ATTACK_MOVE_SPEED_MULTIPLIER
+		
 		_spawn_projectile()
+		
+		is_punching = true
 		can_shoot = false
 		
 		if punch_id == 0:
@@ -236,7 +243,12 @@ func _shoot() -> void:
 		
 		#shoot_cooldown_timer.start()
 		await animation_player.animation_finished
+		
+		_speed_rotation_degrees = default_speed_rotation
+		move_speed = default_speed_move
+		
 		can_shoot = true
+		is_punching = false
 		animation_player.play("idle_fist_float")
 
 func _spawn_projectile() -> Projectile:
@@ -247,17 +259,4 @@ func _spawn_projectile() -> Projectile:
 	new_projectile.timer.start(lifetime)
 	return new_projectile
 
-#func _spawn_hit_vfx_left_hand() -> void:
-	#_spawn_hit_vfx(glove_l_marker_3d.global_position)
-#
-#func _spawn_hit_vfx_right_hand() -> void:
-	#_spawn_hit_vfx(glove_r_marker_3d.global_position)
-#
-#func _spawn_hit_vfx(collision_position: Vector3) -> void:
-	#var hit_vfx := vfx_hit.create_instance() as GPUParticles3D
-	#hit_vfx.global_position = collision_position
-	#hit_vfx.finished.connect(
-		#hit_vfx.queue_free
-	#)
-	#hit_vfx.emitting = true
 #endregion

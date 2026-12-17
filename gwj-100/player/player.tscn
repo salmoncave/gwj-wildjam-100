@@ -277,9 +277,6 @@ libraries/ = SubResource("AnimationLibrary_boad6")
 autoplay = &"idle_fist_float"
 speed_scale = 2.0
 
-[node name="VfxHit" parent="." unique_id=1876835996 instance_placeholder="res://assets/particles/vfx_hit.tscn"]
-unique_name_in_owner = true
-
 [node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=373077868]
 unique_name_in_owner = true
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 0, 0)
