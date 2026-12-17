@@ -6,7 +6,7 @@ class_name Projectile extends Node3D
 @export var speed: float
 
 var velocity: Vector3
-var rotation_direction: float
+var rotation_direction: Vector3
 
 
 @onready var timer: Timer = $Timer

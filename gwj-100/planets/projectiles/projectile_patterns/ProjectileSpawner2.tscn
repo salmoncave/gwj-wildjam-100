@@ -10,18 +10,16 @@ material = SubResource("StandardMaterial3D_i7yku")
 
 [node name="ProjectileSpawner2" type="Node3D" unique_id=1639172507]
 script = ExtResource("1_4wd8s")
-projectile_dir_change = 3.0
+projectile_dir_change = 1.0
 projectile_count = 4
-projectile_dir_change_step = 2.984
+projectile_dir_change_step = 1.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=145115966]
 mesh = SubResource("BoxMesh_mc8wq")
 
-[node name="ProjectilePivotPoint" parent="." unique_id=2017137349 instance_placeholder="res://planets/projectiles/projectile_pivot_point.tscn"]
-unique_name_in_owner = true
-projectile_dist_meters = 50.0
-speed = 250.0
-
 [node name="Timer" type="Timer" parent="." unique_id=1334568474]
+
+[node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
+unique_name_in_owner = true
 
 [connection signal="timeout" from="Timer" to="." method="_spawn_timer_timeout"]
