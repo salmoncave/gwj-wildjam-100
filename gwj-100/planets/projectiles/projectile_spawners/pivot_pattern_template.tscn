@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bp5oi42ydrmsf"]
 
-[ext_resource type="Script" uid="uid://bas56m63tqo4o" path="res://planets/projectiles/projectile_patterns/PivotPatternTemplate.gd" id="1_6y6pa"]
+[ext_resource type="Script" uid="uid://bas56m63tqo4o" path="res://planets/projectiles/projectile_spawners/PivotPatternTemplate.gd" id="1_6y6pa"]
 
 [sub_resource type="Curve" id="Curve_rkmpu"]
 _limits = [-1.0, 1.0, 0.0, 180.0]
-_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(2, 1), 0.0, 0.0, 0, 0, Vector2(4, -1), 0.0, 0.0, 0, 0]
-point_count = 3
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0]
+point_count = 1
 metadata/_snap_enabled = true
 metadata/_snap_count = 2
 

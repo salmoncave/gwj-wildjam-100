@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bcaqpdojg8114"]
 
-[ext_resource type="Script" uid="uid://lx5bp2sjhlrw" path="res://planets/projectiles/projectile_spawner.gd" id="1_lpif3"]
-[ext_resource type="Script" uid="uid://bas56m63tqo4o" path="res://planets/projectiles/projectile_patterns/PivotPatternTemplate.gd" id="2_a5wc7"]
+[ext_resource type="Script" uid="uid://lx5bp2sjhlrw" path="res://planets/projectiles/projectile_spawners/ProjectileSpawner.gd" id="1_lpif3"]
+[ext_resource type="Script" uid="uid://bas56m63tqo4o" path="res://planets/projectiles/projectile_spawners/PivotPatternTemplate.gd" id="2_a5wc7"]
 
 [sub_resource type="Curve" id="Curve_lpif3"]
 _limits = [-0.5, 0.5, 0.0, 10.0]
@@ -13,7 +13,7 @@ metadata/_snap_enabled = true
 
 [node name="ProjectileSpawner" type="Node3D" unique_id=2030029139 node_paths=PackedStringArray("player_pivot")]
 script = ExtResource("1_lpif3")
-player_pivot = NodePath("ProjectileMarker")
+player_pivot = NodePath("")
 curve = SubResource("Curve_lpif3")
 set_pattern = 1
 projectile_count = 10
@@ -25,14 +25,6 @@ projectile_pivot_meters = 10.0
 script = ExtResource("2_a5wc7")
 pattern_curve = SubResource("Curve_b727k")
 metadata/_custom_type_script = "uid://bas56m63tqo4o"
-
-[node name="ProjectileMarker" type="Marker3D" parent="." unique_id=900690566]
-
-[node name="Timer" type="Timer" parent="ProjectileMarker" unique_id=1686099581]
-
-[node name="ProjectilePivotPoint" parent="ProjectileMarker" unique_id=2017137349 instance_placeholder="res://planets/projectiles/projectile_pivot_point.tscn"]
-unique_name_in_owner = true
-speed = 250.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1981905625]
 

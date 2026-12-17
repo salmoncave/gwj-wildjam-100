@@ -1,4 +1,4 @@
-class_name ProjectileSpawner2 extends Node3D
+class_name PringleProjectileSpawner extends Node3D
 
 @export_range(0.0, 360.0)var projectile_dir_change: float = 0.0
 @export	var projectile_count: int = 30
