@@ -34,6 +34,7 @@ var shake_strength: float = 0.0
 @onready var weakspot_pivot: Node3D = %WeakspotPivot
 @onready var player_camera: PlayerCamera = %PlayerCamera
 
+@onready var vfx_weakpoint_destroyed: InstancePlaceholder = %VfxWeakpointDestroyed
 @onready var vfx_hit: InstancePlaceholder = %VfxHit
 
 #region Health Properties
@@ -144,6 +145,14 @@ func spawn_new_weakpoint() -> void:
 		_spawn_weakpoint()
 
 func consume_weakpoint() -> void:
+	var vfx := vfx_weakpoint_destroyed.create_instance() as GPUParticles3D
+	vfx.global_position = active_weakspot.weakspot_background.global_position
+	vfx.global_rotation = active_weakspot.weakspot_background.global_rotation
+	vfx.finished.connect(
+		vfx.queue_free)
+	
+	vfx.emitting = true
+	
 	active_weakspot.queue_free()
 	active_weakspot = null
 	
@@ -163,7 +172,7 @@ func _spawn_weakpoint() -> void:
 	
 	active_weakspot = new_weakspot_instance
 	
-	new_weakspot_instance.position.x = planet_mesh_radius
+	new_weakspot_instance.position.x = planet_mesh_radius + 1.0
 	weakspot_pivot.rotation_degrees.z = rand_rotation_z
 	weakspot_pivot.rotation_degrees.y = rand_rotation_y
 #endregion

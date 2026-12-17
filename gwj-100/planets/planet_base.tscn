@@ -83,3 +83,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25, 
 
 [node name="VfxHit" parent="." unique_id=1876835996 instance_placeholder="res://assets/particles/vfx_hit.tscn"]
 unique_name_in_owner = true
+
+[node name="VfxWeakpointDestroyed" parent="." unique_id=1154845133 instance_placeholder="res://assets/particles/vfx_weakpoint_destroyed.tscn"]
+unique_name_in_owner = true
