@@ -40,6 +40,20 @@ func toggle_planet_gui_visibility(toggle: bool, _toggle_health_only: bool = fals
 func set_planet_name(name_string: String) -> void:
 	planet_name_label.text = name_string
 
+func connect_planet_signals(planet: Planet) -> void:
+	planet.current_health_changed.connect(
+		_on_planet_current_health_changed
+	)
+	planet.max_health_changed.connect(
+		_on_planet_max_health_changed
+	)
+	planet.max_stagger_health_changed.connect(
+		_on_planet_max_stagger_health_changed
+	)
+	planet.stagger_health_changed.connect(
+		_on_planet_stagger_health_changed
+	)
+
 func _on_planet_current_health_changed(new_current_health: int) -> void:
 	var diff := absi(int(health_progress_bar.value) - new_current_health)
 	if diff >= 10:

@@ -2,9 +2,10 @@ class_name LevelSelectButton extends Button
 
 const FONT_COLOR_LOCKED := Color(0.065, 0.065, 0.065, 1.0)
 
-signal game_scene_selected(game_scene: PackedScene)
+signal planet_selected(planet_data: PlanetData)
 
-@export var packed_game_scene: PackedScene
+#@export var packed_game_scene: PackedScene
+@export var planet_data: PlanetData
 
 var default_font_size: int
 var hover_font_size: int
@@ -25,7 +26,7 @@ func _on_mouse_exited() -> void:
 		remove_theme_font_size_override("font_size")
 
 func _on_pressed() -> void:
-	game_scene_selected.emit(packed_game_scene)
+	planet_selected.emit(planet_data)
 
 func _on_button_down() -> void:
 	add_theme_font_size_override("font_size", click_font_size)

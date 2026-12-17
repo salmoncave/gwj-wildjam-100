@@ -1,5 +1,25 @@
 [gd_scene format=3 uid="uid://bxrggwc88j33l"]
 
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_txfmd"]
+[ext_resource type="Texture2D" uid="uid://begs5674he4ia" path="res://assets/textures/planet/uranus_texture.jpg" id="2_w6v7b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yn1cb"]
+shading_mode = 0
+albedo_texture = ExtResource("2_w6v7b")
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_otru5"]
+material = SubResource("StandardMaterial3D_yn1cb")
+radius = 50.0
+height = 100.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_w6v7b"]
+radius = 50.0
 
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_txfmd")]
+
+[node name="PlanetMesh" parent="." index="0" unique_id=734624253]
+mesh = SubResource("SphereMesh_otru5")
+
+[node name="CollisionShape3D" parent="Area3D" parent_id_path=PackedInt32Array(789981674) index="0" unique_id=1243777786]
+shape = SubResource("SphereShape3D_w6v7b")

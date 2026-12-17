@@ -12,3 +12,15 @@ class_name PlanetData extends Resource
 ##The number of sections that a planet gets sliced into, used to determine projectile
 ##spawn positioning and where to place weakpoints
 @export_range(2, 32, 2) var num_sections: int = 4
+
+@export var planet_packed_scene: PackedScene
+
+##ALL PLAYER VALUES EARTH RELATIVE (50m) Radius
+@export_group("Player", "player_")
+@export var player_projectile_speed: float = 100.0
+@export var player_pivot_dist_meters: float = 50.0
+@export var player_move_speed_meters: float = 20.0
+@export var player_move_speed_dash_multiplier: float = 5.0
+@export var player_speed_rotation_degrees: float = 40.0
+@export var player_rotation_speed_dash_multiplier: float = 10.0
+@export var player_y_clamp: float = 25

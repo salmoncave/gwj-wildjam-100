@@ -2,20 +2,13 @@
 
 [ext_resource type="Script" uid="uid://b7dogev24edv2" path="res://gamescenes/gamescene_fight/gamescene_fight.gd" id="1_2fe6p"]
 [ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="2_2fe6p"]
-[ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="2_acnla"]
-[ext_resource type="Script" uid="uid://lrju7e6jclh3" path="res://common/resources/planet_data/planet_data.gd" id="2_jel1d"]
+[ext_resource type="Resource" uid="uid://e463y82xhv2c" path="res://common/resources/planet_data/uranus.tres" id="2_ct48p"]
 [ext_resource type="Script" uid="uid://csvb76gxec81m" path="res://player/player_pivot.gd" id="3_lb0j7"]
 [ext_resource type="PackedScene" uid="uid://b7drfti4glr07" path="res://player/player.tscn" id="5_2fe6p"]
 [ext_resource type="Script" uid="uid://dxcgpeaoavxkp" path="res://player/camera_3d.gd" id="6_g2swk"]
 [ext_resource type="Script" uid="uid://bxekli8wejspa" path="res://gamescenes/gamescene_fight/test_node.gd" id="7_8reic"]
 [ext_resource type="PackedScene" uid="uid://bmiyx0tvpf1nl" path="res://gamescenes/gamescene_fight/gamescene_fight_gui/fight_gui.tscn" id="9_ct48p"]
 [ext_resource type="Shader" uid="uid://cem1ti33to4vd" path="res://common/shaders/vhs_shader.gdshader" id="10_1y3nd"]
-
-[sub_resource type="Resource" id="Resource_jel1d"]
-script = ExtResource("2_jel1d")
-planet_name = "EARTH"
-num_sections = 8
-metadata/_custom_type_script = "uid://lrju7e6jclh3"
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2fe6p"]
 panorama = ExtResource("2_2fe6p")
@@ -69,7 +62,7 @@ shader_parameter/fog_opacity = 0.5
 
 [node name="GameSceneFight" type="Node" unique_id=139172880]
 script = ExtResource("1_2fe6p")
-planet_data = SubResource("Resource_jel1d")
+planet_data = ExtResource("2_ct48p")
 metadata/_custom_type_script = "uid://ll1q27wkrjml"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=505594061]
@@ -81,7 +74,8 @@ shadow_enabled = true
 
 [node name="FightSceneRoot" type="Node3D" parent="." unique_id=1467436448]
 
-[node name="Planet" parent="FightSceneRoot" unique_id=146446565 instance=ExtResource("2_acnla")]
+[node name="Planet" parent="FightSceneRoot" unique_id=146446565 instance_placeholder="res://planets/planet_base.tscn"]
+unique_name_in_owner = true
 noise_speed_shake = 20.0
 noise_shake_strength = 2.0
 shake_decay_rate = 2.0
@@ -90,16 +84,14 @@ shake_decay_rate = 2.0
 unique_name_in_owner = true
 script = ExtResource("3_lb0j7")
 pivot_dist_meters = 50.0
-_speed_rotation_degrees = 40.0
 metadata/_custom_type_script = "uid://csvb76gxec81m"
 
-[node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 node_paths=PackedStringArray("planet", "player_pivot") instance=ExtResource("5_2fe6p")]
+[node name="Player" parent="FightSceneRoot/PlayerPivot" unique_id=27876232 node_paths=PackedStringArray("player_pivot") instance=ExtResource("5_2fe6p")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 0)
 move_speed = 20.0
 y_clamp_ud_meters = 25.0
 _speed_rotation_degrees = 40.0
-planet = NodePath("../../Planet")
 player_pivot = NodePath("..")
 
 [node name="PlayerCamera" type="Camera3D" parent="FightSceneRoot/PlayerPivot/Player" unique_id=1585931909 node_paths=PackedStringArray("follow_node")]
@@ -208,8 +200,3 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[connection signal="current_health_changed" from="FightSceneRoot/Planet" to="CanvasLayer/FightGUI" method="_on_planet_current_health_changed"]
-[connection signal="max_health_changed" from="FightSceneRoot/Planet" to="CanvasLayer/FightGUI" method="_on_planet_max_health_changed"]
-[connection signal="max_stagger_health_changed" from="FightSceneRoot/Planet" to="CanvasLayer/FightGUI" method="_on_planet_max_stagger_health_changed"]
-[connection signal="stagger_health_changed" from="FightSceneRoot/Planet" to="CanvasLayer/FightGUI" method="_on_planet_stagger_health_changed"]

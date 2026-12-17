@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://udeekqsu1sy8"]
+
+[ext_resource type="PackedScene" uid="uid://b3mm6guvsxgu4" path="res://planets/planet_neptune.tscn" id="1_on1og"]
+[ext_resource type="Script" uid="uid://lrju7e6jclh3" path="res://common/resources/planet_data.gd" id="2_77v7j"]
+
+[resource]
+script = ExtResource("2_77v7j")
+planet_name = "NEPTUNE"
+num_sections = 8
+planet_packed_scene = ExtResource("1_on1og")
+metadata/_custom_type_script = "uid://lrju7e6jclh3"

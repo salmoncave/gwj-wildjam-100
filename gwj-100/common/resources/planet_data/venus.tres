@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://dwo83bthkp0wb"]
+
+[ext_resource type="PackedScene" uid="uid://bhcuxjd8coj1" path="res://planets/planet_venus.tscn" id="1_xoyxw"]
+[ext_resource type="Script" uid="uid://lrju7e6jclh3" path="res://common/resources/planet_data.gd" id="2_nutlw"]
+
+[resource]
+script = ExtResource("2_nutlw")
+planet_name = "VENUS"
+num_sections = 8
+planet_packed_scene = ExtResource("1_xoyxw")
+metadata/_custom_type_script = "uid://lrju7e6jclh3"

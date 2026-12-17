@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://f3ur0f3pa6lc"]
+
+[ext_resource type="PackedScene" uid="uid://d4n2oa41d81lv" path="res://planets/planet_mars.tscn" id="1_j5xjs"]
+[ext_resource type="Script" uid="uid://lrju7e6jclh3" path="res://common/resources/planet_data.gd" id="2_8veex"]
+
+[resource]
+script = ExtResource("2_8veex")
+planet_name = "MARS"
+num_sections = 8
+planet_packed_scene = ExtResource("1_j5xjs")
+metadata/_custom_type_script = "uid://lrju7e6jclh3"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://ca00vq5rapmnb"]
+
+[ext_resource type="PackedScene" uid="uid://bp1hxcchl687c" path="res://planets/planet_earth.tscn" id="1_tm5o4"]
+[ext_resource type="Script" uid="uid://lrju7e6jclh3" path="res://common/resources/planet_data.gd" id="2_g7gav"]
+
+[resource]
+script = ExtResource("2_g7gav")
+planet_name = "EARTH"
+num_sections = 8
+pivot_dist_meters = 50
+planet_packed_scene = ExtResource("1_tm5o4")
+metadata/_custom_type_script = "uid://lrju7e6jclh3"

@@ -12,8 +12,6 @@ signal current_health_changed(new_current_health: int)
 signal max_health_changed(new_max_health: int)
 #endregion
 
-@export var planet_data: PlanetData = null
-
 @export_group("Noise")
 @export var noise_speed_shake: float = 30.0
 @export var noise_shake_strength: float = 60.0
@@ -32,7 +30,6 @@ var shake_strength: float = 0.0
 
 @onready var weakspot_area: InstancePlaceholder = %WeakspotArea
 @onready var weakspot_pivot: Node3D = %WeakspotPivot
-@onready var player_camera: PlayerCamera = %PlayerCamera
 
 @onready var vfx_weakpoint_destroyed: InstancePlaceholder = %VfxWeakpointDestroyed
 @onready var vfx_hit: InstancePlaceholder = %VfxHit
@@ -74,10 +71,6 @@ func _ready() -> void:
 	_spawn_weakpoint()
 	_setup_noise()
 
-func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("debug_01"):
-		_start_shake()
-
 func _process(delta: float) -> void:
 	shake_strength = lerp(shake_strength, 0.0, shake_decay_rate * delta)
 	
@@ -97,12 +90,8 @@ func _setup_noise() -> void:
 	noise.seed = rand.randi()
 
 func _start_shake() -> void:
-	player_camera.follow_node = null
-	
 	noise.seed = rand.randi()
 	shake_strength = noise_shake_strength
-	
-	player_camera.follow_node = self
 
 func _get_noise_offset(delta: float) -> Vector3:
 	noise_i += delta * noise_speed_shake

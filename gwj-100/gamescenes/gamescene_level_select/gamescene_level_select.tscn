@@ -5,14 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://be2diac1l2q51" path="res://assets/textures/paper_background_texture.jpg" id="2_tmxhl"]
 [ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="3_w2ho7"]
 [ext_resource type="PackedScene" uid="uid://cm1n3b2lmyyq" path="res://gamescenes/gamescene_level_select/level_select_button.tscn" id="5_6dd01"]
-[ext_resource type="PackedScene" uid="uid://bxrggwc88j33l" path="res://planets/planet_uranus.tscn" id="6_qk8qi"]
-[ext_resource type="PackedScene" uid="uid://b3mm6guvsxgu4" path="res://planets/planet_neptune.tscn" id="7_e8u33"]
-[ext_resource type="PackedScene" uid="uid://dxnx7rxa1u23v" path="res://planets/planet_saturn.tscn" id="8_vpshu"]
-[ext_resource type="PackedScene" uid="uid://b1wc6mhujgevn" path="res://planets/planet_jupiter.tscn" id="9_hy31s"]
-[ext_resource type="PackedScene" uid="uid://d4n2oa41d81lv" path="res://planets/planet_mars.tscn" id="10_m5d4m"]
-[ext_resource type="PackedScene" uid="uid://bhcuxjd8coj1" path="res://planets/planet_venus.tscn" id="11_8yae7"]
-[ext_resource type="PackedScene" uid="uid://c1qtxlmvjll21" path="res://planets/planet_mercury.tscn" id="12_wgr11"]
-[ext_resource type="PackedScene" uid="uid://bp1hxcchl687c" path="res://planets/planet_earth.tscn" id="13_k858j"]
+[ext_resource type="Resource" uid="uid://e463y82xhv2c" path="res://common/resources/planet_data/uranus.tres" id="6_qk8qi"]
+[ext_resource type="Resource" uid="uid://ca00vq5rapmnb" path="res://common/resources/planet_data/earth.tres" id="6_swe1m"]
+[ext_resource type="Resource" uid="uid://udeekqsu1sy8" path="res://common/resources/planet_data/neptune.tres" id="7_e8u33"]
+[ext_resource type="Resource" uid="uid://bngj88nfitgty" path="res://common/resources/planet_data/saturn.tres" id="8_vpshu"]
+[ext_resource type="Resource" uid="uid://cl5xm5hlkgyx5" path="res://common/resources/planet_data/jupiter.tres" id="9_hy31s"]
+[ext_resource type="Resource" uid="uid://f3ur0f3pa6lc" path="res://common/resources/planet_data/mars.tres" id="10_m5d4m"]
+[ext_resource type="Resource" uid="uid://dwo83bthkp0wb" path="res://common/resources/planet_data/venus.tres" id="11_8yae7"]
+[ext_resource type="Resource" uid="uid://d0lrsbp2s5728" path="res://common/resources/planet_data/mercury.tres" id="12_wgr11"]
 
 [node name="GameSceneLevelSelect" type="Node" unique_id=2100471291]
 script = ExtResource("1_1vj7r")
@@ -88,53 +88,52 @@ fit_content = true
 autowrap_mode = 0
 selection_enabled = true
 
-[node name="MercuryButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1018982196 instance=ExtResource("5_6dd01")]
+[node name="UranusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=513083977 instance=ExtResource("5_6dd01")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Mercury"
-packed_game_scene = ExtResource("12_wgr11")
-
-[node name="MarsButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1311087513 instance=ExtResource("5_6dd01")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Mars"
-packed_game_scene = ExtResource("10_m5d4m")
-
-[node name="VenusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1746252852 instance=ExtResource("5_6dd01")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Venus"
-packed_game_scene = ExtResource("11_8yae7")
-
-[node name="EarthButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1729700687 instance=ExtResource("5_6dd01")]
-unique_name_in_owner = true
-layout_mode = 2
-packed_game_scene = ExtResource("13_k858j")
+text = "Uranus"
+planet_data = ExtResource("6_qk8qi")
 
 [node name="NeptuneButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1264545456 instance=ExtResource("5_6dd01")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Neptune"
-packed_game_scene = ExtResource("7_e8u33")
-
-[node name="UranusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=513083977 instance=ExtResource("5_6dd01")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Uranus"
-packed_game_scene = ExtResource("6_qk8qi")
+planet_data = ExtResource("7_e8u33")
 
 [node name="SaturnButton" parent="Control/MarginContainer/VBoxContainer" unique_id=452574343 instance=ExtResource("5_6dd01")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Saturn"
-packed_game_scene = ExtResource("8_vpshu")
+planet_data = ExtResource("8_vpshu")
 
 [node name="JupiterButton" parent="Control/MarginContainer/VBoxContainer" unique_id=254269634 instance=ExtResource("5_6dd01")]
 unique_name_in_owner = true
 layout_mode = 2
-disabled = true
 text = "Jupiter"
-packed_game_scene = ExtResource("9_hy31s")
+planet_data = ExtResource("9_hy31s")
+
+[node name="MarsButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1311087513 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mars"
+planet_data = ExtResource("10_m5d4m")
+
+[node name="VenusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1746252852 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Venus"
+planet_data = ExtResource("11_8yae7")
+
+[node name="MercuryButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1018982196 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mercury"
+planet_data = ExtResource("12_wgr11")
+
+[node name="EarthButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1729700687 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
+layout_mode = 2
+planet_data = ExtResource("6_swe1m")
 
 [node name="Button" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=733808651]
 layout_mode = 2

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://d0lrsbp2s5728"]
+
+[ext_resource type="PackedScene" uid="uid://c1qtxlmvjll21" path="res://planets/planet_mercury.tscn" id="1_osgvk"]
+[ext_resource type="Script" uid="uid://lrju7e6jclh3" path="res://common/resources/planet_data.gd" id="2_li0kp"]
+
+[resource]
+script = ExtResource("2_li0kp")
+planet_name = "MERCURY"
+num_sections = 8
+planet_packed_scene = ExtResource("1_osgvk")
+metadata/_custom_type_script = "uid://lrju7e6jclh3"

@@ -13,12 +13,8 @@ float circle(vec2 position) {
 
 void fragment() {
 	float dist = length(UV - vec2(0.5));
-	//float radius = 0.5;
-	//float line_width = 0.01;
-	//vec3 line_color = vec3( 1.0, 1.0, 0.0 );
 
 	if (dist > radius - line_width && dist < radius) {
-		circle(UV);
 		ALBEDO = line_color.xyz;
 		if (use_alpha_channel){
 			ALPHA = line_color.a;

@@ -8,8 +8,6 @@ class_name Projectile extends Node3D
 var velocity: Vector3
 var rotation_direction: Vector3
 
-
-@onready var timer: Timer = $Timer
 @onready var mesh_instance_3d: MeshInstance3D = %MeshInstance3D	
 
 ## Projectile movement

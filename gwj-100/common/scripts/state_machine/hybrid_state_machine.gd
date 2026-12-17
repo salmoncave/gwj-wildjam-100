@@ -25,11 +25,19 @@ func change_state(new_state: States) -> void:
 	
 	#spawn loading screen here
 	#change music here
-	
 	enter_state(new_state)
 
 func enter_state(state: States) -> void:
 	var game_scene := _match_state_to_instance(state).create_instance() as GameScene
+	
+	if game_scene is GameSceneLevelSelect:
+		var ls := game_scene as GameSceneLevelSelect
+		ls.planet_selected.connect(
+			_force_load_game_scene_fight
+		)
+	
+	current_game_scene = game_scene
+	current_state = state
 	game_scene.enter()
 
 func exit_state() -> void:
@@ -51,3 +59,7 @@ func _match_state_to_instance(state: States) -> InstancePlaceholder:
 			placeholder = game_scene_level_select
 	
 	return placeholder
+
+func _force_load_game_scene_fight(planet_data: PlanetData) -> void:
+	game_scene_fight.planet_data = planet_data
+	change_state(States.FIGHT)

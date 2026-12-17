@@ -8,13 +8,11 @@ var player_current_section: int = 0
 
 @onready var player_pivot: PlayerPivot = %PlayerPivot
 @onready var fight_gui: FightGUI = %FightGUI
+@onready var player: Player = %Player
+@onready var planet_instance: InstancePlaceholder = %Planet
 
 func _ready() -> void:
-	_num_sections = planet_data.num_sections
-	
-	fight_gui.set_planet_name(planet_data.planet_name)
-	
-	_section_degrees = 360.0 / float(_num_sections)
+	player.planet = _spawn_planet(planet_data)
 
 func _physics_process(_delta: float) -> void:
 	player_current_section = _get_section_id_from_pivot_rot_deg(player_pivot.rotation_degrees.y)
@@ -23,6 +21,29 @@ func _physics_process(_delta: float) -> void:
 	#print('opposite section: ', _get_opposite_section_from_degrees(player_pivot.rotation_degrees.y))
 	#print('opposite section: ', _get_opposite_section_from_section_id(player_current_section))
 	#print('adjacent sections: ', _get_adjacent_sections(player_current_section, 2))
+
+func _spawn_planet(load_planet_data: PlanetData) -> Planet:
+	var spawned_planet := planet_instance.create_instance(true, load_planet_data.planet_packed_scene)
+	
+	_num_sections = planet_data.num_sections
+	
+	fight_gui.set_planet_name(planet_data.planet_name)
+	fight_gui.connect_planet_signals(spawned_planet)
+	
+	_section_degrees = 360.0 / float(_num_sections)
+	
+	_set_player_parameters(load_planet_data)
+	
+	return spawned_planet
+
+func _set_player_parameters(pd: PlanetData) -> void:
+	player.projectile_speed = pd.player_projectile_speed
+	player_pivot.pivot_dist_meters = planet_data.player_pivot_dist_meters
+	player.move_speed_dash_multiplier = pd.player_move_speed_dash_multiplier
+	player.move_speed = pd.player_move_speed_meters
+	player.rotation_speed_dash_multiplier = pd.player_rotation_speed_dash_multiplier
+	player._speed_rotation_degrees = pd.player_speed_rotation_degrees
+	player.y_clamp_ud_meters = pd.player_y_clamp
 
 func _section_id_to_degrees(id: int) -> float:
 	return id * _section_degrees

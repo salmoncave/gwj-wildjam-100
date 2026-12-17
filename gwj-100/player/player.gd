@@ -14,13 +14,14 @@ const ATTACK_MOVE_SPEED_MULTIPLIER: float = 0.50
 
 @export var _speed_rotation_degrees: float = 5.0
 @export var rotation_speed_dash_multiplier: float = 10.0
+@export var projectile_speed: float = 100.0
 
 @export_group("Ref")
-@export var planet: Planet
 @export var player_pivot: PlayerPivot
 
 var taking_stagger: bool = false
 
+var planet: Planet
 var default_speed_rotation: float
 var default_speed_move: float
 var dash_speed_rotation: float
@@ -61,7 +62,8 @@ func _physics_process(delta: float) -> void:
 		fight_gui.dash_progress_bar.max_value - dash_cooldown_timer.time_left
 		)
 	
-	player_mesh.look_at(planet.global_position, Vector3(0, 1, 0), true)
+	if planet:
+		player_mesh.look_at(planet.global_position, Vector3(0, 1, 0), true)
 	if Input.is_action_just_pressed("ui_cancel"):
 		get_tree().quit()
 	if Input.is_action_just_pressed("debug_00"):
@@ -265,11 +267,10 @@ func _shoot() -> void:
 		animation_player.play("idle_fist_float")
 
 func _spawn_projectile() -> Projectile:
-	var lifetime := 10.0
 	var new_projectile := projectile.create_instance() as PlayerProjectile
+	new_projectile.speed = projectile_speed
 	new_projectile.target = planet
 	#new_projectile.reparent(get_tree().root)
-	new_projectile.timer.start(lifetime)
 	return new_projectile
 
 #endregion

@@ -1,5 +1,7 @@
 class_name GameSceneLevelSelect extends GameScene
 
+signal planet_selected(planet_data: PlanetData)
+
 @onready var mercury_button: LevelSelectButton = %MercuryButton
 @onready var mars_button: LevelSelectButton = %MarsButton
 @onready var venus_button: LevelSelectButton = %VenusButton
@@ -11,9 +13,19 @@ class_name GameSceneLevelSelect extends GameScene
 
 @onready var v_box_container: VBoxContainer = %VBoxContainer
 
-var level_select_buttons: Array = []
+var level_select_buttons: Array[LevelSelectButton] = []
 
 func _ready() -> void:
 	for child in v_box_container.get_children():
 		if child is LevelSelectButton:
-			level_select_buttons.append(child)
+			var ls_button := child as LevelSelectButton
+			level_select_buttons.append(ls_button)
+			ls_button.planet_selected.connect(
+				_planet_selected
+			)
+
+func _planet_selected(planet_data: PlanetData) -> void:
+	for button in level_select_buttons:
+		button.disabled = true
+	
+	planet_selected.emit(planet_data)
