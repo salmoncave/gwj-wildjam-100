@@ -231,29 +231,40 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="DashProgressBar" type="ProgressBar" parent="VisRoot/MarginContainer2" unique_id=1598901621]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(64, 64)
+[node name="HBoxContainer" type="HBoxContainer" parent="VisRoot/MarginContainer2" unique_id=153652596]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 0
 size_flags_vertical = 8
-theme_override_styles/background = SubResource("StyleBoxFlat_nq3oe")
-theme_override_styles/fill = SubResource("StyleBoxFlat_uukso")
-value = 100.0
-fill_mode = 3
-show_percentage = false
+theme_override_constants/separation = 8
 
-[node name="TextureRect" type="TextureRect" parent="VisRoot/MarginContainer2/DashProgressBar" unique_id=212353963]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("6_03sn3")
-expand_mode = 2
+[node name="HealthVBoxContainer" type="VBoxContainer" parent="VisRoot/MarginContainer2/HBoxContainer" unique_id=373718881]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
 
-[node name="PlayerHealthProgressBar" type="TextureProgressBar" parent="VisRoot/MarginContainer2" unique_id=1770004092]
+[node name="HPLabel" type="RichTextLabel" parent="VisRoot/MarginContainer2/HBoxContainer/HealthVBoxContainer" unique_id=216435574]
+unique_name_in_owner = true
+use_parent_material = true
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.23921569, 0, 1)
+theme_override_constants/shadow_outline_size = 6
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 48
+bbcode_enabled = true
+text = "HP: 1/5"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="PlayerHealthProgressBar" type="TextureProgressBar" parent="VisRoot/MarginContainer2/HBoxContainer/HealthVBoxContainer" unique_id=1770004092]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
@@ -265,6 +276,36 @@ fill_mode = 3
 texture_under = ExtResource("4_ht0v8")
 texture_progress = ExtResource("4_ht0v8")
 tint_under = Color(0.2520276, 0.25202766, 0.25202763, 1)
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VisRoot/MarginContainer2/HBoxContainer" unique_id=911973526]
+layout_mode = 2
+alignment = 2
+
+[node name="DashProgressBar" type="ProgressBar" parent="VisRoot/MarginContainer2/HBoxContainer/VBoxContainer2" unique_id=1598901621]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_styles/background = SubResource("StyleBoxFlat_nq3oe")
+theme_override_styles/fill = SubResource("StyleBoxFlat_uukso")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="TextureRect" type="TextureRect" parent="VisRoot/MarginContainer2/HBoxContainer/VBoxContainer2/DashProgressBar" unique_id=212353963]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_03sn3")
+expand_mode = 2
+
+[node name="Control" type="Control" parent="VisRoot/MarginContainer2/HBoxContainer/VBoxContainer2" unique_id=144899344]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
 
 [node name="SpeedLineColorRect" type="ColorRect" parent="." unique_id=568535624]
 unique_name_in_owner = true

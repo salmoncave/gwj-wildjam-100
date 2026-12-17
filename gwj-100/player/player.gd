@@ -34,13 +34,13 @@ var current_health: int = 5:
 	set(value):
 		current_health = value
 		current_health_changed.emit(value)
+		if value <= 0:
+			player_died.emit()
 
 var max_health: int = 5:
 	set(value):
 		max_health = value
 		max_health_changed.emit(value)
-		if value <= 0:
-			player_died.emit()
 
 var invulnerable: bool = false
 

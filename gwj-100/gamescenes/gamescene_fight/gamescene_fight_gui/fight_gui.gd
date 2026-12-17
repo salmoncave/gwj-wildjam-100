@@ -1,5 +1,7 @@
 class_name FightGUI extends Control
 
+const CRITICAL_TINT := Color(1.0, 0.0, 0.0, 1.0)
+
 var _stagger_health_tween: Tween
 var _current_health_tween: Tween
 
@@ -14,6 +16,8 @@ var _current_health_tween: Tween
 @onready var speed_line_color_rect: ColorRect = %SpeedLineColorRect
 @onready var dash_progress_bar: ProgressBar = %DashProgressBar
 @onready var timer_label: RichTextLabel = %TimerLabel
+@onready var hp_label: RichTextLabel = %HPLabel
+@onready var health_v_box_container: VBoxContainer = %HealthVBoxContainer
 
 @onready var player: Player = %Player
 
@@ -22,6 +26,8 @@ var _black_bar_1_y: float
 var _black_bar_2_y: float
 
 var time: float = 0.0
+
+var health_critical_tween: Tween
 
 func _ready() -> void:
 	dash_progress_bar.max_value = player.dash_cooldown_timer.wait_time
@@ -36,6 +42,7 @@ func _ready() -> void:
 	
 	player_health_progress_bar.value = player.current_health
 	player_health_progress_bar.max_value = player.max_health
+	_update_health_text()
 
 func _physics_process(_delta: float) -> void:
 	time += _delta
@@ -165,25 +172,33 @@ func _tween_progressbar_value(progress_bar: ProgressBar, new_value: float) -> vo
 	)
 
 func _tween_critical_health_indicator() -> void:
-	var tint := Color(1.0, 0.0, 0.0, 1.0)
 	var tween_duration: float = 0.25
-	var critical_tween := create_tween()
+	health_critical_tween = create_tween()
 	
-	critical_tween.set_loops()
-	critical_tween.tween_property(
-		player_health_progress_bar, "self_modulate", tint, tween_duration
+	health_critical_tween.set_loops()
+	health_critical_tween.tween_property(
+		health_v_box_container, "modulate", CRITICAL_TINT, tween_duration
 	)
-	critical_tween.tween_property(
-		player_health_progress_bar, "self_modulate", Color.WHITE, tween_duration
+	health_critical_tween.tween_property(
+		health_v_box_container, "modulate", Color.WHITE, tween_duration
 	)
 
 func _on_player_player_died() -> void:
-	pass # Replace with function body.
+	if health_critical_tween and health_critical_tween.is_running():
+		health_critical_tween.kill()
+		health_v_box_container.modulate = CRITICAL_TINT
 
 func _on_player_current_health_changed(new_health: int) -> void:
 	player_health_progress_bar.value = new_health
+	_update_health_text()
 	if new_health == 1:
 		_tween_critical_health_indicator()
 
 func _on_player_max_health_changed(new_max_health: int) -> void:
 	player_health_progress_bar.max_value = new_max_health
+
+func _update_health_text() -> void:
+	hp_label.text = (
+		"HP: " + str(int(player_health_progress_bar.value)) + "/" +
+		str(int(player_health_progress_bar.max_value))
+		)
