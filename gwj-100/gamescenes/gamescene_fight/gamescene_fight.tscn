@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://cuyo17tna7bf0"]
 
 [ext_resource type="Script" uid="uid://b7dogev24edv2" path="res://gamescenes/gamescene_fight/gamescene_fight.gd" id="1_2fe6p"]
+[ext_resource type="Resource" uid="uid://ca00vq5rapmnb" path="res://common/resources/planet_data/earth.tres" id="2_1y3nd"]
 [ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="2_2fe6p"]
-[ext_resource type="Resource" uid="uid://e463y82xhv2c" path="res://common/resources/planet_data/uranus.tres" id="2_ct48p"]
 [ext_resource type="Script" uid="uid://csvb76gxec81m" path="res://player/player_pivot.gd" id="3_lb0j7"]
 [ext_resource type="PackedScene" uid="uid://b7drfti4glr07" path="res://player/player.tscn" id="5_2fe6p"]
 [ext_resource type="Script" uid="uid://dxcgpeaoavxkp" path="res://player/camera_3d.gd" id="6_g2swk"]
@@ -63,7 +63,7 @@ shader_parameter/fog_opacity = 0.5
 
 [node name="GameSceneFight" type="Node" unique_id=139172880]
 script = ExtResource("1_2fe6p")
-planet_data = ExtResource("2_ct48p")
+planet_data = ExtResource("2_1y3nd")
 metadata/_custom_type_script = "uid://ll1q27wkrjml"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=505594061]

@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_n2hh8"]
 [ext_resource type="Script" uid="uid://bstb3p1lijnpy" path="res://planets/planet_earth.gd" id="2_15ise"]
-[ext_resource type="PackedScene" uid="uid://bcaqpdojg8114" path="res://planets/projectiles/projectile_spawners/projectile_spawner.tscn" id="2_xvd33"]
 [ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_spawners/pringle_projectile_spawner.tscn" id="4_15ise"]
 
 [node name="PlanetEarth" unique_id=146446565 instance=ExtResource("1_n2hh8")]
@@ -10,5 +9,8 @@ script = ExtResource("2_15ise")
 
 [node name="PringleProjectileSpawner" parent="." index="7" unique_id=1639172507 instance=ExtResource("4_15ise")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-
-[node name="ProjectileSpawner" parent="." index="8" unique_id=2030029139 instance=ExtResource("2_xvd33")]
+projectile_dir_change = 5.0
+projectile_count = 12
+projectile_dir_change_step = 100.0
+speed = 450.0
+projectile_lifetime = 10.0

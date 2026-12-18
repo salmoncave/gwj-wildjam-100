@@ -32,11 +32,9 @@ func set_projectile_curve(curve: Curve) -> void:
 		new_projectile.position.y = point.y
 		new_projectile.mesh_instance_3d.position.x = player_pivot_dist
 	
-	#rotation_degrees.x = 90
 
 func _spawn_projectile() -> PlanetProjectile:
-	projectile_instance_placeholder.lifetime_seconds = projectile_lifetime_seconds
-	var projectile := projectile_instance_placeholder.create_instance() as PlanetProjectile
+	var projectile := ObjectPool.request_projectile_from_pool(projectile_lifetime_seconds)
 	return projectile
 
 # Getter function that returns an array of points of our pattern curve
