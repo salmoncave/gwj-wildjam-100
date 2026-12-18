@@ -5,6 +5,7 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yn1cb"]
 shading_mode = 0
+albedo_color = Color(2.695322e-06, 0.626114, 0.9779845, 1)
 albedo_texture = ExtResource("2_w6v7b")
 texture_filter = 0
 

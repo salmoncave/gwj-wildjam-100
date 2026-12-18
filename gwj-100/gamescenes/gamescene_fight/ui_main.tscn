@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b3b1yeubvl2tt"]
+
+[ext_resource type="Script" uid="uid://w0igfq76s84b" path="res://gamescenes/gamescene_fight/ui_main.gd" id="1_tdygw"]
+
+[node name="UIMain" type="Control" unique_id=215825701]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tdygw")

@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bxekli8wejspa" path="res://gamescenes/gamescene_fight/test_node.gd" id="7_8reic"]
 [ext_resource type="PackedScene" uid="uid://bmiyx0tvpf1nl" path="res://gamescenes/gamescene_fight/gamescene_fight_gui/fight_gui.tscn" id="9_ct48p"]
 [ext_resource type="Shader" uid="uid://cem1ti33to4vd" path="res://common/shaders/vhs_shader.gdshader" id="10_1y3nd"]
+[ext_resource type="PackedScene" uid="uid://b3b1yeubvl2tt" path="res://gamescenes/gamescene_fight/ui_main.tscn" id="10_kn3ie"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2fe6p"]
 panorama = ExtResource("2_2fe6p")
@@ -200,3 +201,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="UIMain" parent="CanvasLayer" unique_id=215825701 instance=ExtResource("10_kn3ie")]

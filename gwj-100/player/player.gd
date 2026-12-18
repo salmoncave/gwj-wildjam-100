@@ -12,7 +12,11 @@ const ATTACK_MOVE_SPEED_MULTIPLIER: float = 0.50
 @export_group("Movement")
 @export var move_speed: float = 10.0
 @export var move_speed_dash_multiplier: float = 5.0
-@export var y_clamp_ud_meters: float = 10.0
+
+@export var y_clamp_ud_meters: float = 10.0:
+	set(value):
+		static_y_clamp_ud_meters = value
+		y_clamp_ud_meters = value
 
 @export var _speed_rotation_degrees: float = 5.0
 @export var rotation_speed_dash_multiplier: float = 10.0
@@ -48,6 +52,8 @@ var can_shoot: bool = true
 var is_punching: bool = false
 var punch_id: int = 0
 
+static var static_y_clamp_ud_meters: float
+
 @onready var player_mesh: MeshInstance3D = %PlayerMesh
 @onready var fight_gui: FightGUI = %FightGUI
 @onready var player_camera: PlayerCamera = %PlayerCamera
@@ -73,8 +79,6 @@ func _physics_process(delta: float) -> void:
 	
 	if planet:
 		player_mesh.look_at(planet.global_position, Vector3(0, 1, 0), true)
-	if Input.is_action_just_pressed("debug_00"):
-		take_damage(1)
 	
 	if taking_stagger:
 		return
@@ -105,8 +109,14 @@ func load_player_movement() -> void:
 	default_speed_move = move_speed
 	dash_speed_move = default_speed_move * move_speed_dash_multiplier
 
+func hit_player() -> void:
+	if invulnerable:
+		return
+	
+	_take_damage()
+
 #region damage methods
-func take_damage(damage: int) -> void:
+func _take_damage() -> void:
 	current_health -= 1
 	
 	if current_health <= 0:
@@ -213,7 +223,6 @@ func _take_stagger() -> void:
 	fight_gui.toggle_planet_gui_visibility(true)
 	##very last step
 	taking_stagger = false
-
 
 func _perform_stagger_hit() -> void:
 	planet.take_percentage_health_damage(0.05)
