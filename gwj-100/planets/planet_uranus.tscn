@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_txfmd"]
 [ext_resource type="Texture2D" uid="uid://begs5674he4ia" path="res://assets/textures/planet/uranus_texture.jpg" id="2_w6v7b"]
+[ext_resource type="Script" uid="uid://b4sukf4ukqcus" path="res://planets/planet_uranus.gd" id="2_yn1cb"]
+[ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_spawners/pringle_projectile_spawner.tscn" id="4_otru5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yn1cb"]
 shading_mode = 0
@@ -17,9 +19,13 @@ height = 100.0
 radius = 50.0
 
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_txfmd")]
+script = ExtResource("2_yn1cb")
 
 [node name="PlanetMesh" parent="." index="0" unique_id=734624253]
 mesh = SubResource("SphereMesh_otru5")
 
 [node name="CollisionShape3D" parent="Area3D" parent_id_path=PackedInt32Array(789981674) index="0" unique_id=1243777786]
 shape = SubResource("SphereShape3D_w6v7b")
+
+[node name="ProjectileSpawner2" parent="." index="6" unique_id=1639172507 instance=ExtResource("4_otru5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

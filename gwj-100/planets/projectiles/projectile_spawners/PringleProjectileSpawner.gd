@@ -3,7 +3,7 @@ class_name PringleProjectileSpawner extends Node3D
 @export_range(0.0, 360.0)var projectile_dir_change: float = 0.0
 @export	var projectile_count: int = 30
 @export_range(0.0, 360.0)var projectile_dir_change_step: float = 0.0
-@export var projectile_dist_meters: float
+#@export var projectile_dist_meters: float
 @export var speed: float
 
 @onready var projectile_pivot: InstancePlaceholder = %Projectile
@@ -35,7 +35,7 @@ func _setting_projectile(angle: float, iterator: int) -> void:
 	active_projectile_pivot = projectile_pivot.create_instance() as Projectile
 	var active_projectile = active_projectile_pivot.mesh_instance_3d
 	active_projectile.rotation_degrees = Vector3(sin(angle + (projectile_dir_change_step * iterator)), cos(angle + (projectile_dir_change_step * iterator)), 0).normalized()
-	active_projectile.position.x = projectile_dist_meters
+	active_projectile.position.x = PlayerPivot.static_pivot_dist
 	active_projectile_pivot.speed = speed
 
 func _spawn_timer_timeout() -> void:
