@@ -11,15 +11,18 @@ enum PATTERN {Straight, Spin, CurvePattern, X}
 @onready var pivot_pattern_template: PivotPatternTemplate = $PivotPatternTemplate
 
 var pattern_spawned = false
+var spawn_timer_seconds: float
 
 
 func spawn_pattern() -> void:
 	pivot_pattern_template.set_projectile_curve(pattern_curve)
 	pivot_pattern_template.speed = pattern_rotation_speed_degrees
 	pivot_pattern_template.projectile_lifetime_seconds = projectile_lifetime_seconds
+	spawn_timer.start(spawn_timer_seconds)
 
 func start_spawning(spawn_interval_secs: float) -> void:
-	spawn_timer.start(spawn_interval_secs)
+	spawn_timer_seconds = spawn_interval_secs
+	spawn_timer.start(spawn_timer_seconds)
 
 func stop_spawning() -> void:
 	spawn_timer.stop()

@@ -3,9 +3,17 @@
 [ext_resource type="Script" uid="uid://lx5bp2sjhlrw" path="res://planets/projectiles/projectile_spawners/ProjectileSpawner.gd" id="1_lpif3"]
 [ext_resource type="PackedScene" uid="uid://bp5oi42ydrmsf" path="res://planets/projectiles/projectile_spawners/pivot_pattern_template.tscn" id="2_svr61"]
 
+[sub_resource type="Curve" id="Curve_0xm2m"]
+_limits = [-25.0, 25.0, 0.0, 180.0]
+_data = [Vector2(0, 0.5905514), 0.0, 0.0, 0, 0, Vector2(15.794702, -14.370077), 0.0, 0.0, 0, 0, Vector2(28.013245, 12.401575), 0.0, 0.0, 0, 0, Vector2(42.913906, -13.9763775), 0.0, 0.0, 0, 0, Vector2(56.3245, 7.2834644), 0.0, 0.0, 0, 0, Vector2(59.60265, -6.692911), 0.0, 0.0, 0, 0, Vector2(71.22517, 21.062992), 0.0, 0.0, 0, 0, Vector2(76.29139, -16.732283), 0.0, 0.0, 0, 0, Vector2(90.89404, 6.889765), 0.0, 0.0, 0, 0, Vector2(99.53642, -10.236219), 0.0, 0.0, 0, 0, Vector2(114.43709, 6.496063), 0.0, 0.0, 0, 0, Vector2(119.80132, -7.874014), 0.0, 0.0, 0, 0, Vector2(130.5298, 19.68504), 0.0, 0.0, 0, 0, Vector2(136.49007, -20.47244), 0.0, 0.0, 0, 0, Vector2(152.28476, -7.874014), 0.0, 0.0, 0, 0, Vector2(160.03311, 11.811024), 0.0, 0.0, 0, 0, Vector2(169.56953, -8.070864), 0.0, 0.0, 0, 0]
+point_count = 17
+
 [node name="ProjectileSpawner" type="Node3D" unique_id=2030029139]
 script = ExtResource("1_lpif3")
+pattern_curve = SubResource("Curve_0xm2m")
 set_pattern = 1
+pattern_rotation_speed_degrees = 40.0
+projectile_lifetime_seconds = 10.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1981905625]
 

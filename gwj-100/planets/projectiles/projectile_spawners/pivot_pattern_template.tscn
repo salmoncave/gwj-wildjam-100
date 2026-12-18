@@ -5,7 +5,7 @@
 [node name="PivotPatternTemplate" type="Node3D" unique_id=613833017]
 script = ExtResource("1_6y6pa")
 speed = 80.0
-projectile_lifetime_seconds = 10.0
+projectile_lifetime_seconds = 4.0
 
 [node name="PlanetProjectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
 unique_name_in_owner = true
