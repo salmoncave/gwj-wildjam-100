@@ -97,7 +97,7 @@ player_pivot = NodePath("..")
 
 [node name="PlayerCamera" type="Camera3D" parent="FightSceneRoot/PlayerPivot/Player" unique_id=1585931909 node_paths=PackedStringArray("follow_node")]
 unique_name_in_owner = true
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25, 0, 0)
 script = ExtResource("6_g2swk")
 follow_node = NodePath("../../../Planet")
 noise_speed_shake = 3.0

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dqwyvfuhha4n0"]
+
+[ext_resource type="Script" uid="uid://b3s2nm1hvmkyy" path="res://common/scenes/circle_spawner.gd" id="1_i74cm"]
+
+[node name="CircleSpawner" type="Node3D" unique_id=1276882483 node_paths=PackedStringArray("spawn_parent")]
+script = ExtResource("1_i74cm")
+spawn_parent = NodePath(".")

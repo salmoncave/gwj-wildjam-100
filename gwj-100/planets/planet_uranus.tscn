@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_txfmd"]
 [ext_resource type="Texture2D" uid="uid://begs5674he4ia" path="res://assets/textures/planet/uranus_texture.jpg" id="2_w6v7b"]
 [ext_resource type="Script" uid="uid://b4sukf4ukqcus" path="res://planets/planet_uranus.gd" id="2_yn1cb"]
+[ext_resource type="Script" uid="uid://b3s2nm1hvmkyy" path="res://common/scenes/circle_spawner.gd" id="5_teqlg"]
+[ext_resource type="PackedScene" uid="uid://6du2knj12su0" path="res://planets/projectiles/projectile_spawners/projectile_vert_spawner.tscn" id="6_txdr4"]
 [ext_resource type="PackedScene" uid="uid://cv666h5dt7fnm" path="res://planets/planet_static_ring.tscn" id="6_uw2ru"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yn1cb"]
@@ -21,6 +23,7 @@ radius = 50.0
 
 [sub_resource type="Animation" id="Animation_otru5"]
 length = 20.0
+loop_mode = 1
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -51,10 +54,10 @@ tracks/2/path = NodePath("PlanetStaticRing:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 10, 20),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 5.0333333, 10.033334, 15, 20),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 10, 0), Vector3(0, -20, 0), Vector3(0, 20, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, -20, 0), Vector3(0, 0, 0), Vector3(0, 20, 0), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_teqlg"]
@@ -72,9 +75,31 @@ mesh = SubResource("SphereMesh_otru5")
 shape = SubResource("SphereShape3D_w6v7b")
 
 [node name="AttackPatternAnimationPlayer" parent="." index="6" unique_id=56395807]
+callback_mode_process = 0
 libraries/uranus_attacks = SubResource("AnimationLibrary_teqlg")
+autoplay = &"uranus_attacks/attack_pattern_00"
 
 [node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("6_uw2ru")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
-num_projectiles = 100
+num_projectiles = 50
 ring_radius = 100.0
+
+[node name="CircleSpawner" type="Node3D" parent="PlanetStaticRing" index="1" unique_id=1764714988 node_paths=PackedStringArray("duplicated_scenes")]
+script = ExtResource("5_teqlg")
+duplicated_scenes = [NodePath("ProjectileVertSpawner"), NodePath("ProjectileVertSpawner2")]
+num_scene_spawned = 8
+spawn_radius_meters = 100.0
+metadata/_custom_type_script = "uid://b3s2nm1hvmkyy"
+
+[node name="ProjectileVertSpawner" parent="PlanetStaticRing/CircleSpawner" index="0" unique_id=299416982 instance=ExtResource("6_txdr4")]
+speed_meters = 50.0
+interval_seconds = 0.25
+projectile_lifetime = 20.0
+
+[node name="ProjectileVertSpawner2" parent="PlanetStaticRing/CircleSpawner" index="1" unique_id=1956338498 instance=ExtResource("6_txdr4")]
+spawn_type = 1
+speed_meters = 50.0
+interval_seconds = 0.25
+projectile_lifetime = 20.0
+
+[connection signal="added_scene" from="PlanetStaticRing/CircleSpawner" to="." method="_on_circle_spawner_added_scene"]
