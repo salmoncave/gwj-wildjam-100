@@ -3,6 +3,8 @@ extends Node3D
 @onready var camera_3d: Camera3D = $Camera3D
 @onready var camera_3d_2: Camera3D = $Camera3D2
 @onready var camera_3d_3: Camera3D = $Camera3D3
+@onready var pringle_projectile_spawner: PringleProjectileSpawner = $PringleProjectileSpawner
+
 
 var current_camera: Camera3D
 var current_camera_id: int = 0
@@ -19,6 +21,7 @@ func _ready() -> void:
 			if child.current == true:
 				current_camera = child
 				current_camera_id = camera_index - 1
+	
 	
 	#print(current_camera)
 	#print(camera_list)

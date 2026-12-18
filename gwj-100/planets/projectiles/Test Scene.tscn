@@ -23,11 +23,6 @@ material = SubResource("StandardMaterial3D_i7yku")
 [node name="TestScene" type="Node3D" unique_id=968337509]
 script = ExtResource("1_0js2k")
 
-[node name="ProjectileSpawner2" parent="." unique_id=1639172507 instance=ExtResource("2_0js2k")]
-projectile_dir_change = 20.0
-projectile_count = 10
-projectile_dir_change_step = 10.0
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=330657190]
 environment = SubResource("Environment_2ergc")
 
@@ -55,3 +50,5 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.16309214)
 mesh = SubResource("BoxMesh_mc8wq")
 skeleton = NodePath("../Camera3D")
+
+[node name="PringleProjectileSpawner" parent="." unique_id=1639172507 instance=ExtResource("2_0js2k")]

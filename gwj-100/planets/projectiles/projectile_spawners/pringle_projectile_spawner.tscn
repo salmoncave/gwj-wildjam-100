@@ -2,12 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bdp1f74ljscjg" path="res://planets/projectiles/projectile_spawners/PringleProjectileSpawner.gd" id="1_4wd8s"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7yku"]
-albedo_color = Color(0.97566444, 4.5724214e-06, 1.540184e-06, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_mc8wq"]
-material = SubResource("StandardMaterial3D_i7yku")
-
 [node name="PringleProjectileSpawner" type="Node3D" unique_id=1639172507]
 script = ExtResource("1_4wd8s")
 projectile_dir_change = 1.0
@@ -15,12 +9,12 @@ projectile_count = 4
 projectile_dir_change_step = 90.0
 speed = 250.0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=145115966]
-mesh = SubResource("BoxMesh_mc8wq")
+[node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
+unique_name_in_owner = true
+lifetime_seconds = 60.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1334568474]
-
-[node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://common/scenes/projectile.tscn"]
-unique_name_in_owner = true
+one_shot = true
+autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_spawn_timer_timeout"]
