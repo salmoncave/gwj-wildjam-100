@@ -5,6 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://bcaqpdojg8114" path="res://planets/projectiles/projectile_spawners/projectile_spawner.tscn" id="2_xvd33"]
 [ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_spawners/pringle_projectile_spawner.tscn" id="4_15ise"]
 
+[sub_resource type="Curve" id="Curve_fqbbe"]
+_limits = [-25.0, 25.0, 0.0, 10.0]
+_data = [Vector2(0, 25), 0.0, -5000000.5, 0, 1, Vector2(1e-05, -25), -5000000.5, 2.500025, 1, 1, Vector2(1.99999, -20), 2.500025, 3994575.5, 1, 1, Vector2(2, 20), 3994575.5, -17.500088, 1, 1, Vector2(3.99999, -15), -17.500088, 2995931.5, 1, 1, Vector2(4, 15), 2995931.5, -12.500062, 1, 1, Vector2(5.99999, -10), -12.500062, 1997287.8, 1, 1, Vector2(6, 10), 1997287.8, -7.500038, 1, 1, Vector2(7.99999, -5), -7.500038, 998643.9, 1, 1, Vector2(8, 5), 998643.9, -2.5, 1, 1, Vector2(10, 0), -2.5, 0.0, 1, 0]
+point_count = 11
+
 [node name="PlanetEarth" unique_id=146446565 instance=ExtResource("1_n2hh8")]
 script = ExtResource("2_15ise")
 
@@ -12,3 +17,4 @@ script = ExtResource("2_15ise")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="ProjectileSpawner" parent="." index="8" unique_id=2030029139 instance=ExtResource("2_xvd33")]
+pattern_curve = SubResource("Curve_fqbbe")

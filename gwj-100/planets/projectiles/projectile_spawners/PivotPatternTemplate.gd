@@ -32,7 +32,6 @@ func set_projectile_curve(curve: Curve) -> void:
 		new_projectile.position.y = point.y
 		new_projectile.mesh_instance_3d.position.x = player_pivot_dist
 	
-	#rotation_degrees.x = 90
 
 func _spawn_projectile() -> PlanetProjectile:
 	projectile_instance_placeholder.lifetime_seconds = projectile_lifetime_seconds

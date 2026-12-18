@@ -11,10 +11,7 @@ speed = 250.0
 
 [node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
 unique_name_in_owner = true
-lifetime_seconds = 60.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1334568474]
-one_shot = true
-autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_spawn_timer_timeout"]
