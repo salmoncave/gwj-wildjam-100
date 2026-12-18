@@ -21,7 +21,6 @@ radius = 50.0
 
 [sub_resource type="Animation" id="Animation_otru5"]
 length = 20.0
-loop_mode = 1
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -76,5 +75,6 @@ shape = SubResource("SphereShape3D_w6v7b")
 libraries/uranus_attacks = SubResource("AnimationLibrary_teqlg")
 
 [node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("6_uw2ru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 num_projectiles = 100
 ring_radius = 100.0

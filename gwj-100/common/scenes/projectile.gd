@@ -9,6 +9,8 @@ var velocity: Vector3
 var rotation_direction: Vector3
 
 @onready var mesh_instance_3d: MeshInstance3D = %MeshInstance3D	
+@onready var area_3d: Area3D = %Area3D
+@onready var collision_shape_3d: CollisionShape3D = %CollisionShape3D
 
 ## Damage collision and calculation
 ##Used as override for virtual method by inherited classes

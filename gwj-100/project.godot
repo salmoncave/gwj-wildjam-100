@@ -24,6 +24,7 @@ config/icon="res://assets/icon.svg"
 AudioManager="*uid://brh5cg3ry2jhp"
 SaveLoad="*uid://4getscijum8b"
 SignalBus="*uid://wsiqkffs0mtl"
+ObjectPool="*uid://cooiirw1si66w"
 
 [display]
 

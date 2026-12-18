@@ -4,7 +4,7 @@ class_name Uranus extends Planet
 
 func _ready() -> void:
 	super()
-	attack_pattern_animation_player.play("uranus_attacks/attack_pattern_00")
+	#attack_pattern_animation_player.play("uranus_attacks/attack_pattern_00")
 
 
 #func spawn_ring() -> void:
