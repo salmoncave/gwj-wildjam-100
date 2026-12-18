@@ -20,7 +20,7 @@ func _ready() -> void:
 	noise.seed = rand.randi()
 
 func _physics_process(_delta: float) -> void:
-	pass
+	RenderingServer.global_shader_parameter_set("camera_pos", self.global_position)
 	#if Input.is_action_just_pressed("dash"):
 		#_start_screen_shake()
 	##
