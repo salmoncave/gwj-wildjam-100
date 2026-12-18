@@ -250,7 +250,7 @@ func _on_dash_cooldown_timer_timeout() -> void:
 func _on_dash_timer_timeout() -> void:
 	_speed_rotation_degrees = default_speed_rotation
 	move_speed = default_speed_move
-	invulnerable = true
+	invulnerable = false
 	_tween_invulnerability_flash(0.1, 0)
 	fight_gui.tween_temporary_speed_lines(0.15, false)
 #endregion
