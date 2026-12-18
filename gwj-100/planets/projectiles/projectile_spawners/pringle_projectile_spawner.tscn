@@ -8,12 +8,11 @@ albedo_color = Color(0.97566444, 4.5724214e-06, 1.540184e-06, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_mc8wq"]
 material = SubResource("StandardMaterial3D_i7yku")
 
-[node name="ProjectileSpawner2" type="Node3D" unique_id=1639172507]
+[node name="PringleProjectileSpawner" type="Node3D" unique_id=1639172507]
 script = ExtResource("1_4wd8s")
 projectile_dir_change = 1.0
 projectile_count = 4
 projectile_dir_change_step = 90.0
-projectile_dist_meters = 50.0
 speed = 250.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=145115966]

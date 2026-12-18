@@ -30,3 +30,4 @@ shape = SubResource("SphereShape3D_w6v7b")
 
 [node name="ProjectileSpawner2" parent="." index="6" unique_id=1639172507 instance=ExtResource("4_otru5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+projectile_count = 2
