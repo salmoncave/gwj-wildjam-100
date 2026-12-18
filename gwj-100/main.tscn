@@ -8,7 +8,7 @@ script = ExtResource("1_ig7tw")
 
 [node name="SceneManager" type="Node" parent="." unique_id=455351482]
 script = ExtResource("2_0xm2m")
-initial_state = 2
+initial_state = 1
 metadata/_custom_type_script = "uid://cehan44xu1e3p"
 
 [node name="GameSceneFight" parent="SceneManager" unique_id=139172880 instance_placeholder="res://gamescenes/gamescene_fight/gamescene_fight.tscn"]

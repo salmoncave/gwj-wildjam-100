@@ -20,7 +20,7 @@ mesh = SubResource("BoxMesh_mc8wq")
 
 [node name="Timer" type="Timer" parent="." unique_id=1334568474]
 
-[node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
+[node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://common/scenes/projectile.tscn"]
 unique_name_in_owner = true
 
 [connection signal="timeout" from="Timer" to="." method="_spawn_timer_timeout"]

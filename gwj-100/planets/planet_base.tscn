@@ -54,6 +54,14 @@ _data = {
 [sub_resource type="SphereShape3D" id="SphereShape3D_m3n46"]
 radius = 20.0
 
+[sub_resource type="Animation" id="Animation_1y6rc"]
+resource_name = "attack_pattern"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i0rp5"]
+_data = {
+&"attack_pattern": SubResource("Animation_1y6rc")
+}
+
 [node name="PlanetBase" type="Node3D" unique_id=146446565]
 script = ExtResource("1_m3n46")
 metadata/_custom_type_script = "uid://duf0t12w3341s"
@@ -86,3 +94,7 @@ unique_name_in_owner = true
 
 [node name="VfxWeakpointDestroyed" parent="." unique_id=1154845133 instance_placeholder="res://assets/particles/vfx_weakpoint_destroyed.tscn"]
 unique_name_in_owner = true
+
+[node name="AttackPatternAnimationPlayer" type="AnimationPlayer" parent="." unique_id=56395807]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_i0rp5")

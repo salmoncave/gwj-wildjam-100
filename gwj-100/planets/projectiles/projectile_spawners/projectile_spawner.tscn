@@ -1,31 +1,14 @@
 [gd_scene format=3 uid="uid://bcaqpdojg8114"]
 
 [ext_resource type="Script" uid="uid://lx5bp2sjhlrw" path="res://planets/projectiles/projectile_spawners/ProjectileSpawner.gd" id="1_lpif3"]
-[ext_resource type="Script" uid="uid://bas56m63tqo4o" path="res://planets/projectiles/projectile_spawners/PivotPatternTemplate.gd" id="2_a5wc7"]
+[ext_resource type="PackedScene" uid="uid://bp5oi42ydrmsf" path="res://planets/projectiles/projectile_spawners/pivot_pattern_template.tscn" id="2_svr61"]
 
-[sub_resource type="Curve" id="Curve_lpif3"]
-_limits = [-0.5, 0.5, 0.0, 10.0]
-_data = [Vector2(0, -0.5), 0.0, 0.0, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0, Vector2(2, -0.5), 0.0, 0.0, 0, 0, Vector2(3, 0.5), 0.0, 0.0, 0, 0, Vector2(4, -0.5), 0.0, 0.0, 0, 0, Vector2(5, 0.5), 0.0, 0.0, 0, 0, Vector2(6, -0.5), 0.0, 0.0, 0, 0, Vector2(7, 0.5), 0.0, 0.0, 0, 0, Vector2(8, -0.5), 0.0, 0.0, 0, 0, Vector2(9, 0.5), 0.0, 0.0, 0, 0, Vector2(10, -0.5), 0.0, 0.0, 0, 0]
-point_count = 11
-metadata/_snap_enabled = true
-
-[sub_resource type="Curve" id="Curve_b727k"]
-
-[node name="ProjectileSpawner" type="Node3D" unique_id=2030029139 node_paths=PackedStringArray("player_pivot")]
+[node name="ProjectileSpawner" type="Node3D" unique_id=2030029139]
 script = ExtResource("1_lpif3")
-player_pivot = NodePath("")
-curve = SubResource("Curve_lpif3")
 set_pattern = 1
-projectile_count = 10
-projectile_pivot_meters = 10.0
-
-[node name="PatternMarker" type="Marker3D" parent="." unique_id=1245100541]
-
-[node name="PivotPatternTemplate" type="Node3D" parent="PatternMarker" unique_id=1536806776]
-script = ExtResource("2_a5wc7")
-pattern_curve = SubResource("Curve_b727k")
-metadata/_custom_type_script = "uid://bas56m63tqo4o"
 
 [node name="Timer" type="Timer" parent="." unique_id=1981905625]
+
+[node name="PivotPatternTemplate" parent="." unique_id=613833017 instance=ExtResource("2_svr61")]
 
 [connection signal="timeout" from="Timer" to="." method="_pattern_on_timer_timeout"]

@@ -33,6 +33,7 @@ var shake_strength: float = 0.0
 
 @onready var vfx_weakpoint_destroyed: InstancePlaceholder = %VfxWeakpointDestroyed
 @onready var vfx_hit: InstancePlaceholder = %VfxHit
+@onready var attack_pattern_animation_player: AnimationPlayer = %AttackPatternAnimationPlayer
 
 #region Health Properties
 ##Counts down to zero

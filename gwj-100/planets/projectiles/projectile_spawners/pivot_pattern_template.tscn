@@ -2,16 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bas56m63tqo4o" path="res://planets/projectiles/projectile_spawners/PivotPatternTemplate.gd" id="1_6y6pa"]
 
-[sub_resource type="Curve" id="Curve_rkmpu"]
-_limits = [-1.0, 1.0, 0.0, 180.0]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0]
-point_count = 1
-metadata/_snap_enabled = true
-metadata/_snap_count = 2
-
 [node name="PivotPatternTemplate" type="Node3D" unique_id=613833017]
 script = ExtResource("1_6y6pa")
-pattern_curve = SubResource("Curve_rkmpu")
+speed = 80.0
+projectile_lifetime_seconds = 10.0
 
-[node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
+[node name="PlanetProjectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
 unique_name_in_owner = true
+lifetime_seconds = 0.0

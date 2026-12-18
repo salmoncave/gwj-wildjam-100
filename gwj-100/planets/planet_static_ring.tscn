@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cv666h5dt7fnm"]
+
+[ext_resource type="Script" uid="uid://y7wn34q1yhie" path="res://planets/planet_static_ring.gd" id="1_7ueqh"]
+
+[node name="PlanetStaticRing" type="Node3D" unique_id=816982225]
+script = ExtResource("1_7ueqh")
+
+[node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/static_projectile.tscn"]
+unique_name_in_owner = true
+lifetime_seconds = 0.0

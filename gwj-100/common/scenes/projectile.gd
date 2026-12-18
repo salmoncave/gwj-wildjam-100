@@ -10,13 +10,6 @@ var rotation_direction: Vector3
 
 @onready var mesh_instance_3d: MeshInstance3D = %MeshInstance3D	
 
-## Projectile movement
-
-
-## Lifetime timer timeout
-func _on_timer_timeout() -> void:
-	queue_free()
-
 ## Damage collision and calculation
 ##Used as override for virtual method by inherited classes
 func _on_area_3d_area_entered(area: Area3D) -> void:

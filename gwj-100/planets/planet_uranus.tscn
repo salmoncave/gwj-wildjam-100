@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_txfmd"]
 [ext_resource type="Texture2D" uid="uid://begs5674he4ia" path="res://assets/textures/planet/uranus_texture.jpg" id="2_w6v7b"]
 [ext_resource type="Script" uid="uid://b4sukf4ukqcus" path="res://planets/planet_uranus.gd" id="2_yn1cb"]
-[ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_spawners/pringle_projectile_spawner.tscn" id="4_otru5"]
+[ext_resource type="PackedScene" uid="uid://cv666h5dt7fnm" path="res://planets/planet_static_ring.tscn" id="6_uw2ru"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yn1cb"]
 shading_mode = 0
@@ -19,6 +19,50 @@ height = 100.0
 [sub_resource type="SphereShape3D" id="SphereShape3D_w6v7b"]
 radius = 50.0
 
+[sub_resource type="Animation" id="Animation_otru5"]
+length = 20.0
+loop_mode = 1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlanetStaticRing:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.28144, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlanetStaticRing:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 10, 20),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 10, 0), Vector3(0, -20, 0), Vector3(0, 20, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_teqlg"]
+_data = {
+&"attack_pattern_00": SubResource("Animation_otru5")
+}
+
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_txfmd")]
 script = ExtResource("2_yn1cb")
 
@@ -28,6 +72,9 @@ mesh = SubResource("SphereMesh_otru5")
 [node name="CollisionShape3D" parent="Area3D" parent_id_path=PackedInt32Array(789981674) index="0" unique_id=1243777786]
 shape = SubResource("SphereShape3D_w6v7b")
 
-[node name="ProjectileSpawner2" parent="." index="6" unique_id=1639172507 instance=ExtResource("4_otru5")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-projectile_count = 2
+[node name="AttackPatternAnimationPlayer" parent="." index="6" unique_id=56395807]
+libraries/uranus_attacks = SubResource("AnimationLibrary_teqlg")
+
+[node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("6_uw2ru")]
+num_projectiles = 100
+ring_radius = 100.0

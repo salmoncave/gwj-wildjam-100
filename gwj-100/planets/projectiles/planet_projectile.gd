@@ -1,6 +1,14 @@
 class_name PlanetProjectile extends Projectile
 
+@export var lifetime_seconds: float
+var _elapsed_time: float
+
 func _physics_process(delta: float) -> void:
+	_elapsed_time += delta
+	
+	if _elapsed_time >= lifetime_seconds:
+		queue_free()
+	
 	rotation_degrees.y += mesh_instance_3d.rotation.x * speed * delta
 	mesh_instance_3d.position.y +=  mesh_instance_3d.rotation.y * speed * delta
 	

@@ -4,21 +4,25 @@ class_name PivotPatternTemplate extends Node3D
 
 #Speed and Liftime of the pattern/projectiles
 @export var speed: float
-@export var lifetime: float
+@export var projectile_lifetime_seconds: float
 
-#Player pivot for setting the correct orbit position relative to the planet
-@export var player_pivot: PlayerPivot
-#Curve to set the pattern
-@export var pattern_curve : Curve
 
 # Place holder for instantiating a projectile
-@onready var projectile_instance_placeholder: InstancePlaceholder = %Projectile
+@onready var projectile_instance_placeholder: InstancePlaceholder = %PlanetProjectile
+
 
 
 func _ready() -> void:
-	var player_pivot_dist := player_pivot.pivot_dist_meters
+	pass
+
+#Sets the the projectile speed of the rotation around the planet
+func _physics_process(delta: float) -> void:
+	rotation_degrees.y += speed * delta
+
+func set_projectile_curve(curve: Curve) -> void:
+	var player_pivot_dist := PlayerPivot.static_pivot_dist
 	
-	var projectile_pattern := _get_curve_point_array(pattern_curve)
+	var projectile_pattern := _get_curve_point_array(curve)
 	
 	# For each point in the curve, spawns and sets a projectile to that point and moves the mesh to the player
 	# plane on the orbit. Starts lifetime timer
@@ -26,17 +30,12 @@ func _ready() -> void:
 		var new_projectile := _spawn_projectile()
 		new_projectile.rotation.y = point.x
 		new_projectile.position.y = point.y
-		new_projectile.mesh_instance_3d.x = player_pivot_dist
-		new_projectile.timer.start(lifetime)
+		new_projectile.mesh_instance_3d.position.x = player_pivot_dist
 
-#Sets the the projectile speed of the rotation around the planet
-func _physics_process(delta: float) -> void:
-	rotation_degrees.y += speed * delta
-	
-# Spawns projectiles using the placeholder
-# @Return a projectile
 func _spawn_projectile() -> PlanetProjectile:
+	projectile_instance_placeholder.lifetime_seconds = projectile_lifetime_seconds
 	var projectile := projectile_instance_placeholder.create_instance() as PlanetProjectile
+	#projectile.lifetime_seconds = projectile_lifetime_seconds
 	return projectile
 
 # Getter function that returns an array of points of our pattern curve
