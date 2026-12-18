@@ -1,6 +1,6 @@
 class_name GameSceneFight extends GameScene
 
-@export var planet_data: PlanetData
+@export var planet_data: PlanetData = null
 
 var _num_sections: int = 4
 var _section_degrees: float = 0.0

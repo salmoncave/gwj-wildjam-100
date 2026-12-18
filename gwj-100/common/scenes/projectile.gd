@@ -14,5 +14,5 @@ var rotation_direction: Vector3
 
 ## Damage collision and calculation
 ##Used as override for virtual method by inherited classes
-func _on_area_3d_area_entered(area: Area3D) -> void:
+func _on_area_3d_area_entered(_area: Area3D) -> void:
 	pass
