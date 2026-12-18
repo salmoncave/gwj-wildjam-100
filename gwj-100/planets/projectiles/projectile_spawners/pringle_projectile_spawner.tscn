@@ -9,9 +9,6 @@ projectile_count = 4
 projectile_dir_change_step = 90.0
 speed = 250.0
 
-[node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
-unique_name_in_owner = true
-
 [node name="Timer" type="Timer" parent="." unique_id=1334568474]
 
 [connection signal="timeout" from="Timer" to="." method="_spawn_timer_timeout"]

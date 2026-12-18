@@ -92,7 +92,7 @@ func _reset_projectile(projectile: PlanetProjectile) -> void:
 	#Resetting all the regular properties
 	projectile.speed = 0.0
 	projectile.rotation_degrees = Vector3.ZERO
-	projectile.position = Vector3.ZERO
+	projectile.mesh_instance_3d.global_position = Vector3.ZERO
 	projectile.mesh_instance_3d.rotation_degrees = Vector3.ZERO
 
 func _toggle_process_mode(node: Node, toggle: bool) -> void:
