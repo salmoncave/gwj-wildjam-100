@@ -45,9 +45,24 @@ func _ready() -> void:
 	player_health_progress_bar.value = player.current_health
 	player_health_progress_bar.max_value = player.max_health
 	_update_health_text()
+	
+	SignalBus.stagger_taken.connect(
+		func(): enabled = false
+	)
+	SignalBus.stagger_complete.connect(
+		func(): enabled = true
+	)
+	SignalBus.level_paused.connect(
+		func(): enabled = false
+	)
+	SignalBus.level_resumed.connect(
+		func(): enabled = true
+	)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_pressed() and not enabled:
+		if event.is_action_pressed("ui_cancel"):
+			return
 		level_start_color_rect.visible = false
 		enabled = true
 		SignalBus.level_started.emit()

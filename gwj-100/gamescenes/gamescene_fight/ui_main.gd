@@ -28,12 +28,30 @@ var score_per_stagger := 500
 var base_health_score := 5000
 var score_lost_on_hit := 1000
 
+var can_pause: bool = false
+var is_level_paused: bool = false
+
 func _ready() -> void:
 	_toggle_buttons_disabled(true)
 	
 	SignalBus.level_ended.connect(
 		_on_level_ended
 	)
+
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		if is_level_paused:
+			_resume_level()
+		else:
+			_pause_level()
+
+func _pause_level() -> void:
+	SignalBus.level_paused.emit()
+	is_level_paused = true
+
+func _resume_level() -> void:
+	SignalBus.level_resumed.emit()
+	is_level_paused = false
 
 func show_end_screen_panel(did_win: bool) -> void:
 	animation_player.play("float_in")

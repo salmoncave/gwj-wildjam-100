@@ -8,8 +8,10 @@ var enabled: bool = false:
 		_set_enabled(value)
 
 func _ready() -> void:
-	SignalBus.stagger_complete.connect(pause_spawning)
-	SignalBus.stagger_taken.connect(unpause_spawning)
+	SignalBus.stagger_complete.connect(resume_spawning)
+	SignalBus.stagger_taken.connect(pause_spawning)
+	SignalBus.level_resumed.connect(resume_spawning)
+	SignalBus.level_paused.connect(pause_spawning)
 
 func start_spawning() -> void:
 	pass
@@ -21,7 +23,7 @@ func pause_spawning() -> void:
 	was_enabled_before_pause = enabled
 	enabled = false
 
-func unpause_spawning() -> void:
+func resume_spawning() -> void:
 	if was_enabled_before_pause:
 		enabled = true
 		was_enabled_before_pause = false

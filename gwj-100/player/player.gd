@@ -57,7 +57,7 @@ var punch_id: int = 0
 var glove_tween: Tween
 var staggers_taken: int = 0
 
-var level_active: bool = false
+var is_level_active: bool = false
 var dead: bool = false
 
 static var static_y_clamp_ud_meters: float
@@ -83,14 +83,23 @@ func _ready() -> void:
 	current_health = max_health
 	
 	SignalBus.level_started.connect(
-		_on_signal_bus_level_started
+		_level_active
 	)
 	SignalBus.level_ended.connect(
-		_on_signal_bus_level_ended
+		_level_inactive
+	)
+	SignalBus.level_resumed.connect(
+		func(): is_level_active = true
+	)
+	SignalBus.level_paused.connect(
+		func(): is_level_active = false
 	)
 
 func _physics_process(delta: float) -> void:
-	if dead or not level_active:
+	if dead:
+		return
+	
+	if not is_level_active:
 		return
 	
 	if not dash_cooldown_timer.is_stopped():
@@ -357,11 +366,11 @@ func _died():
 	player_died.emit()
 	SignalBus.level_ended.emit(false)
 
-func _on_signal_bus_level_started() -> void:
-	level_active = true
+func _level_active() -> void:
+	is_level_active = true
 
-func _on_signal_bus_level_ended(_did_win: bool) -> void:
-	level_active = false
+func _level_inactive(_did_win: bool) -> void:
+	is_level_active = false
 
 func _on_planet_stagger_reached() -> void:
 	_tween_fist_flash()
