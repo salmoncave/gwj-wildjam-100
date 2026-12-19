@@ -30,7 +30,7 @@ _surfaces = [{
 render_priority = 0
 shader = ExtResource("2_3r6eb")
 shader_parameter/far_distance = 75.0
-shader_parameter/close_color = Color(1, 0, 0, 1)
+shader_parameter/close_color = Color(1, 1, 1, 1)
 shader_parameter/far_color = Color(1, 1, 1, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i7yku"]
@@ -44,7 +44,6 @@ unique_name_in_owner = true
 mesh = SubResource("SphereMesh_mc8wq")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=749985959]
-visible = false
 mesh = SubResource("ArrayMesh_3r6eb")
 surface_material_override/0 = SubResource("ShaderMaterial_3r6eb")
 

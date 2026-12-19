@@ -19,7 +19,6 @@ func _ready() -> void:
 
 
 func spawn_pattern(curve: Curve) -> void:
-	print('a')
 	if curve == null:
 		pass
 	
