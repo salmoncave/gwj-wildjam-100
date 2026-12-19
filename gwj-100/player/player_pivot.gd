@@ -14,6 +14,7 @@ class_name PlayerPivot extends Marker3D
 @onready var projectile_spawn_node_3d: Node3D = %ProjectileSpawnNode3D
 
 static var static_pivot_dist: float = 0.0
+static var projectile_spawn_node_global_position: Vector3
 
 var _player_in_move_area: bool = false
 
@@ -22,9 +23,9 @@ func _ready() -> void:
 		#_adjust_player_distance(pivot_dist_meters)
 	pass
 
-#func _physics_process(delta: float) -> void:
-	#if _in_editor:
-		#return
+func _physics_process(_delta: float) -> void:
+	if not Engine.is_editor_hint():
+		projectile_spawn_node_global_position = projectile_spawn_node_3d.global_position
 
 func _adjust_player_distance(new_dist_meters) -> void:
 	player.position.x = new_dist_meters
