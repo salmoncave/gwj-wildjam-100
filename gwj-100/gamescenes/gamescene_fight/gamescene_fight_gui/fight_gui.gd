@@ -69,6 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		first_time_load = false
 		enabled = true
 		SignalBus.level_started.emit()
+		SignalBus.pausing_disable_toggled.emit(false)
 
 func _physics_process(_delta: float) -> void:
 	if not enabled:

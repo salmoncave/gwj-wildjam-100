@@ -3,23 +3,6 @@
 [ext_resource type="Theme" uid="uid://p7k0miuqevc0" path="res://assets/themes/ui_main_theme.tres" id="1_pn20o"]
 [ext_resource type="Script" uid="uid://w0igfq76s84b" path="res://gamescenes/gamescene_fight/ui_main.gd" id="1_tdygw"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pn20o"]
-content_margin_left = 24.0
-content_margin_top = 24.0
-content_margin_right = 24.0
-content_margin_bottom = 24.0
-bg_color = Color(0.22670749, 0.22670752, 0.2267074, 1)
-draw_center = false
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
 [sub_resource type="Animation" id="Animation_4gpmj"]
 length = 0.001
 tracks/0/type = "value"
@@ -66,7 +49,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_pn20o")
 script = ExtResource("1_tdygw")
-buttons = [NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/QuitButton"), NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/RetryButton"), NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/NextLevelButton")]
+buttons = [NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/QuitButton"), NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/RetryButton"), NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/NextLevelButton"), NodePath("MarginContainer2/PausePanelContainer/VBoxContainer/HBoxContainer4/QuitButtonPauseMenu"), NodePath("MarginContainer2/PausePanelContainer/VBoxContainer/HBoxContainer4/ResumeButtonPauseMenu")]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=90560293]
 layout_mode = 1
@@ -74,7 +57,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 648.0
-offset_bottom = 647.99854
+offset_bottom = 647.9984
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 180
@@ -91,6 +74,7 @@ layout_mode = 2
 theme_override_constants/separation = 15
 
 [node name="TitleTextLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer" unique_id=305725853]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/normal_font_size = 48
@@ -217,31 +201,77 @@ alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_pn20o")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pn20o")
 text = "QUIT"
 
 [node name="RetryButton" type="Button" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4" unique_id=1361353844]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_pn20o")
 text = "RETRY"
 
 [node name="NextLevelButton" type="Button" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4" unique_id=1971416872]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_pn20o")
 text = "NEXT LEVEL"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1219748523]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_4gpmj")
 
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1244843196]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PausePanelContainer" type="PanelContainer" parent="MarginContainer2" unique_id=952644996]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(512, 256)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/PausePanelContainer" unique_id=72301124]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="TitleTextLabel" type="RichTextLabel" parent="MarginContainer2/PausePanelContainer/VBoxContainer" unique_id=740485440]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/normal_font_size = 48
+text = "LEVEL PAUSED"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer2/PausePanelContainer/VBoxContainer" unique_id=840026794]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="QuitButtonPauseMenu" type="Button" parent="MarginContainer2/PausePanelContainer/VBoxContainer/HBoxContainer4" unique_id=1541447177]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "QUIT"
+
+[node name="ResumeButtonPauseMenu" type="Button" parent="MarginContainer2/PausePanelContainer/VBoxContainer/HBoxContainer4" unique_id=1664629812]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "RESUME"
+
 [connection signal="pressed" from="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/NextLevelButton" to="." method="_on_next_level_button_pressed"]
+[connection signal="pressed" from="MarginContainer2/PausePanelContainer/VBoxContainer/HBoxContainer4/QuitButtonPauseMenu" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MarginContainer2/PausePanelContainer/VBoxContainer/HBoxContainer4/ResumeButtonPauseMenu" to="." method="_on_resume_button_pause_menu_pressed"]

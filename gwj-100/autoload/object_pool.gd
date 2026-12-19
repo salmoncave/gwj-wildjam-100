@@ -18,6 +18,15 @@ func _ready() -> void:
 	SignalBus.stagger_taken.connect(
 		_on_signal_bus_stagger_taken
 	)
+	SignalBus.level_paused.connect(
+		_on_level_paused
+	)
+	SignalBus.level_resumed.connect(
+		_on_level_resumed
+	)
+	SignalBus.level_ended.connect(
+		func(_did_win: bool): _return_all_projectiles_to_pool()
+	)
 
 func _physics_process(_delta: float) -> void:
 	#print(_active_pool.size())
@@ -66,6 +75,9 @@ func _enable_projectile(projectile: PlanetProjectile, _lifetime_seconds: float =
 
 func _return_projectile_to_pool(projectile: PlanetProjectile) -> void:
 	if _active_pool.has(projectile):
+		#var tween := create_tween()
+		#tween.tween_property(projectile.mesh_instance_3d, "scale", Vector3(0.05, 0.05, 0.05), 0.25)
+		#await tween.finished
 		_reset_projectile(projectile)
 		_active_pool.erase(projectile)
 		_pool.append(projectile)
@@ -104,3 +116,12 @@ func _toggle_process_mode(node: Node, toggle: bool) -> void:
 
 func _on_signal_bus_stagger_taken() -> void:
 	_return_all_projectiles_to_pool()
+
+func _on_level_paused() -> void:
+	for projectile in _active_pool:
+		projectile.pre_pause_speed = projectile.speed
+		projectile.speed = 0
+
+func _on_level_resumed() -> void:
+	for projectile in _active_pool:
+		projectile.speed = projectile.pre_pause_speed

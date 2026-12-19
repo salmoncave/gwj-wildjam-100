@@ -18,6 +18,13 @@ var current_game_scene: GameScene
 func _ready() -> void:
 	if initial_state:
 		change_state(initial_state)
+	
+	SignalBus.load_game_scene.connect(
+		change_state
+	)
+	SignalBus.request_new_planet_level.connect(
+		_force_load_game_scene_fight
+	)
 
 func change_state(new_state: States) -> void:
 	if current_state:

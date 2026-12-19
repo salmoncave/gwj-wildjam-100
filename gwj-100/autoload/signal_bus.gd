@@ -10,3 +10,6 @@ signal load_game_scene(state: HybridStateMachine.States)
 
 signal level_paused
 signal level_resumed
+
+signal pausing_disable_toggled(is_disabled: bool)
+signal request_new_planet_level(planet_data: PlanetData)

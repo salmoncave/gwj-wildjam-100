@@ -201,6 +201,7 @@ func _kill_glove_flash_tween() -> void:
 	boxing_glove_l.get_surface_override_material(0).albedo_color = GLOVE_BASE_COLOR
 
 func _take_stagger() -> void:
+	SignalBus.pausing_disable_toggled.emit(true)
 	staggers_taken += 1
 	
 	var previous_y := global_position.y
@@ -286,6 +287,7 @@ func _take_stagger() -> void:
 	##very last step
 	taking_stagger = false
 	SignalBus.stagger_complete.emit()
+	SignalBus.pausing_disable_toggled.emit(false)
 
 func _perform_stagger_hit() -> void:
 	planet.take_percentage_health_damage(0.08)
@@ -371,11 +373,11 @@ func _died():
 
 func _level_active() -> void:
 	is_level_active = true
-	collision_shape_3d.disabled = true
+	collision_shape_3d.disabled = false
 
 func _level_inactive(_did_win: bool) -> void:
 	is_level_active = false
-	collision_shape_3d.disabled = false
+	collision_shape_3d.disabled = true
 
 func _on_planet_stagger_reached() -> void:
 	_tween_fist_flash()

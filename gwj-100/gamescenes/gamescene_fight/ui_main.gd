@@ -13,13 +13,18 @@ class_name UIMain extends Control
 @onready var staggers_taken_label: RichTextLabel = %StaggersTakenLabel
 @onready var stagger_score_label: RichTextLabel = %StaggerScoreLabel
 @onready var total_score_label: RichTextLabel = %TotalScoreLabel
+@onready var title_text_label: RichTextLabel = %TitleTextLabel
+@onready var pause_panel_container: PanelContainer = %PausePanelContainer
+
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 @onready var quit_button: Button = %QuitButton
 @onready var retry_button: Button = %RetryButton
 @onready var next_level_button: Button = %NextLevelButton
+@onready var quit_button_pause_menu: Button = %QuitButtonPauseMenu
+@onready var resume_button_pause_menu: Button = %ResumeButtonPauseMenu
 
-
+var planet_data: PlanetData
 var _text_tween: Tween
 
 var base_time_score := 10000
@@ -34,8 +39,14 @@ var is_level_paused: bool = false
 func _ready() -> void:
 	_toggle_buttons_disabled(true)
 	
+	for button in buttons:
+		pass
+	
 	SignalBus.level_ended.connect(
 		_on_level_ended
+	)
+	SignalBus.pausing_disable_toggled.connect(
+		_on_pausing_disable_toggled
 	)
 
 func _physics_process(_delta: float) -> void:
@@ -46,10 +57,17 @@ func _physics_process(_delta: float) -> void:
 			_pause_level()
 
 func _pause_level() -> void:
-	SignalBus.level_paused.emit()
-	is_level_paused = true
+	if can_pause:
+		quit_button_pause_menu.disabled = false
+		resume_button_pause_menu.disabled = false
+		pause_panel_container.visible = true
+		SignalBus.level_paused.emit()
+		is_level_paused = true
 
 func _resume_level() -> void:
+	pause_panel_container.visible = false
+	quit_button_pause_menu.disabled = true
+	resume_button_pause_menu.disabled = true
 	SignalBus.level_resumed.emit()
 	is_level_paused = false
 
@@ -62,6 +80,8 @@ func show_end_screen_panel(did_win: bool) -> void:
 		_animate_loss()
 
 func _animate_win_screen() -> void:
+	title_text_label.text = planet_data.planet_name.to_upper() + "- VICTORY"
+	
 	for button in buttons:
 		button.disabled = false
 	
@@ -93,7 +113,9 @@ func _animate_win_screen() -> void:
 	tween_label_value(total_score_label, total_score, 2.5)
 
 func _animate_loss() -> void:
-	pass
+	title_text_label.text = planet_data.planet_name.to_upper() + "- DEFEAT"
+	retry_button.disabled = false
+	quit_button.disabled = false
 
 func tween_label_value(label: RichTextLabel, value: int, duration_seconds: float, _is_time: bool = false) -> Tween:
 	var text_tween := create_tween()
@@ -139,16 +161,18 @@ func _set_timer_label_value(value: int, label: RichTextLabel) -> void:
 func _on_level_ended(did_win: bool) -> void:
 	show_end_screen_panel(did_win)
 
+func _on_pausing_disable_toggled(is_disabled: bool) -> void:
+	can_pause = !is_disabled
 
 func _on_quit_button_pressed() -> void:
 	SignalBus.load_game_scene.emit(HybridStateMachine.States.MAIN_MENU)
 
-
 func _on_retry_button_pressed() -> void:
-	#reset method
-	pass # Replace with function body.
-
+	SignalBus.request_new_planet_level.emit(planet_data)
 
 func _on_next_level_button_pressed() -> void:
 	#same as reset method but next level instead
 	pass # Replace with function body.
+
+func _on_resume_button_pause_menu_pressed() -> void:
+	_resume_level()

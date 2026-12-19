@@ -5,6 +5,7 @@ class_name Projectile extends Node3D
 @export var damage: int
 @export var speed: float
 
+var pre_pause_speed: float = 0.0
 var velocity: Vector3
 var rotation_direction: Vector3
 

@@ -10,6 +10,7 @@ var player_current_section: int = 0
 @onready var fight_gui: FightGUI = %FightGUI
 @onready var player: Player = %Player
 @onready var planet_instance: InstancePlaceholder = %Planet
+@onready var ui_main: UIMain = %UIMain
 
 func _ready() -> void:
 	player.planet = _spawn_planet(planet_data)
@@ -31,6 +32,7 @@ func _spawn_planet(load_planet_data: PlanetData) -> Planet:
 	fight_gui.connect_planet_signals(spawned_planet)
 	
 	_section_degrees = 360.0 / float(_num_sections)
+	ui_main.planet_data = load_planet_data
 	
 	_set_player_parameters(load_planet_data)
 	player.load_player_movement()
