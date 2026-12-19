@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cv666h5dt7fnm" path="res://planets/planet_static_ring.tscn" id="2_c2s58"]
 [ext_resource type="Texture2D" uid="uid://ddu6q6m5pob6w" path="res://assets/textures/planet/saturn_texture.jpg" id="2_k2txp"]
 [ext_resource type="Script" uid="uid://shqc6bxqc5n1" path="res://planets/planet_saturn.gd" id="2_vg43b"]
+[ext_resource type="PackedScene" uid="uid://dqwyvfuhha4n0" path="res://common/scenes/circle_spawner.tscn" id="5_d7m47"]
+[ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_spawners/pringle_projectile_spawner.tscn" id="6_7aq57"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vg43b"]
 shading_mode = 0
@@ -15,18 +17,89 @@ material = SubResource("StandardMaterial3D_vg43b")
 radius = 50.0
 height = 100.0
 
+[sub_resource type="Animation" id="Animation_vg43b"]
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlanetStaticRing:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 40, 0), Vector3(0, 1, 0), Vector3(0, 40, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlanetStaticRing:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.265732, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlanetStaticRing2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -40, 0), Vector3(0, -1, 0), Vector3(0, -40, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PlanetStaticRing2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.265732, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ecwfb"]
+_data = {
+&"ring_pos_rot": SubResource("Animation_vg43b")
+}
+
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_7uiwp")]
 script = ExtResource("2_vg43b")
 
 [node name="PlanetMesh" parent="." index="0" unique_id=734624253]
+visible = false
 mesh = SubResource("SphereMesh_ecwfb")
 
+[node name="AttackPatternAnimationPlayer" parent="." index="6" unique_id=56395807]
+libraries/saturn = SubResource("AnimationLibrary_ecwfb")
+
 [node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("2_c2s58")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
 num_projectiles = 360
 ring_radius = 100.0
 
 [node name="PlanetStaticRing2" parent="." index="8" unique_id=1123670423 instance=ExtResource("2_c2s58")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -50, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, 0)
 num_projectiles = 360
 ring_radius = 100.0
+
+[node name="CircleSpawner" parent="." index="9" unique_id=1276882483 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("5_d7m47")]
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 4
+spawn_radius_meters = 100.0
+
+[node name="PringleProjectileSpawner" parent="CircleSpawner" index="0" unique_id=1639172507 instance=ExtResource("6_7aq57")]
+projectile_lifetime = 20.0
+
+[connection signal="added_scene" from="CircleSpawner" to="." method="_on_circle_spawner_added_scene"]

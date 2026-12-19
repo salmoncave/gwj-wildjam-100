@@ -99,6 +99,7 @@ libraries/uranus_attacks = SubResource("AnimationLibrary_teqlg")
 
 [node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("6_uw2ru")]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
 num_projectiles = 50
 ring_radius = 100.0
 
