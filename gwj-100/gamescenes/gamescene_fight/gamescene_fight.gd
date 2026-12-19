@@ -37,6 +37,9 @@ func _spawn_planet(load_planet_data: PlanetData) -> Planet:
 	spawned_planet.stagger_reached.connect(
 		player._on_planet_stagger_reached
 	)
+	SignalBus.level_started.connect(
+		spawned_planet._on_signal_bus_level_started
+	)
 	
 	return spawned_planet
 

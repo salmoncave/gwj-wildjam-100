@@ -41,8 +41,8 @@ var current_health: int = 5:
 	set(value):
 		current_health = value
 		current_health_changed.emit(value)
-		if value <= 0:
-			player_died.emit()
+		if value <= 0 and not dead:
+			_died()
 
 var max_health: int = 5:
 	set(value):
@@ -55,6 +55,10 @@ var can_shoot: bool = true
 var is_punching: bool = false
 var punch_id: int = 0
 var glove_tween: Tween
+var staggers_taken: int = 0
+
+var level_active: bool = false
+var dead: bool = false
 
 static var static_y_clamp_ud_meters: float
 
@@ -77,8 +81,18 @@ static var static_y_clamp_ud_meters: float
 
 func _ready() -> void:
 	current_health = max_health
+	
+	SignalBus.level_started.connect(
+		_on_signal_bus_level_started
+	)
+	SignalBus.level_ended.connect(
+		_on_signal_bus_level_ended
+	)
 
 func _physics_process(delta: float) -> void:
+	if dead or not level_active:
+		return
+	
 	if not dash_cooldown_timer.is_stopped():
 		fight_gui.dash_progress_bar.value = (
 		fight_gui.dash_progress_bar.max_value - dash_cooldown_timer.time_left
@@ -177,6 +191,8 @@ func _kill_glove_flash_tween() -> void:
 	boxing_glove_l.get_surface_override_material(0).albedo_color = GLOVE_BASE_COLOR
 
 func _take_stagger() -> void:
+	staggers_taken += 1
+	
 	var previous_y := global_position.y
 	var previous_height_follow_offset := player_camera.height_follow_offset_y
 	var previous_camera_x_pos := player_camera.position.x
@@ -332,6 +348,20 @@ func _spawn_projectile() -> Projectile:
 	#new_projectile.reparent(get_tree().root)
 	return new_projectile
 #endregion
+
+func _died():
+	player_mesh.visible = false
+	boxing_glove_l.visible = false
+	boxing_glove_r.visible = false
+	dead = true
+	player_died.emit()
+	SignalBus.level_ended.emit(false)
+
+func _on_signal_bus_level_started() -> void:
+	level_active = true
+
+func _on_signal_bus_level_ended(_did_win: bool) -> void:
+	level_active = false
 
 func _on_planet_stagger_reached() -> void:
 	_tween_fist_flash()

@@ -1,12 +1,247 @@
 [gd_scene format=3 uid="uid://b3b1yeubvl2tt"]
 
+[ext_resource type="Theme" uid="uid://p7k0miuqevc0" path="res://assets/themes/ui_main_theme.tres" id="1_pn20o"]
 [ext_resource type="Script" uid="uid://w0igfq76s84b" path="res://gamescenes/gamescene_fight/ui_main.gd" id="1_tdygw"]
 
-[node name="UIMain" type="Control" unique_id=215825701]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pn20o"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.22670749, 0.22670752, 0.2267074, 1)
+draw_center = false
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Animation" id="Animation_4gpmj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 648)]
+}
+
+[sub_resource type="Animation" id="Animation_pn20o"]
+resource_name = "float_in"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 648), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4gpmj"]
+_data = {
+&"RESET": SubResource("Animation_4gpmj"),
+&"float_in": SubResource("Animation_pn20o")
+}
+
+[node name="UIMain" type="Control" unique_id=215825701 node_paths=PackedStringArray("buttons")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_pn20o")
 script = ExtResource("1_tdygw")
+buttons = [NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/QuitButton"), NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/RetryButton"), NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/NextLevelButton")]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=90560293]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 648.0
+offset_bottom = 647.99854
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 180
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 180
+theme_override_constants/margin_bottom = 64
+
+[node name="EndScreenPanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1696476493]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/EndScreenPanelContainer" unique_id=559696867]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="TitleTextLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer" unique_id=305725853]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/normal_font_size = 48
+text = "PLANETNAME - VICTORY"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Control" type="Control" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer" unique_id=1531863409]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer" unique_id=993158509]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer" unique_id=1170359159]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 36
+text = "TIME-"
+fit_content = true
+autowrap_mode = 0
+
+[node name="TimeLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer" unique_id=322055708]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 36
+text = "00:00"
+fit_content = true
+autowrap_mode = 0
+
+[node name="TimeScoreLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer" unique_id=560565169]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/normal_font_size = 36
+text = "0"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer" unique_id=1994848391]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer2" unique_id=419856175]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 36
+text = "HITS-"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HitsTakenLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer2" unique_id=945551008]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 36
+text = "0"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HitScoreLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer2" unique_id=1633855188]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/normal_font_size = 36
+text = "0"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer" unique_id=2000661139]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer3" unique_id=1597703503]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 36
+text = "STAGGERS-"
+fit_content = true
+autowrap_mode = 0
+
+[node name="StaggersTakenLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer3" unique_id=223597108]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 36
+text = "0"
+fit_content = true
+autowrap_mode = 0
+
+[node name="StaggerScoreLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer3" unique_id=1916743339]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/normal_font_size = 36
+text = "0"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer" unique_id=1813859620]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 36
+text = "TOTAL SCORE"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="TotalScoreLabel" type="RichTextLabel" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer" unique_id=1677704326]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 36
+text = "0"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer" unique_id=125290711]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="QuitButton" type="Button" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4" unique_id=1985901049]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_pn20o")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pn20o")
+text = "QUIT"
+
+[node name="RetryButton" type="Button" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4" unique_id=1361353844]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_pn20o")
+text = "RETRY"
+
+[node name="NextLevelButton" type="Button" parent="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4" unique_id=1971416872]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_pn20o")
+text = "NEXT LEVEL"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1219748523]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_4gpmj")
+
+[connection signal="pressed" from="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/NextLevelButton" to="." method="_on_next_level_button_pressed"]

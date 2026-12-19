@@ -1,11 +1,31 @@
 class_name Spawner extends Node3D
 
+var was_enabled_before_pause: bool = false
+
+var enabled: bool = false:
+	set(value):
+		enabled = value
+		_set_enabled(value)
+
 func _ready() -> void:
-	SignalBus.stagger_complete.connect(start_spawning)
-	SignalBus.stagger_taken.connect(stop_spawning)
+	SignalBus.stagger_complete.connect(pause_spawning)
+	SignalBus.stagger_taken.connect(unpause_spawning)
 
 func start_spawning() -> void:
 	pass
 
 func stop_spawning() -> void:
+	pass
+
+func pause_spawning() -> void:
+	was_enabled_before_pause = enabled
+	enabled = false
+
+func unpause_spawning() -> void:
+	if was_enabled_before_pause:
+		enabled = true
+		was_enabled_before_pause = false
+
+@warning_ignore("unused_parameter")
+func _set_enabled(set_enabled: bool) -> void:
 	pass

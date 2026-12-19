@@ -28,6 +28,8 @@ var noise_i: float = 0.0
 var shake_strength: float = 0.0
 #endregion
 
+var destroyed: bool = false
+
 @onready var weakspot_area: InstancePlaceholder = %WeakspotArea
 @onready var weakspot_pivot: Node3D = %WeakspotPivot
 
@@ -43,7 +45,7 @@ var _current_health: int = 100:
 		current_health_changed.emit(_current_health)
 		
 		if _current_health <= 0:
-			planet_destroyed.emit()
+			_planet_destroyed()
 
 var _max_health: int = 100:
 	set(value):
@@ -107,7 +109,7 @@ func _get_noise_offset(delta: float) -> Vector3:
 
 #region Health Methods
 func take_percentage_health_damage(percentage: float) -> void:
-	var percentage_health := int(percentage * _current_health)
+	var percentage_health := int(percentage * _max_health)
 	take_damage(percentage_health, 0)
 
 func take_damage(damage: int, stagger_damage: int, _collision_position: Vector3 = Vector3.ZERO) -> void:
@@ -116,6 +118,12 @@ func take_damage(damage: int, stagger_damage: int, _collision_position: Vector3 
 	if not _collision_position == Vector3.ZERO:
 		_spawn_hit_vfx(_collision_position)
 	_start_shake()
+
+func _planet_destroyed() -> void:
+	if not destroyed:
+		destroyed = true
+		planet_destroyed.emit()
+		SignalBus.level_ended.emit(true)
 
 func _spawn_hit_vfx(collision_position: Vector3) -> void:
 	var hit_vfx := vfx_hit.create_instance() as GPUParticles3D
@@ -153,6 +161,8 @@ func _spawn_weakpoint() -> void:
 	var planet_mesh_radius := planet_mesh.mesh.radius as float
 	var new_weakspot_instance := weakspot_area.create_instance() as WeakspotArea
 	
+	new_weakspot_instance.resize_for_planet(planet_mesh_radius)
+	
 	new_weakspot_instance.weakpoint_broken.connect(
 		_on_weakspot_area_weakpoint_broken
 	)
@@ -167,6 +177,8 @@ func _spawn_weakpoint() -> void:
 	weakspot_pivot.rotation_degrees.y = rand_rotation_y
 #endregion
 
+func _on_signal_bus_level_started() -> void:
+	pass
 
 func _on_weakspot_area_weakpoint_broken() -> void:
 	_current_stagger_health += PlayerProjectile.STAGGER_DAMAGE_WEAKSPOT
