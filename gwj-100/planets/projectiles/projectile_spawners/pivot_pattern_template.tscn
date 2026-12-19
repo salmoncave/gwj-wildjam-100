@@ -7,6 +7,6 @@ script = ExtResource("1_6y6pa")
 speed = 80.0
 projectile_lifetime_seconds = 4.0
 
-[node name="PlanetProjectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/planet_projectile.tscn"]
-unique_name_in_owner = true
-lifetime_seconds = 0.0
+[node name="Timer" type="Timer" parent="." unique_id=399826574]
+
+[connection signal="timeout" from="Timer" to="." method="_pattern_on_timer_timeout"]
