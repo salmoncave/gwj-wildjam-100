@@ -78,6 +78,7 @@ static var static_y_clamp_ud_meters: float
 
 @onready var boxing_glove_l: MeshInstance3D = %BoxingGloveL
 @onready var boxing_glove_r: MeshInstance3D = %BoxingGloveR
+@onready var collision_shape_3d: CollisionShape3D = %CollisionShape3D
 
 func _ready() -> void:
 	current_health = max_health
@@ -296,6 +297,7 @@ func _start_dash() -> void:
 		fight_gui.toggle_grey_out_dash_indicator(true)
 		can_dash = false
 		invulnerable = true
+		collision_shape_3d.disabled = true
 		_dash()
 
 func _dash() -> void:
@@ -314,6 +316,7 @@ func _on_dash_timer_timeout() -> void:
 	_speed_rotation_degrees = default_speed_rotation
 	move_speed = default_speed_move
 	invulnerable = false
+	collision_shape_3d.disabled = false
 	_tween_invulnerability_flash(0.1, 0)
 	fight_gui.tween_temporary_speed_lines(0.15, false)
 #endregion
