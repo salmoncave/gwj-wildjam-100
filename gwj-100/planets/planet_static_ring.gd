@@ -9,7 +9,7 @@ var projectiles: Array[StaticProjectile]
 
 func _ready() -> void:
 	super()
-	var positions := _arrange_in_circle(num_projectiles, ring_radius)
+	var positions := _arrange_in_circle(num_projectiles, ring_radius, position)
 	for pos in positions:
 		var instance := projectile_ip.create_instance() as StaticProjectile
 		instance.global_position = pos
