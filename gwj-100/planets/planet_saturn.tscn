@@ -1,5 +1,26 @@
 [gd_scene format=3 uid="uid://dxnx7rxa1u23v"]
 
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_7uiwp"]
+[ext_resource type="PackedScene" uid="uid://cv666h5dt7fnm" path="res://planets/planet_static_ring.tscn" id="2_c2s58"]
+[ext_resource type="Texture2D" uid="uid://ddu6q6m5pob6w" path="res://assets/textures/planet/saturn_texture.jpg" id="2_k2txp"]
+[ext_resource type="Script" uid="uid://shqc6bxqc5n1" path="res://planets/planet_saturn.gd" id="2_vg43b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vg43b"]
+shading_mode = 0
+albedo_texture = ExtResource("2_k2txp")
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ecwfb"]
+material = SubResource("StandardMaterial3D_vg43b")
+radius = 50.0
+height = 100.0
 
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_7uiwp")]
+script = ExtResource("2_vg43b")
+
+[node name="PlanetMesh" parent="." index="0" unique_id=734624253]
+mesh = SubResource("SphereMesh_ecwfb")
+
+[node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("2_c2s58")]
+num_projectiles = 50
+ring_radius = 100.0

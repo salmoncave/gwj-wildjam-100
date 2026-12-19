@@ -1,6 +1,6 @@
 ## Pivot Pattern Template is a parent class designed to create patterns of projectiles based on a Curve resource
 
-class_name PivotPatternTemplate extends Node3D
+class_name PatternTemplateSpawner extends Node3D
 
 #Speed and Liftime of the pattern/projectiles
 @export var speed: float

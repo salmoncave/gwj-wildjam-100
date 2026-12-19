@@ -8,4 +8,7 @@ script = ExtResource("2_7ugm3")
 planet_name = "SATURN"
 num_sections = 8
 planet_packed_scene = ExtResource("1_ikmhl")
+player_pivot_dist_meters = 100.0
+player_speed_rotation_degrees = 20.0
+player_y_clamp = 40.0
 metadata/_custom_type_script = "uid://lrju7e6jclh3"

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bp5oi42ydrmsf"]
+
+[ext_resource type="Script" uid="uid://bas56m63tqo4o" path="res://planets/projectiles/projectile_spawners/PatternTemplateSpawner.gd" id="1_m5wck"]
+
+[node name="PatternTemplateSpawner" type="Node3D" unique_id=613833017]
+script = ExtResource("1_m5wck")
+speed = 80.0
+projectile_lifetime_seconds = 4.0
+
+[node name="Timer" type="Timer" parent="." unique_id=399826574]
+
+[connection signal="timeout" from="Timer" to="." method="_pattern_on_timer_timeout"]
