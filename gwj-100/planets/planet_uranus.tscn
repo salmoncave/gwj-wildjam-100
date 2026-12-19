@@ -60,9 +60,13 @@ tracks/2/keys = {
 "values": [Vector3(0, 0, 0), Vector3(0, -20, 0), Vector3(0, 0, 0), Vector3(0, 20, 0), Vector3(0, 0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_uw2ru"]
+resource_name = "new_animation"
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_teqlg"]
 _data = {
-&"attack_pattern_00": SubResource("Animation_otru5")
+&"attack_pattern_00": SubResource("Animation_otru5"),
+&"new_animation": SubResource("Animation_uw2ru")
 }
 
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_txfmd")]
@@ -80,11 +84,11 @@ libraries/uranus_attacks = SubResource("AnimationLibrary_teqlg")
 autoplay = &"uranus_attacks/attack_pattern_00"
 
 [node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("6_uw2ru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 num_projectiles = 50
 ring_radius = 100.0
 
 [node name="CircleSpawner" type="Node3D" parent="PlanetStaticRing" index="1" unique_id=1764714988 node_paths=PackedStringArray("duplicated_scenes")]
+unique_name_in_owner = true
 script = ExtResource("5_teqlg")
 duplicated_scenes = [NodePath("ProjectileVertSpawner"), NodePath("ProjectileVertSpawner2")]
 num_scene_spawned = 8

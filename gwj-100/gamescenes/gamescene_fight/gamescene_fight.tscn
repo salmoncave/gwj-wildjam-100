@@ -202,4 +202,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="UIMain" parent="CanvasLayer" unique_id=215825701 instance=ExtResource("10_kn3ie")]
+[node name="UIMain" parent="CanvasLayer" unique_id=215825701 node_paths=PackedStringArray("player", "fight_gui") instance=ExtResource("10_kn3ie")]
+player = NodePath("../../FightSceneRoot/PlayerPivot/Player")
+fight_gui = NodePath("../FightGUI")

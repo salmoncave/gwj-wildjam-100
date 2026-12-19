@@ -1,0 +1,23 @@
+[gd_resource type="Theme" format=3 uid="uid://p7k0miuqevc0"]
+
+[ext_resource type="FontFile" uid="uid://dc8vmg2mmgpmy" path="res://assets/fonts/80s-retro-future.ttf" id="1_via5y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_via5y"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.07450981, 0.07450981, 0.07450981, 0.7058824)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[resource]
+default_font = ExtResource("1_via5y")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_via5y")

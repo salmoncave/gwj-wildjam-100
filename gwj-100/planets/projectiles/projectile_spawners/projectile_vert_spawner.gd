@@ -17,8 +17,6 @@ var projectile_velocity: Vector3
 
 func _ready() -> void:
 	super()
-	spawn_timer.wait_time = interval_seconds
-	spawn_timer.start()
 	
 	var dir: Vector3
 	match spawn_type:
@@ -60,6 +58,12 @@ func start_spawning() -> void:
 
 func stop_spawning() -> void:
 	spawn_timer.stop()
+
+func _set_enabled(set_enabled: bool) -> void:
+	if set_enabled:
+		spawn_timer.start(interval_seconds)
+	else:
+		stop_spawning()
 
 func _on_spawn_timer_timeout() -> void:
 	_spawn_projectiles()

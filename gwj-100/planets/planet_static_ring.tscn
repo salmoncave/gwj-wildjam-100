@@ -7,4 +7,3 @@ script = ExtResource("1_7ueqh")
 
 [node name="Projectile" parent="." unique_id=1473027682 instance_placeholder="res://planets/projectiles/static_projectile.tscn"]
 unique_name_in_owner = true
-lifetime_seconds = 0.0

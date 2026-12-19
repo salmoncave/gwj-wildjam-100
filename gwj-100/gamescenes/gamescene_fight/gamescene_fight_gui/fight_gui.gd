@@ -18,6 +18,7 @@ var _current_health_tween: Tween
 @onready var timer_label: RichTextLabel = %TimerLabel
 @onready var hp_label: RichTextLabel = %HPLabel
 @onready var health_v_box_container: VBoxContainer = %HealthVBoxContainer
+@onready var level_start_color_rect: ColorRect = %LevelStartColorRect
 
 @onready var player: Player = %Player
 
@@ -26,6 +27,7 @@ var _black_bar_1_y: float
 var _black_bar_2_y: float
 
 var time: float = 0.0
+var enabled: bool = false
 
 var health_critical_tween: Tween
 
@@ -44,7 +46,16 @@ func _ready() -> void:
 	player_health_progress_bar.max_value = player.max_health
 	_update_health_text()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.is_pressed() and not enabled:
+		level_start_color_rect.visible = false
+		enabled = true
+		SignalBus.level_started.emit()
+
 func _physics_process(_delta: float) -> void:
+	if not enabled:
+		return
+	
 	time += _delta
 	
 	var minutes := int(time / 60.0)

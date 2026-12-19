@@ -4,3 +4,6 @@ extends Node
 signal spawn_initial_object_pool
 signal stagger_taken
 signal stagger_complete
+signal level_started
+signal level_ended(did_win: bool)
+signal load_game_scene(state: HybridStateMachine.States)
