@@ -22,5 +22,11 @@ script = ExtResource("2_vg43b")
 mesh = SubResource("SphereMesh_ecwfb")
 
 [node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("2_c2s58")]
-num_projectiles = 50
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
+num_projectiles = 360
+ring_radius = 100.0
+
+[node name="PlanetStaticRing2" parent="." index="8" unique_id=1123670423 instance=ExtResource("2_c2s58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -50, 0)
+num_projectiles = 360
 ring_radius = 100.0
