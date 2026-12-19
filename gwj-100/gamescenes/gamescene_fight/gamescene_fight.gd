@@ -40,6 +40,22 @@ func _spawn_planet(load_planet_data: PlanetData) -> Planet:
 	SignalBus.level_started.connect(
 		spawned_planet._on_signal_bus_level_started
 	)
+	SignalBus.stagger_taken.connect(
+		func(): 
+			spawned_planet.attack_pattern_animation_player.pause()
+	)
+	SignalBus.stagger_complete.connect(
+		func():
+			spawned_planet.attack_pattern_animation_player.play()
+	)
+	SignalBus.level_paused.connect(
+		func(): 
+			spawned_planet.attack_pattern_animation_player.pause()
+	)
+	SignalBus.level_resumed.connect(
+		func():
+			spawned_planet.attack_pattern_animation_player.play()
+	)
 	
 	return spawned_planet
 

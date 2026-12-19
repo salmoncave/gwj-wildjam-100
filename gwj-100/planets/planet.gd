@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 	shake_strength = lerp(shake_strength, 0.0, shake_decay_rate * delta)
 	
 	var offset := _get_noise_offset(delta)
-	position = offset
+	planet_mesh.position = offset
 
 func perform_screen_shakes(num_times: int, delay_seconds: float) -> void:
 	for i in range(num_times):

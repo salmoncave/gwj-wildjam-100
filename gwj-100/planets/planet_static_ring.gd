@@ -8,6 +8,7 @@ class_name PlanetStaticRing extends Spawner
 var projectiles: Array[StaticProjectile]
 
 func _ready() -> void:
+	super()
 	var positions := _arrange_in_circle(num_projectiles, ring_radius)
 	for pos in positions:
 		var instance := projectile_ip.create_instance() as StaticProjectile
@@ -25,14 +26,12 @@ func _arrange_in_circle(num_elements: int, radius: float, _center = Vector3.ZERO
 			radius * sin(i * offset)
 			)
 		output.append(Vector3(pos.x, 0.0, pos.y) + _center)
-
+	
 	return output 
 
 func _set_enabled(set_enabled: bool) -> void:
 	for projectile in projectiles:
 		if set_enabled:
 			projectile.enable_projectile()
-			#print('enabled')
 		else:
 			projectile.disable_projectile()
-			#print('disabled')
