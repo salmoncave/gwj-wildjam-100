@@ -7,6 +7,9 @@ signal max_health_changed(new_max_health: int)
 const HITFLASH_TINT_COLOR := Color(1.0, 0.0, 0.0, 0.50)
 const INVULN_TINT_COLOR := Color(1.0, 1.0, 1.0, 0.294)
 
+const GLOVE_BASE_COLOR := Color(0.527, 0.0, 0.0, 1.0)
+const GLOVE_FLASH_COLOR := Color(1.0, 1.0, 1.0, 1.0)
+
 const ATTACK_MOVE_SPEED_MULTIPLIER: float = 0.50
 
 @export_group("Movement")
@@ -51,6 +54,7 @@ var invulnerable: bool = false
 var can_shoot: bool = true
 var is_punching: bool = false
 var punch_id: int = 0
+var glove_tween: Tween
 
 static var static_y_clamp_ud_meters: float
 
@@ -67,6 +71,9 @@ static var static_y_clamp_ud_meters: float
 @onready var glove_l_marker_3d: Marker3D = %GloveLMarker3D
 @onready var glove_r_marker_3d: Marker3D = %GloveRMarker3D
 @onready var dash_gui_timer: Timer = %DashGuiTimer
+
+@onready var boxing_glove_l: MeshInstance3D = %BoxingGloveL
+@onready var boxing_glove_r: MeshInstance3D = %BoxingGloveR
 
 func _ready() -> void:
 	current_health = max_health
@@ -148,13 +155,37 @@ func _tween_flash(flash_color: Color, total_duration: float, _loops: int = 0) ->
 	return tween
 #endregion
 
+func _tween_fist_flash() -> void:
+	glove_tween = create_tween()
+	var glove_l := boxing_glove_l
+	var glove_r := boxing_glove_r
+	var nodepath := "surface_material_override/0:albedo_color"
+	var tween_duration := 0.25
+	
+	glove_tween.set_loops()
+	glove_tween.tween_property(glove_l, nodepath, GLOVE_FLASH_COLOR, tween_duration)
+	glove_tween.parallel().tween_property(glove_r, nodepath, GLOVE_FLASH_COLOR, tween_duration)
+	
+	glove_tween.tween_property(glove_l, nodepath, GLOVE_BASE_COLOR, tween_duration)
+	glove_tween.parallel().tween_property(glove_r, nodepath, GLOVE_BASE_COLOR, tween_duration)
+
+func _kill_glove_flash_tween() -> void:
+	if glove_tween and glove_tween.is_running():
+		glove_tween.kill()
+	
+	boxing_glove_l.get_surface_override_material(0).albedo_color = GLOVE_BASE_COLOR
+	boxing_glove_l.get_surface_override_material(0).albedo_color = GLOVE_BASE_COLOR
+
 func _take_stagger() -> void:
 	var previous_y := global_position.y
 	var previous_height_follow_offset := player_camera.height_follow_offset_y
 	var previous_camera_x_pos := player_camera.position.x
 	var previous_pivot_dist := player_pivot.pivot_dist_meters
+	var previous_animation_player_speed_scale := animation_player.speed_scale
 	
+	_kill_glove_flash_tween()
 	taking_stagger = true
+	SignalBus.stagger_taken.emit()
 	fight_gui.toggle_planet_gui_visibility(false)
 	
 	if planet.active_weakspot:
@@ -187,11 +218,14 @@ func _take_stagger() -> void:
 	await pos_tween.finished
 	
 	fight_gui.toggle_planet_gui_visibility(true, true)
+	animation_player.speed_scale = 2.5
+	animation_player.play("rush_combo")
+	await animation_player.animation_finished
 	#move to animated method that shakes on hit
 	#planet.perform_screen_shakes(5, 0.25)
-	for i in range(5):
-		_perform_stagger_hit()
-		await get_tree().create_timer(0.5).timeout
+	#for i in range(5):
+		#_perform_stagger_hit()
+		#await get_tree().create_timer(0.5).timeout
 	#player_camera.perform_screen_shakes(6, 0.75)
 	
 	#AFTER STAGGER
@@ -220,12 +254,16 @@ func _take_stagger() -> void:
 	if planet.active_weakspot:
 		planet.active_weakspot.visible = true
 	
+	animation_player.speed_scale = previous_animation_player_speed_scale
+	animation_player.play("idle_fist_float")
 	fight_gui.toggle_planet_gui_visibility(true)
 	##very last step
 	taking_stagger = false
+	SignalBus.stagger_complete.emit()
 
 func _perform_stagger_hit() -> void:
-	planet.take_percentage_health_damage(0.05)
+	planet.take_percentage_health_damage(0.08)
+	
 
 #region dash methods
 func _start_dash() -> void:
@@ -293,9 +331,10 @@ func _spawn_projectile() -> Projectile:
 	new_projectile.target = planet
 	#new_projectile.reparent(get_tree().root)
 	return new_projectile
-
 #endregion
 
+func _on_planet_stagger_reached() -> void:
+	_tween_fist_flash()
 
 func _on_dash_gui_timer_timeout() -> void:
 	if not is_punching:

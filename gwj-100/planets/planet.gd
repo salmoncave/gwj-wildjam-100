@@ -56,7 +56,7 @@ var _current_stagger_health: int = 0:
 		_current_stagger_health = value
 		stagger_health_changed.emit(_current_stagger_health)
 		
-		if _current_stagger_health >= _stagger_max_health:
+		if _current_stagger_health >= _stagger_max_health and not stagger_active:
 			stagger_reached.emit()
 			stagger_active = true
 

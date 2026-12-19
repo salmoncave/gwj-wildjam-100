@@ -23,7 +23,7 @@ func _physics_process(_delta: float) -> void:
 	#print('adjacent sections: ', _get_adjacent_sections(player_current_section, 2))
 
 func _spawn_planet(load_planet_data: PlanetData) -> Planet:
-	var spawned_planet := planet_instance.create_instance(true, load_planet_data.planet_packed_scene)
+	var spawned_planet := planet_instance.create_instance(true, load_planet_data.planet_packed_scene) as Planet
 	
 	_num_sections = planet_data.num_sections
 	
@@ -34,6 +34,9 @@ func _spawn_planet(load_planet_data: PlanetData) -> Planet:
 	
 	_set_player_parameters(load_planet_data)
 	player.load_player_movement()
+	spawned_planet.stagger_reached.connect(
+		player._on_planet_stagger_reached
+	)
 	
 	return spawned_planet
 

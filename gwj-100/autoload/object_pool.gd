@@ -72,6 +72,7 @@ func _return_projectile_to_pool(projectile: PlanetProjectile) -> void:
 
 func _return_all_projectiles_to_pool() -> void:
 	for projectile in _active_pool:
+		projectile.projectile_timed_out_or_collided.emit(projectile)
 		_return_projectile_to_pool(projectile)
 
 #Resets back to base state without collision or visuals

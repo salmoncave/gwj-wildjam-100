@@ -1,4 +1,4 @@
-class_name ProjectileVertSpawner extends Node3D
+class_name ProjectileVertSpawner extends Spawner
 
 enum SpawnType {
 	UP,
@@ -16,6 +16,7 @@ var projectiles: Array[PlanetProjectile]
 var projectile_velocity: Vector3
 
 func _ready() -> void:
+	super()
 	spawn_timer.wait_time = interval_seconds
 	spawn_timer.start()
 	
