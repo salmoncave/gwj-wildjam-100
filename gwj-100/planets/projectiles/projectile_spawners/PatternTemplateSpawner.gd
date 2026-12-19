@@ -1,21 +1,42 @@
 ## Pivot Pattern Template is a parent class designed to create patterns of projectiles based on a Curve resource
 
-class_name PatternTemplateSpawner extends Node3D
+class_name PatternTemplateSpawner extends Spawner
 
 #Speed and Liftime of the pattern/projectiles
 @export var speed: float
 @export var projectile_lifetime_seconds: float
 @export var pattern_curve: Curve
+@export var interval_seconds: float = 1.0
 
 @onready var spawn_timer: Timer = $Timer
+
 
 var pattern_direction: int = 1
 
 func _ready() -> void:
+	super()
+	enabled = false
+	
 	if speed > 0:
 		pattern_direction = 1
 	elif speed < 0:
 		pattern_direction = -1
+	
+
+func start_spawning() -> void:
+	if enabled:
+		return
+	spawn_timer.start(interval_seconds)
+
+func stop_spawning() -> void:
+	spawn_timer.stop()
+	
+func _set_enabled(set_enabled: bool) -> void:
+	if set_enabled:
+		spawn_timer.start(interval_seconds)
+	else:
+		stop_spawning()
+
 
 
 func spawn_pattern(curve: Curve) -> void:
@@ -30,10 +51,11 @@ func spawn_pattern(curve: Curve) -> void:
 	for point in projectile_pattern:
 		var new_projectile := _spawn_projectile()
 		var new_projectile_mesh = new_projectile.mesh_instance_3d
-		new_projectile.rotation_degrees.y = point.x
+		new_projectile.rotation_degrees.y = point.x + PlayerPivot.player_opposite_rotation_degrees_y
 		new_projectile_mesh.position.y = point.y
 		new_projectile_mesh.rotation_degrees.x = pattern_direction #Direction of the pattern (-1 or 1)
-		new_projectile_mesh.position.x = player_pivot_dist
+		print(PlayerPivot.projectile_spawn_node_global_position)
+		new_projectile_mesh.position.x = PlayerPivot.static_pivot_dist
 		new_projectile.speed = speed
 		new_projectile.lifetime_seconds = projectile_lifetime_seconds
 	
@@ -52,12 +74,6 @@ func _get_curve_point_array(curve: Curve) -> Array[Vector2]:
 		curve_array.append(curve.get_point_position(i))
 	
 	return curve_array
-
-func start_spawning(spawn_interval_secs: float) -> void:
-	spawn_timer.start(spawn_interval_secs)
-
-func stop_spawning() -> void:
-	spawn_timer.stop()
 
 func _pattern_on_timer_timeout() -> void:
 	spawn_pattern(pattern_curve) 
