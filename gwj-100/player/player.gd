@@ -90,10 +90,10 @@ func _ready() -> void:
 		_level_inactive
 	)
 	SignalBus.level_resumed.connect(
-		func(): is_level_active = true
+		_level_active
 	)
 	SignalBus.level_paused.connect(
-		func(): is_level_active = false
+		_level_inactive.bind(false)
 	)
 
 func _physics_process(delta: float) -> void:
@@ -371,9 +371,11 @@ func _died():
 
 func _level_active() -> void:
 	is_level_active = true
+	collision_shape_3d.disabled = true
 
 func _level_inactive(_did_win: bool) -> void:
 	is_level_active = false
+	collision_shape_3d.disabled = false
 
 func _on_planet_stagger_reached() -> void:
 	_tween_fist_flash()

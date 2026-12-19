@@ -15,6 +15,8 @@ enum SpawnType {
 var projectiles: Array[PlanetProjectile]
 var projectile_velocity: Vector3
 
+var is_paused: bool = false
+
 func _ready() -> void:
 	super()
 	enabled = false
@@ -52,8 +54,16 @@ func _physics_process(delta: float) -> void:
 	if projectiles.is_empty():
 		return
 	for projectile in projectiles:
-		if enabled:
+		if not is_paused:
 			projectile.position += projectile_velocity * delta
+
+func pause_spawning() -> void:
+	super()
+	is_paused = true
+
+func resume_spawning() -> void:
+	super()
+	is_paused = false
 
 func start_spawning() -> void:
 	if enabled:

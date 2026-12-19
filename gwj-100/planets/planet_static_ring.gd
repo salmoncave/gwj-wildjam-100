@@ -14,14 +14,14 @@ func _ready() -> void:
 		var instance := projectile_ip.create_instance() as StaticProjectile
 		instance.global_position = pos
 		projectiles.append(instance)
-		instance.projectile_destroyed.connect(
-			_on_projectile_destroyed
+		instance.projectile_hit.connect(
+			_on_projectile_hit
 		)
 	
 	visible = false
 	enabled = false
 
-func _on_projectile_destroyed(projectile: StaticProjectile) -> void:
+func _on_projectile_hit(projectile: StaticProjectile) -> void:
 	if projectiles.has(projectile):
 		projectiles.erase(projectile)
 
