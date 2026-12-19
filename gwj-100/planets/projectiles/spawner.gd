@@ -26,5 +26,6 @@ func unpause_spawning() -> void:
 		enabled = true
 		was_enabled_before_pause = false
 
+@warning_ignore("unused_parameter")
 func _set_enabled(set_enabled: bool) -> void:
 	pass

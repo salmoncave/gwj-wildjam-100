@@ -32,5 +32,7 @@ func _set_enabled(set_enabled: bool) -> void:
 	for projectile in projectiles:
 		if set_enabled:
 			projectile.enable_projectile()
+			#print('enabled')
 		else:
 			projectile.disable_projectile()
+			#print('disabled')

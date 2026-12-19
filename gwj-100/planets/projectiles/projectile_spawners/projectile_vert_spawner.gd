@@ -54,6 +54,8 @@ func _physics_process(delta: float) -> void:
 		projectile.position += projectile_velocity * delta
 
 func start_spawning() -> void:
+	if enabled:
+		return
 	spawn_timer.start(interval_seconds)
 
 func stop_spawning() -> void:

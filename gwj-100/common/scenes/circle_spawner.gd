@@ -1,4 +1,4 @@
-class_name CircleSpawner extends Spawner
+class_name CircleSpawner extends Node3D
 
 signal added_scene(scene: Node3D)
 
