@@ -14,8 +14,16 @@ func _ready() -> void:
 		var instance := projectile_ip.create_instance() as StaticProjectile
 		instance.global_position = pos
 		projectiles.append(instance)
+		instance.projectile_destroyed.connect(
+			_on_projectile_destroyed
+		)
 	
+	visible = false
 	enabled = false
+
+func _on_projectile_destroyed(projectile: StaticProjectile) -> void:
+	if projectiles.has(projectile):
+		projectiles.erase(projectile)
 
 func _arrange_in_circle(num_elements: int, radius: float, _center = Vector3.ZERO) -> Array[Vector3]:
 	var output: Array[Vector3] = []
@@ -32,6 +40,7 @@ func _arrange_in_circle(num_elements: int, radius: float, _center = Vector3.ZERO
 func _set_enabled(set_enabled: bool) -> void:
 	for projectile in projectiles:
 		if set_enabled:
+			visible = true
 			projectile.enable_projectile()
 		else:
 			projectile.disable_projectile()

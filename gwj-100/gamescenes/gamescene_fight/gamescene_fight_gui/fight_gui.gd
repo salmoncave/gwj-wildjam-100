@@ -27,6 +27,8 @@ var _black_bar_1_y: float
 var _black_bar_2_y: float
 
 var time: float = 0.0
+
+var first_time_load: bool = true
 var enabled: bool = false
 
 var health_critical_tween: Tween
@@ -60,10 +62,11 @@ func _ready() -> void:
 	)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.is_pressed() and not enabled:
+	if event is InputEventKey and event.is_pressed() and first_time_load:
 		if event.is_action_pressed("ui_cancel"):
 			return
 		level_start_color_rect.visible = false
+		first_time_load = false
 		enabled = true
 		SignalBus.level_started.emit()
 

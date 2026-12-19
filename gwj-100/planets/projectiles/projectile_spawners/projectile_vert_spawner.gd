@@ -17,6 +17,7 @@ var projectile_velocity: Vector3
 
 func _ready() -> void:
 	super()
+	enabled = false
 	
 	var dir: Vector3
 	match spawn_type:
@@ -51,7 +52,8 @@ func _physics_process(delta: float) -> void:
 	if projectiles.is_empty():
 		return
 	for projectile in projectiles:
-		projectile.position += projectile_velocity * delta
+		if enabled:
+			projectile.position += projectile_velocity * delta
 
 func start_spawning() -> void:
 	if enabled:
