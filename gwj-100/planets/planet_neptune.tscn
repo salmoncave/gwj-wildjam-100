@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://b6bqnbhrs8foc" path="res://assets/textures/keyboard_shift.png" id="6_osbus"]
 [ext_resource type="Texture2D" uid="uid://dc0e3necbp066" path="res://assets/textures/keyboard_space.png" id="7_osbus"]
 [ext_resource type="Texture2D" uid="uid://bynagj780pgvt" path="res://assets/textures/keyboard_escape.png" id="10_myw1c"]
-[ext_resource type="PackedScene" uid="uid://bp5oi42ydrmsf" path="res://planets/projectiles/projectile_spawners/pattern_template_spawner.tscn" id="11_4dar4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wy0rt"]
 shading_mode = 0
@@ -53,10 +52,7 @@ mesh = SubResource("SphereMesh_ybvt7")
 libraries/neptune_pattern = SubResource("AnimationLibrary_4dar4")
 speed_scale = 2.0
 
-[node name="PatternTemplateSpawner" parent="." index="7" unique_id=613833017 instance=ExtResource("11_4dar4")]
-projectile_lifetime_seconds = 5.0
-
-[node name="RotRoot" type="Node3D" parent="." index="8" unique_id=518730088]
+[node name="RotRoot" type="Node3D" parent="." index="7" unique_id=518730088]
 
 [node name="CircleSpawner2" type="Node3D" parent="RotRoot" index="0" unique_id=460083743 node_paths=PackedStringArray("duplicated_scenes")]
 unique_name_in_owner = true
@@ -96,7 +92,7 @@ speed_meters = 50.0
 interval_seconds = 0.1
 projectile_lifetime = 20.0
 
-[node name="Control" type="Control" parent="." index="9" unique_id=1663732711]
+[node name="Control" type="Control" parent="." index="8" unique_id=1663732711]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

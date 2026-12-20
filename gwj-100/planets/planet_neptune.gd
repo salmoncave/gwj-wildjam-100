@@ -1,6 +1,7 @@
 class_name PlanetNeptune extends Planet
 
 var _vert_spawners: Array[ProjectileVertSpawner]
+
 @onready var circle_spawner: CircleSpawner = %CircleSpawner
 @onready var circle_spawner_2: CircleSpawner = %CircleSpawner2
 
