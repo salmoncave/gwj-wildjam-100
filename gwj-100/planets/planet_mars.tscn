@@ -1,5 +1,464 @@
 [gd_scene format=3 uid="uid://d4n2oa41d81lv"]
 
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_51ite"]
+[ext_resource type="Texture2D" uid="uid://bu2neq58qsom" path="res://assets/textures/planet/mars_texture.jpg" id="2_2afjy"]
+[ext_resource type="Script" uid="uid://b3cu1sry2xelg" path="res://planets/planet_mars.gd" id="2_chc4h"]
+[ext_resource type="PackedScene" uid="uid://bp5oi42ydrmsf" path="res://planets/projectiles/projectile_spawners/pattern_template_spawner.tscn" id="4_0kt5g"]
+[ext_resource type="Curve" uid="uid://c1tt5irtd8rpm" path="res://common/resources/projectile_pattern_curves/top_half_vertical_barrier.tres" id="5_r1lhe"]
+[ext_resource type="Curve" uid="uid://dx7ting6llq1q" path="res://common/resources/projectile_pattern_curves/bottom_half_vertical_barrier.tres" id="6_yvs2d"]
+[ext_resource type="PackedScene" uid="uid://dqwyvfuhha4n0" path="res://common/scenes/circle_spawner.tscn" id="7_r1lhe"]
+[ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_spawners/pringle_projectile_spawner.tscn" id="8_yvs2d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_olrdq"]
+shading_mode = 0
+albedo_texture = ExtResource("2_2afjy")
+
+[sub_resource type="SphereMesh" id="SphereMesh_5n4ue"]
+material = SubResource("StandardMaterial3D_olrdq")
+radius = 25.0
+height = 50.0
+
+[sub_resource type="Animation" id="Animation_r1lhe"]
+resource_name = "pattern_attack_00"
+length = 3.0000000000000004
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [true],
+"method": &"pattern_spawner_toggle"
+}, {
+"args": [true],
+"method": &"pattern_spawner_2_toggle"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_kx2fa"]
+resource_name = "attack_pattern_00"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WaveAttack:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.008333445, 1.0083334, 2.0083334, 3.0083334, 4, 5, 6, 7, 8, 9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 15, 0), Vector3(0, 0, 0), Vector3(0, -15, 0), Vector3(0, 0, 0), Vector3(0, 15, 0), Vector3(0, 0, 0), Vector3(0, -15, 0), Vector3(0, 0, 0), Vector3(0, 15, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 9.8),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"start_pringle_spawners"
+}, {
+"args": [],
+"method": &"stop_pring_spawners"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q6j0u"]
+_data = {
+&"pattern_attack_00": SubResource("Animation_r1lhe"),
+&"wave_attack": SubResource("Animation_kx2fa")
+}
+
+[sub_resource type="Animation" id="Animation_i0rp5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RotRoot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1y6rc"]
+resource_name = "attack_pattern"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i0rp5"]
+_data = {
+&"RESET": SubResource("Animation_i0rp5"),
+&"attack_pattern": SubResource("Animation_1y6rc")
+}
 
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_51ite")]
+script = ExtResource("2_chc4h")
+
+[node name="PlanetMesh" parent="." index="0" unique_id=734624253]
+mesh = SubResource("SphereMesh_5n4ue")
+
+[node name="AttackPatternAnimationPlayer" parent="." index="6" unique_id=56395807]
+libraries/mars = SubResource("AnimationLibrary_q6j0u")
+
+[node name="AttackPatternAnimationPlayer2" type="AnimationPlayer" parent="." index="7" unique_id=2041344723]
+unique_name_in_owner = true
+callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_i0rp5")
+libraries/mars = SubResource("AnimationLibrary_q6j0u")
+
+[node name="WaveAttack" type="Node3D" parent="." index="8" unique_id=1561649908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12396908, 0)
+
+[node name="CircleSpawner" parent="WaveAttack" index="0" unique_id=1276882483 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner" index="0" unique_id=1639172507 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner2" parent="WaveAttack" index="1" unique_id=936020278 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner2" index="0" unique_id=1974706456 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner3" parent="WaveAttack" index="2" unique_id=403816584 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner3" index="0" unique_id=1071440946 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner4" parent="WaveAttack" index="3" unique_id=1638694264 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner4" index="0" unique_id=1030958835 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner5" parent="WaveAttack" index="4" unique_id=906427349 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner5" index="0" unique_id=564219964 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner6" parent="WaveAttack" index="5" unique_id=675700811 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner6" index="0" unique_id=1860574523 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner7" parent="WaveAttack" index="6" unique_id=1753653185 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner7" index="0" unique_id=1078730393 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner8" parent="WaveAttack" index="7" unique_id=2145266746 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner8" index="0" unique_id=1719825064 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner9" parent="WaveAttack" index="8" unique_id=325338855 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner9" index="0" unique_id=1490245800 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner10" parent="WaveAttack" index="9" unique_id=1498525313 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner10" index="0" unique_id=1079163974 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner11" parent="WaveAttack" index="10" unique_id=1214870751 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner11" index="0" unique_id=2115131326 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner12" parent="WaveAttack" index="11" unique_id=733321930 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner12" index="0" unique_id=1064063040 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner13" parent="WaveAttack" index="12" unique_id=182669696 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner13" index="0" unique_id=1093468581 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner14" parent="WaveAttack" index="13" unique_id=722479241 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner14" index="0" unique_id=315359557 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner15" parent="WaveAttack" index="14" unique_id=1740504084 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner15" index="0" unique_id=416353121 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner16" parent="WaveAttack" index="15" unique_id=306869985 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner16" index="0" unique_id=440176410 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner17" parent="WaveAttack" index="16" unique_id=1741541747 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner17" index="0" unique_id=2056737896 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner18" parent="WaveAttack" index="17" unique_id=469283673 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner18" index="0" unique_id=1851548752 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner19" parent="WaveAttack" index="18" unique_id=1659053763 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner19" index="0" unique_id=914763042 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner20" parent="WaveAttack" index="19" unique_id=822972459 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner20" index="0" unique_id=1710728496 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="CircleSpawner21" parent="WaveAttack" index="20" unique_id=362601381 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("7_r1lhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 3
+spawn_radius_meters = 50.0
+
+[node name="PringleProjectileSpawner" parent="WaveAttack/CircleSpawner21" index="0" unique_id=499310504 instance=ExtResource("8_yvs2d")]
+projectile_dir_change = 0.0
+projectile_dir_change_step = 3.142
+projectile_count = 2
+speed = 400.0
+projectile_lifetime = 9.0
+interval_seconds = 0.5
+
+[node name="Timer" type="Timer" parent="." index="9" unique_id=590097102]
+
+[node name="PatternTemplateSpawner" parent="." index="10" unique_id=613833017 instance=ExtResource("4_0kt5g")]
+speed = 1500.0
+projectile_lifetime_seconds = 10.0
+pattern_curve = ExtResource("5_r1lhe")
+interval_seconds = 5.0
+
+[node name="PatternTemplateSpawner2" parent="." index="11" unique_id=860662040 instance=ExtResource("4_0kt5g")]
+speed = -1500.0
+projectile_lifetime_seconds = 10.0
+pattern_curve = ExtResource("6_yvs2d")
+interval_seconds = 5.0
+
+[connection signal="added_scene" from="WaveAttack/CircleSpawner" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner2" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner3" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner4" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner5" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner6" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner7" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner8" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner9" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner10" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner11" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner12" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner13" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner14" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner15" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner16" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner17" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner18" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner19" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner20" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="WaveAttack/CircleSpawner21" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
