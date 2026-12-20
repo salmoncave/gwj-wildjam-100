@@ -20,4 +20,4 @@ func _on_circle_spawner_added_scene(scene: Node3D) -> void:
 	
 func start_pringle_spawners() -> void:
 	for spawner in pringle_spawner_array:
-		spawner.start_spawning()
+		spawner.enabled = true
