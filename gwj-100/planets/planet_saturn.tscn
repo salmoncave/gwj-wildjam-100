@@ -111,7 +111,7 @@ num_projectiles = 360
 ring_radius = 100.0
 
 [node name="CircleSpawnerHigh" parent="." index="9" unique_id=1276882483 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("5_d7m47")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
 duplicated_scenes = [NodePath("PringleProjectileSpawner")]
 num_scene_spawned = 8
 spawn_radius_meters = 100.0
@@ -125,7 +125,7 @@ projectile_lifetime = 9.0
 interval_seconds = 0.5
 
 [node name="CircleSpawnerLow" parent="." index="10" unique_id=1455140750 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("5_d7m47")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
 duplicated_scenes = [NodePath("PringleProjectileSpawner")]
 num_scene_spawned = 8
 spawn_radius_meters = 100.0

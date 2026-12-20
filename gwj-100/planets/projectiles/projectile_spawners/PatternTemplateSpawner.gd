@@ -43,7 +43,7 @@ func spawn_pattern(curve: Curve) -> void:
 	if curve == null:
 		pass
 	
-	var player_pivot_dist := PlayerPivot.static_pivot_dist
+	#var player_pivot_dist := PlayerPivot.static_pivot_dist
 	var projectile_pattern := _get_curve_point_array(curve)
 	
 	# For each point in the curve, spawns and sets a projectile to that point and moves the mesh to the player
