@@ -51,12 +51,13 @@ func spawn_pattern(curve: Curve) -> void:
 	for point in projectile_pattern:
 		var new_projectile := _spawn_projectile()
 		var new_projectile_mesh = new_projectile.mesh_instance_3d
-		new_projectile.rotation_degrees.y = point.x + PlayerPivot.player_opposite_rotation_degrees_y
+		
+		new_projectile.rotation_degrees.y = (pattern_direction * point.x) + PlayerPivot.player_opposite_rotation_degrees_y
 		new_projectile_mesh.position.y = point.y
 		new_projectile_mesh.rotation_degrees.x = pattern_direction #Direction of the pattern (-1 or 1)
 		#print(PlayerPivot.projectile_spawn_node_global_position)
 		new_projectile_mesh.position.x = PlayerPivot.static_pivot_dist
-		new_projectile.speed = speed
+		new_projectile.speed = speed * pattern_direction
 		new_projectile.lifetime_seconds = projectile_lifetime_seconds
 	
 
