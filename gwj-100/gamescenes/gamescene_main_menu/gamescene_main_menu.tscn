@@ -1,15 +1,131 @@
 [gd_scene format=3 uid="uid://ccnnswx8wsc0g"]
 
 [ext_resource type="Script" uid="uid://ckmfsn75iriyd" path="res://gamescenes/gamescene_main_menu/gamescene_main_menu.gd" id="1_hp7m8"]
+[ext_resource type="Theme" uid="uid://p7k0miuqevc0" path="res://assets/themes/ui_main_theme.tres" id="2_5cmte"]
+[ext_resource type="AudioStream" uid="uid://magvd6ep4kxl" path="res://assets/audio/sfx/click1.ogg" id="2_542er"]
+[ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="2_l2rik"]
+[ext_resource type="AudioStream" uid="uid://d2tjv3s8okq41" path="res://assets/audio/sfx/Update Chime C.wav" id="3_7q4mj"]
+[ext_resource type="Texture2D" uid="uid://5hslm72slnp6" path="res://assets/textures/moon_texture.jpg" id="3_pq4mq"]
+[ext_resource type="Texture2D" uid="uid://dcsbnovcep0dv" path="res://assets/textures/planet/pluto_texture.jpg" id="4_l2rik"]
 
-[node name="GameSceneMainMenu" type="Node" unique_id=784028767]
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_87ddi"]
+panorama = ExtResource("2_l2rik")
+
+[sub_resource type="Sky" id="Sky_1y3nd"]
+sky_material = SubResource("PanoramaSkyMaterial_87ddi")
+
+[sub_resource type="Environment" id="Environment_mrs16"]
+background_mode = 2
+sky = SubResource("Sky_1y3nd")
+
+[sub_resource type="SphereMesh" id="SphereMesh_i2p60"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cminf"]
+shading_mode = 0
+albedo_texture = ExtResource("3_pq4mq")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y31oe"]
+shading_mode = 0
+albedo_texture = ExtResource("4_l2rik")
+texture_filter = 0
+
+[node name="GameSceneMainMenu" type="Node" unique_id=784028767 node_paths=PackedStringArray("buttons")]
 script = ExtResource("1_hp7m8")
+sfx_button_hover = ExtResource("2_542er")
+sfx_button_click = ExtResource("3_7q4mj")
+buttons = [NodePath("CanvasLayer/Control/MarginContainer/VBoxContainer/PlayButton"), NodePath("CanvasLayer/Control/MarginContainer/VBoxContainer/QuitButton")]
 metadata/_custom_type_script = "uid://ll1q27wkrjml"
 
-[node name="Control" type="Control" parent="." unique_id=1013016914]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=676571863]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2130252613]
+environment = SubResource("Environment_mrs16")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1357203882]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1013016914]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_5cmte")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=2003432178]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/MarginContainer" unique_id=719180759]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 36
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=563378986]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 96
+text = "GAMETITLE"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Control" type="Control" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=1894669140]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=601235625]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 24
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=1958819533]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 24
+text = "Quit Game"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control/MarginContainer" unique_id=1546771539]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Name1
+Name2
+Name3"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1802697995]
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=183251677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=895794925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3359845, 2.3841858e-07, -1.035831)
+visible = false
+mesh = SubResource("SphereMesh_i2p60")
+surface_material_override/0 = SubResource("StandardMaterial3D_cminf")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" unique_id=73552563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7795315, 0, 0.12338102)
+visible = false
+mesh = SubResource("SphereMesh_i2p60")
+surface_material_override/0 = SubResource("StandardMaterial3D_y31oe")
+
+[connection signal="pressed" from="CanvasLayer/Control/MarginContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

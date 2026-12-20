@@ -8,4 +8,5 @@ script = ExtResource("2_8veex")
 planet_name = "MARS"
 num_sections = 8
 planet_packed_scene = ExtResource("1_j5xjs")
+planet_id = 4
 metadata/_custom_type_script = "uid://lrju7e6jclh3"

@@ -7,6 +7,6 @@
 script = ExtResource("2_g7gav")
 planet_name = "EARTH"
 num_sections = 8
-pivot_dist_meters = 50
 planet_packed_scene = ExtResource("1_tm5o4")
+planet_id = 5
 metadata/_custom_type_script = "uid://lrju7e6jclh3"
