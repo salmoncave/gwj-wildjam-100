@@ -54,11 +54,27 @@ _data = {
 [sub_resource type="SphereShape3D" id="SphereShape3D_m3n46"]
 radius = 20.0
 
+[sub_resource type="Animation" id="Animation_i0rp5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RotRoot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_1y6rc"]
 resource_name = "attack_pattern"
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_i0rp5"]
 _data = {
+&"RESET": SubResource("Animation_i0rp5"),
 &"attack_pattern": SubResource("Animation_1y6rc")
 }
 
@@ -97,4 +113,5 @@ unique_name_in_owner = true
 
 [node name="AttackPatternAnimationPlayer" type="AnimationPlayer" parent="." unique_id=56395807]
 unique_name_in_owner = true
+callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_i0rp5")

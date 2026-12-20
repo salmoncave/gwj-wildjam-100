@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b6bqnbhrs8foc" path="res://assets/textures/keyboard_shift.png" id="6_osbus"]
 [ext_resource type="Texture2D" uid="uid://dc0e3necbp066" path="res://assets/textures/keyboard_space.png" id="7_osbus"]
 [ext_resource type="Texture2D" uid="uid://bynagj780pgvt" path="res://assets/textures/keyboard_escape.png" id="10_myw1c"]
+[ext_resource type="PackedScene" uid="uid://bp5oi42ydrmsf" path="res://planets/projectiles/projectile_spawners/pattern_template_spawner.tscn" id="11_4dar4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wy0rt"]
 shading_mode = 0
@@ -22,18 +23,19 @@ radius = 50.0
 height = 100.0
 
 [sub_resource type="Animation" id="Animation_myw1c"]
-length = 15.0
+length = 25.0
+loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CircleSpawner:rotation")
+tracks/0/path = NodePath("RotRoot:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 15),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 10, 20, 25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 1.5707964, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 1.5707964, 0), Vector3(0, 1.5707964, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4dar4"]
@@ -49,27 +51,52 @@ mesh = SubResource("SphereMesh_ybvt7")
 
 [node name="AttackPatternAnimationPlayer" parent="." index="6" unique_id=56395807]
 libraries/neptune_pattern = SubResource("AnimationLibrary_4dar4")
+speed_scale = 2.0
 
-[node name="CircleSpawner" type="Node3D" parent="." index="7" unique_id=999300154 node_paths=PackedStringArray("duplicated_scenes")]
+[node name="PatternTemplateSpawner" parent="." index="7" unique_id=613833017 instance=ExtResource("11_4dar4")]
+projectile_lifetime_seconds = 5.0
+
+[node name="RotRoot" type="Node3D" parent="." index="8" unique_id=518730088]
+
+[node name="CircleSpawner2" type="Node3D" parent="RotRoot" index="0" unique_id=460083743 node_paths=PackedStringArray("duplicated_scenes")]
 unique_name_in_owner = true
 script = ExtResource("4_7vtst")
 duplicated_scenes = [NodePath("ProjectileVertSpawner"), NodePath("ProjectileVertSpawner2")]
-num_scene_spawned = 4
+num_scene_spawned = 6
 spawn_radius_meters = 100.0
 metadata/_custom_type_script = "uid://b3s2nm1hvmkyy"
 
-[node name="ProjectileVertSpawner" parent="CircleSpawner" index="0" unique_id=299416982 instance=ExtResource("5_7vtst")]
+[node name="ProjectileVertSpawner" parent="RotRoot/CircleSpawner2" index="0" unique_id=1590424522 instance=ExtResource("5_7vtst")]
 speed_meters = 50.0
 interval_seconds = 0.1
 projectile_lifetime = 20.0
 
-[node name="ProjectileVertSpawner2" parent="CircleSpawner" index="1" unique_id=856675672 instance=ExtResource("5_7vtst")]
+[node name="ProjectileVertSpawner2" parent="RotRoot/CircleSpawner2" index="1" unique_id=681393465 instance=ExtResource("5_7vtst")]
 spawn_type = 1
 speed_meters = 50.0
 interval_seconds = 0.1
 projectile_lifetime = 20.0
 
-[node name="Control" type="Control" parent="." index="8" unique_id=1663732711]
+[node name="CircleSpawner" type="Node3D" parent="RotRoot" index="1" unique_id=999300154 node_paths=PackedStringArray("duplicated_scenes")]
+unique_name_in_owner = true
+script = ExtResource("4_7vtst")
+duplicated_scenes = [NodePath("ProjectileVertSpawner"), NodePath("ProjectileVertSpawner2")]
+num_scene_spawned = 6
+spawn_radius_meters = 100.0
+metadata/_custom_type_script = "uid://b3s2nm1hvmkyy"
+
+[node name="ProjectileVertSpawner" parent="RotRoot/CircleSpawner" index="0" unique_id=299416982 instance=ExtResource("5_7vtst")]
+speed_meters = 50.0
+interval_seconds = 0.1
+projectile_lifetime = 20.0
+
+[node name="ProjectileVertSpawner2" parent="RotRoot/CircleSpawner" index="1" unique_id=856675672 instance=ExtResource("5_7vtst")]
+spawn_type = 1
+speed_meters = 50.0
+interval_seconds = 0.1
+projectile_lifetime = 20.0
+
+[node name="Control" type="Control" parent="." index="9" unique_id=1663732711]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -177,4 +204,5 @@ size_flags_horizontal = 8
 texture = ExtResource("10_myw1c")
 expand_mode = 1
 
-[connection signal="added_scene" from="CircleSpawner" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="RotRoot/CircleSpawner2" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="RotRoot/CircleSpawner" to="." method="_on_circle_spawner_added_scene"]

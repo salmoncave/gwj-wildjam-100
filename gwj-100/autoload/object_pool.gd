@@ -27,6 +27,9 @@ func _ready() -> void:
 	SignalBus.level_ended.connect(
 		_on_level_ended
 	)
+	SignalBus.level_quit.connect(
+		_return_all_projectiles_to_pool
+	)
 
 func _physics_process(_delta: float) -> void:
 	#print(_active_pool.size())

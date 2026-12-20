@@ -194,6 +194,7 @@ func _on_pausing_disable_toggled(is_disabled: bool) -> void:
 
 func _on_quit_button_pressed() -> void:
 	SignalBus.load_game_scene.emit(HybridStateMachine.States.MAIN_MENU)
+	SignalBus.level_quit.emit()
 
 func _on_retry_button_pressed() -> void:
 	SignalBus.request_new_planet_level.emit(planet_data)
