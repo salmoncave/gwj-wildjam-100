@@ -47,3 +47,7 @@ func _planet_selected(planet_data: PlanetData) -> void:
 		button.disabled = true
 	
 	planet_selected.emit(planet_data)
+
+
+func _on_button_pressed() -> void:
+	SignalBus.load_game_scene.emit(HybridStateMachine.States.MAIN_MENU)

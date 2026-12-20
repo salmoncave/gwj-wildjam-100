@@ -199,8 +199,11 @@ func _on_retry_button_pressed() -> void:
 	SignalBus.request_new_planet_level.emit(planet_data)
 
 func _on_next_level_button_pressed() -> void:
-	#same as reset method but next level instead
-	pass # Replace with function body.
-
+	var data = SaveLoad.get_planet_by_id(planet_data.planet_id + 1)
+	if data:
+		SignalBus.request_new_planet_level.emit(data)
+	else:
+		SignalBus.load_game_scene.emit(HybridStateMachine.States.MAIN_MENU)
+	
 func _on_resume_button_pause_menu_pressed() -> void:
 	_resume_level()

@@ -1,5 +1,14 @@
 extends Node
-	
+
+const EARTH = preload("uid://ca00vq5rapmnb")
+const JUPITER = preload("uid://cl5xm5hlkgyx5")
+const MARS = preload("uid://f3ur0f3pa6lc")
+const NEPTUNE = preload("uid://udeekqsu1sy8")
+const SATURN = preload("uid://bngj88nfitgty")
+const URANUS = preload("uid://e463y82xhv2c")
+
+var planets: Array[PlanetData] = [EARTH, JUPITER, MARS, NEPTUNE, SATURN, URANUS]
+
 ##Const used file path to the folder holding save data
 const USER_SAVE_FILE_PATH: String = "user://savedata/"
 const SAVE_DATA_FILE_NAME := "/save_data.tres"
@@ -31,6 +40,13 @@ func _load_or_create_save_data() -> void:
 		var new_save_data := SaveData.new()
 		ResourceSaver.save(new_save_data, save_path)
 		_save_data = new_save_data
+
+func get_planet_by_id(id: int) -> PlanetData:
+	for planet in planets:
+		if planet.planet_id == id:
+			return planet
+		
+	return null
 
 func save():
 	#var error_check = 
