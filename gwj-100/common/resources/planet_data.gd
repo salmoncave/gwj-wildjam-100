@@ -14,6 +14,7 @@ class_name PlanetData extends Resource
 @export_range(2, 32, 2) var num_sections: int = 4
 
 @export var planet_packed_scene: PackedScene
+@export var planet_id: int = 0
 
 ##ALL PLAYER VALUES EARTH RELATIVE (50m) Radius
 @export_group("Player", "player_")

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://pyyfroni2rql"
+path="res://.godot/imported/Massive Punch C.wav-0d2152c1db4b6915b35d9094f7a32921.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Massive Punch C.wav"
+dest_files=["res://.godot/imported/Massive Punch C.wav-0d2152c1db4b6915b35d9094f7a32921.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

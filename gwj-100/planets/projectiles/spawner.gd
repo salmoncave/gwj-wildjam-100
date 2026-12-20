@@ -12,6 +12,11 @@ func _ready() -> void:
 	SignalBus.stagger_taken.connect(pause_spawning)
 	SignalBus.level_resumed.connect(resume_spawning)
 	SignalBus.level_paused.connect(pause_spawning)
+	SignalBus.level_ended.connect(
+		func(_did_win: bool): 
+			stop_spawning()
+			visible = false
+			)
 
 func start_spawning() -> void:
 	pass

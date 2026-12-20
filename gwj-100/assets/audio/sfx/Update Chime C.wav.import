@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d2tjv3s8okq41"
+path="res://.godot/imported/Update Chime C.wav-740a1b214a6d62554006ea3966d2d1aa.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Update Chime C.wav"
+dest_files=["res://.godot/imported/Update Chime C.wav-740a1b214a6d62554006ea3966d2d1aa.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

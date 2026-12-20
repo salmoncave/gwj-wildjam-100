@@ -16,8 +16,9 @@ var current_game_scene: GameScene
 @onready var game_scene_main_menu: InstancePlaceholder = %GameSceneMainMenu
 
 func _ready() -> void:
-	if initial_state:
-		change_state(initial_state)
+	#if initial_state:
+	change_state(initial_state)
+		#print('a')
 	
 	SignalBus.load_game_scene.connect(
 		change_state
@@ -27,22 +28,21 @@ func _ready() -> void:
 	)
 
 func change_state(new_state: States) -> void:
-	if current_state:
-		exit_state()
-	
+	exit_state()
 	#spawn loading screen here
 	#change music here
 	enter_state(new_state)
 
 func enter_state(state: States) -> void:
 	var game_scene := _match_state_to_instance(state).create_instance() as GameScene
-	
 	if game_scene is GameSceneLevelSelect:
 		var ls := game_scene as GameSceneLevelSelect
 		ls.planet_selected.connect(
 			_force_load_game_scene_fight
 		)
-	
+	AudioManager.set_new_music_track(
+		game_scene.scene_music
+	)
 	current_game_scene = game_scene
 	current_state = state
 	game_scene.enter()

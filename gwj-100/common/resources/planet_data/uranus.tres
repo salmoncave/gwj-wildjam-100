@@ -8,6 +8,7 @@ script = ExtResource("2_36ndd")
 planet_name = "URANUS"
 num_sections = 8
 planet_packed_scene = ExtResource("1_srtnj")
+planet_id = 1
 player_projectile_speed = 200.0
 player_pivot_dist_meters = 100.0
 player_speed_rotation_degrees = 20.0

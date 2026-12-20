@@ -2,6 +2,12 @@
 
 [ext_resource type="Theme" uid="uid://p7k0miuqevc0" path="res://assets/themes/ui_main_theme.tres" id="1_pn20o"]
 [ext_resource type="Script" uid="uid://w0igfq76s84b" path="res://gamescenes/gamescene_fight/ui_main.gd" id="1_tdygw"]
+[ext_resource type="AudioStream" uid="uid://magvd6ep4kxl" path="res://assets/audio/sfx/click1.ogg" id="3_ldqsc"]
+[ext_resource type="AudioStream" uid="uid://d2tjv3s8okq41" path="res://assets/audio/sfx/Update Chime C.wav" id="4_ldqsc"]
+[ext_resource type="AudioStream" uid="uid://cclp7g85ca3rd" path="res://assets/audio/sfx/Update Flashlight A.wav" id="5_uyl4e"]
+[ext_resource type="AudioStream" uid="uid://dfkliyrxcmuuw" path="res://assets/audio/sfx/Update Flashlight C.wav" id="6_ldqsc"]
+[ext_resource type="AudioStream" uid="uid://c4yvgvuulh2y3" path="res://assets/audio/sfx/Mobile Score 001.wav" id="7_uyl4e"]
+[ext_resource type="AudioStream" uid="uid://jlkw20m57naw" path="res://assets/audio/sfx/Scoreboard Ding.wav" id="8_i17u6"]
 
 [sub_resource type="Animation" id="Animation_4gpmj"]
 length = 0.001
@@ -50,6 +56,12 @@ grow_vertical = 2
 theme = ExtResource("1_pn20o")
 script = ExtResource("1_tdygw")
 buttons = [NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/QuitButton"), NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/RetryButton"), NodePath("MarginContainer/EndScreenPanelContainer/VBoxContainer/HBoxContainer4/NextLevelButton"), NodePath("MarginContainer2/PausePanelContainer/VBoxContainer/HBoxContainer4/QuitButtonPauseMenu"), NodePath("MarginContainer2/PausePanelContainer/VBoxContainer/HBoxContainer4/ResumeButtonPauseMenu")]
+sfx_button_hover = ExtResource("3_ldqsc")
+sfx_button_click = ExtResource("4_ldqsc")
+sfx_pause_menu_open = ExtResource("5_uyl4e")
+sfx_pause_menu_close = ExtResource("6_ldqsc")
+sfx_score_tick = ExtResource("7_uyl4e")
+sfx_score_calc_complete = ExtResource("8_i17u6")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=90560293]
 layout_mode = 1

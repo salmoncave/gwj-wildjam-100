@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ddjpyxmhdylhq" path="res://gamescenes/gamescene_level_select/gamescene_level_select.gd" id="1_1vj7r"]
 [ext_resource type="Theme" uid="uid://c437kj2wq2md8" path="res://assets/themes/level_select_theme.tres" id="2_5qjyx"]
+[ext_resource type="AudioStream" uid="uid://magvd6ep4kxl" path="res://assets/audio/sfx/click1.ogg" id="2_qk8qi"]
 [ext_resource type="Texture2D" uid="uid://be2diac1l2q51" path="res://assets/textures/paper_background_texture.jpg" id="2_tmxhl"]
+[ext_resource type="AudioStream" uid="uid://d2tjv3s8okq41" path="res://assets/audio/sfx/Update Chime C.wav" id="3_e8u33"]
 [ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="3_w2ho7"]
 [ext_resource type="PackedScene" uid="uid://cm1n3b2lmyyq" path="res://gamescenes/gamescene_level_select/level_select_button.tscn" id="5_6dd01"]
 [ext_resource type="Resource" uid="uid://e463y82xhv2c" path="res://common/resources/planet_data/uranus.tres" id="6_qk8qi"]
@@ -11,11 +13,11 @@
 [ext_resource type="Resource" uid="uid://bngj88nfitgty" path="res://common/resources/planet_data/saturn.tres" id="8_vpshu"]
 [ext_resource type="Resource" uid="uid://cl5xm5hlkgyx5" path="res://common/resources/planet_data/jupiter.tres" id="9_hy31s"]
 [ext_resource type="Resource" uid="uid://f3ur0f3pa6lc" path="res://common/resources/planet_data/mars.tres" id="10_m5d4m"]
-[ext_resource type="Resource" uid="uid://dwo83bthkp0wb" path="res://common/resources/planet_data/venus.tres" id="11_8yae7"]
-[ext_resource type="Resource" uid="uid://d0lrsbp2s5728" path="res://common/resources/planet_data/mercury.tres" id="12_wgr11"]
 
 [node name="GameSceneLevelSelect" type="Node" unique_id=2100471291]
 script = ExtResource("1_1vj7r")
+sfx_button_hover = ExtResource("2_qk8qi")
+sfx_button_click = ExtResource("3_e8u33")
 metadata/_custom_type_script = "uid://ll1q27wkrjml"
 
 [node name="Control" type="Control" parent="." unique_id=1288557562]
@@ -74,6 +76,7 @@ theme_override_constants/margin_bottom = 16
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=472666150]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Control/MarginContainer/VBoxContainer" unique_id=2127286536]
@@ -88,51 +91,45 @@ fit_content = true
 autowrap_mode = 0
 selection_enabled = true
 
-[node name="UranusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=513083977 instance=ExtResource("5_6dd01")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Uranus"
-planet_data = ExtResource("6_qk8qi")
-
 [node name="NeptuneButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1264545456 instance=ExtResource("5_6dd01")]
 unique_name_in_owner = true
 layout_mode = 2
+disabled = true
 text = "Neptune"
 planet_data = ExtResource("7_e8u33")
+
+[node name="UranusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=513083977 instance=ExtResource("5_6dd01")]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Uranus"
+planet_data = ExtResource("6_qk8qi")
 
 [node name="SaturnButton" parent="Control/MarginContainer/VBoxContainer" unique_id=452574343 instance=ExtResource("5_6dd01")]
 unique_name_in_owner = true
 layout_mode = 2
+disabled = true
 text = "Saturn"
 planet_data = ExtResource("8_vpshu")
 
 [node name="JupiterButton" parent="Control/MarginContainer/VBoxContainer" unique_id=254269634 instance=ExtResource("5_6dd01")]
 unique_name_in_owner = true
 layout_mode = 2
+disabled = true
 text = "Jupiter"
 planet_data = ExtResource("9_hy31s")
 
 [node name="MarsButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1311087513 instance=ExtResource("5_6dd01")]
 unique_name_in_owner = true
 layout_mode = 2
+disabled = true
 text = "Mars"
 planet_data = ExtResource("10_m5d4m")
-
-[node name="VenusButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1746252852 instance=ExtResource("5_6dd01")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Venus"
-planet_data = ExtResource("11_8yae7")
-
-[node name="MercuryButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1018982196 instance=ExtResource("5_6dd01")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Mercury"
-planet_data = ExtResource("12_wgr11")
 
 [node name="EarthButton" parent="Control/MarginContainer/VBoxContainer" unique_id=1729700687 instance=ExtResource("5_6dd01")]
 unique_name_in_owner = true
 layout_mode = 2
+disabled = true
 planet_data = ExtResource("6_swe1m")
 
 [node name="Button" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=733808651]

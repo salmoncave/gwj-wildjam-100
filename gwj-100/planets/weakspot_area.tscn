@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dsk5yagwctsgh"]
 
 [ext_resource type="Script" uid="uid://dxch0omfqkirm" path="res://planets/weakspot_area.gd" id="1_hppew"]
+[ext_resource type="AudioStream" uid="uid://clbp2tn8cuw3r" path="res://assets/audio/sfx/Breaking Glass.wav" id="2_qe6f4"]
 [ext_resource type="Shader" uid="uid://bwdfdrwj4f1sx" path="res://common/shaders/weakspot_area.gdshader" id="2_qit0g"]
+[ext_resource type="AudioStream" uid="uid://by3nb3stek81g" path="res://assets/audio/sfx/Breaking Glass Shatter.wav" id="3_kysap"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_amfri"]
 size = Vector3(12, 12, 8)
@@ -75,6 +77,8 @@ _data = {
 collision_layer = 128
 collision_mask = 256
 script = ExtResource("1_hppew")
+sfx_hit = ExtResource("2_qe6f4")
+sfx_shatter = ExtResource("3_kysap")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=342224075]
 unique_name_in_owner = true

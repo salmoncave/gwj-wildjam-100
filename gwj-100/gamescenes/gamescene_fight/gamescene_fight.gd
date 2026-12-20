@@ -1,5 +1,6 @@
 class_name GameSceneFight extends GameScene
 
+@export var ambience_sound: AudioStream
 @export var planet_data: PlanetData = null
 
 var _num_sections: int = 4
@@ -9,11 +10,16 @@ var player_current_section: int = 0
 @onready var player_pivot: PlayerPivot = %PlayerPivot
 @onready var fight_gui: FightGUI = %FightGUI
 @onready var player: Player = %Player
-@onready var planet_instance: InstancePlaceholder = %Planet
+#@onready var planet_instance: InstancePlaceholder = %Planet
 @onready var ui_main: UIMain = %UIMain
 
 func _ready() -> void:
 	player.planet = _spawn_planet(planet_data)
+	AudioManager.set_new_ambient_track(ambience_sound)
+	
+	SignalBus.level_ended.connect(
+		_level_ended
+	)
 
 func _physics_process(_delta: float) -> void:
 	player_current_section = _get_section_id_from_pivot_rot_deg(player_pivot.rotation_degrees.y)
@@ -24,7 +30,9 @@ func _physics_process(_delta: float) -> void:
 	#print('adjacent sections: ', _get_adjacent_sections(player_current_section, 2))
 
 func _spawn_planet(load_planet_data: PlanetData) -> Planet:
-	var spawned_planet := planet_instance.create_instance(true, load_planet_data.planet_packed_scene) as Planet
+	#var spawned_planet := planet_instance.create_instance(true, load_planet_data.planet_packed_scene) as Planet
+	var spawned_planet := load_planet_data.planet_packed_scene.instantiate() as Planet
+	add_child(spawned_planet)
 	
 	_num_sections = planet_data.num_sections
 	
@@ -43,20 +51,16 @@ func _spawn_planet(load_planet_data: PlanetData) -> Planet:
 		spawned_planet._on_signal_bus_level_started
 	)
 	SignalBus.stagger_taken.connect(
-		func(): 
-			spawned_planet.attack_pattern_animation_player.pause()
+		spawned_planet.attack_pattern_animation_player.pause
 	)
 	SignalBus.stagger_complete.connect(
-		func():
-			spawned_planet.attack_pattern_animation_player.play()
+		spawned_planet.attack_pattern_animation_player.play
 	)
 	SignalBus.level_paused.connect(
-		func(): 
-			spawned_planet.attack_pattern_animation_player.pause()
+		spawned_planet.attack_pattern_animation_player.pause
 	)
 	SignalBus.level_resumed.connect(
-		func():
-			spawned_planet.attack_pattern_animation_player.play()
+		spawned_planet.attack_pattern_animation_player.play
 	)
 	
 	return spawned_planet
@@ -79,6 +83,11 @@ func _get_section_id_from_pivot_rot_deg(pivot_rotation_degrees: float) -> int:
 func _get_opposite_section_from_section_id(section_id: int) -> int:
 	@warning_ignore("integer_division")
 	return wrapi(section_id - _num_sections / 2, 0, _num_sections)
+
+func _level_ended(_did_win: bool) -> void:
+	if SaveLoad.save_data.completed_levels <= planet_data.planet_id:
+		SaveLoad.save_data.completed_levels = planet_data.planet_id + 1
+		SaveLoad.save()
 
 #func _get_opposite_section_from_degrees(pivot_rotation_degrees: float) -> int:
 	#return floori(
