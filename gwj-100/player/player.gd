@@ -26,6 +26,7 @@ const ATTACK_MOVE_SPEED_MULTIPLIER: float = 0.50
 @export var projectile_speed: float = 100.0
 
 @export_group("Ref")
+@export var vfx_hit: PackedScene
 @export var player_pivot: PlayerPivot
 
 @export_group("SFX")
@@ -158,6 +159,10 @@ func hit_player() -> void:
 #region damage methods
 func _take_damage() -> void:
 	AudioManager.spawn_sound_emitter(sfx_took_damage, null, -6.0)
+	var vfx := vfx_hit.instantiate() as GPUParticles3D
+	add_child(vfx)
+	vfx.finished.connect(vfx.queue_free)
+	vfx.emitting = true
 	current_health -= 1
 	
 	if current_health <= 0:

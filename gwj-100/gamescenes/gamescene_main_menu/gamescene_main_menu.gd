@@ -5,7 +5,15 @@ class_name GameSceneMainMenu extends GameScene
 
 @export var buttons: Array[Button]
 
+@onready var vfx_hit: GPUParticles3D = %VfxHit
+@onready var vfx_weakpoint_destroyed: GPUParticles3D = %VfxWeakpointDestroyed
+@onready var vfx_hit_2: GPUParticles3D = %VfxHit2
+
 func _ready() -> void:
+	vfx_hit.emitting = true
+	vfx_hit_2.emitting = true
+	vfx_weakpoint_destroyed.emitting = true
+	
 	for button in buttons:
 		button.mouse_entered.connect(
 			func(): AudioManager.spawn_sound_emitter(sfx_button_hover, null, -10.0, 1.0, 1.0)

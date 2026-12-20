@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c74up3tr88dbe"]
 
 [ext_resource type="Script" uid="uid://bx7p86dfmdhca" path="res://common/scenes/projectile.gd" id="1_w3a25"]
-[ext_resource type="Shader" uid="uid://ddiojio4ax0m6" path="res://common/scenes/distance_fade.gdshader" id="2_3r6eb"]
+[ext_resource type="Shader" uid="uid://ddiojio4ax0m6" path="res://common/shaders/distance_fade.gdshader" id="2_3r6eb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1y3nd"]
 render_priority = 0
