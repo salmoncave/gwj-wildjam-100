@@ -29,7 +29,7 @@ func _ready() -> void:
 	)
 
 func _physics_process(_delta: float) -> void:
-	#print(_active_pool.size())
+	print(_active_pool.size())
 	pass
 
 func request_projectile_from_pool(_lifetime_seconds: float = 10.0) -> PlanetProjectile:

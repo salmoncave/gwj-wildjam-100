@@ -111,11 +111,12 @@ ring_radius = 100.0
 
 [node name="CircleSpawner" parent="." index="9" unique_id=1276882483 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("5_d7m47")]
 duplicated_scenes = [NodePath("PringleProjectileSpawner")]
-num_scene_spawned = 4
+num_scene_spawned = 6
 spawn_radius_meters = 100.0
 
 [node name="PringleProjectileSpawner" parent="CircleSpawner" index="0" unique_id=1639172507 instance=ExtResource("6_7aq57")]
-projectile_count = 1
+projectile_count = 12
+projectile_dir_change_step = 100.0
 projectile_lifetime = 20.0
 interval_seconds = 0.5
 
