@@ -1,5 +1,73 @@
 [gd_scene format=3 uid="uid://b1wc6mhujgevn"]
 
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_16682"]
+[ext_resource type="Texture2D" uid="uid://dl4s33dw4whpo" path="res://assets/textures/planet/jupiter_texture.jpg" id="2_70855"]
+[ext_resource type="Script" uid="uid://bqukalpgnhepj" path="res://planets/planet_jupiter.gd" id="2_fs2a7"]
+[ext_resource type="PackedScene" uid="uid://cv666h5dt7fnm" path="res://planets/planet_static_ring.tscn" id="4_bsxf5"]
+[ext_resource type="PackedScene" uid="uid://dqwyvfuhha4n0" path="res://common/scenes/circle_spawner.tscn" id="5_gjuox"]
+[ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_spawners/pringle_projectile_spawner.tscn" id="6_4vrgc"]
+[ext_resource type="PackedScene" uid="uid://bp5oi42ydrmsf" path="res://planets/projectiles/projectile_spawners/pattern_template_spawner.tscn" id="7_4vrgc"]
+[ext_resource type="Curve" uid="uid://q6jrub6r64i7" path="res://common/resources/projectile_pattern_curves/positive_vertical_barrier.tres" id="8_lpa07"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lav83"]
+shading_mode = 0
+albedo_texture = ExtResource("2_70855")
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_fs2a7"]
+material = SubResource("StandardMaterial3D_lav83")
+radius = 50.0
+height = 100.0
+
+[sub_resource type="Animation" id="Animation_lpa07"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_olrdq"]
+_data = {
+&"attack_pattern_00": SubResource("Animation_lpa07")
+}
 
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_16682")]
+script = ExtResource("2_fs2a7")
+
+[node name="PlanetMesh" parent="." index="0" unique_id=734624253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13929749, 3.8146973e-06, 0.10825348)
+mesh = SubResource("SphereMesh_fs2a7")
+
+[node name="AttackPatternAnimationPlayer" parent="." index="6" unique_id=56395807]
+libraries/jupiter = SubResource("AnimationLibrary_olrdq")
+
+[node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("4_bsxf5")]
+
+[node name="PlanetStaticRing2" parent="." index="8" unique_id=1761744969 instance=ExtResource("4_bsxf5")]
+
+[node name="CircleSpawner" parent="." index="9" unique_id=1276882483 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("5_gjuox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+
+[node name="PringleProjectileSpawner" parent="CircleSpawner" index="0" unique_id=1639172507 instance=ExtResource("6_4vrgc")]
+
+[node name="CircleSpawner2" parent="." index="10" unique_id=535045377 node_paths=PackedStringArray("duplicated_scenes") instance=ExtResource("5_gjuox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+
+[node name="PringleProjectileSpawner" parent="CircleSpawner2" index="0" unique_id=2005155040 instance=ExtResource("6_4vrgc")]
+projectile_dir_change_step = 1.0
+projectile_count = 1
+speed = 300.0
+projectile_lifetime = 5.0
+interval_seconds = 0.5
+
+[node name="PatternTemplateSpawner" parent="." index="11" unique_id=613833017 instance=ExtResource("7_4vrgc")]
+speed = -3000.0
+projectile_lifetime_seconds = 5.0
+pattern_curve = ExtResource("8_lpa07")
+interval_seconds = 5.0
+
+[node name="PatternTemplateSpawner2" parent="." index="12" unique_id=267998620 instance=ExtResource("7_4vrgc")]
+speed = 3000.0
+projectile_lifetime_seconds = 5.0
+pattern_curve = ExtResource("8_lpa07")
+interval_seconds = 5.0
+
+[connection signal="added_scene" from="CircleSpawner" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="CircleSpawner2" to="." method="_on_circle_spawner_2_added_scene"]
