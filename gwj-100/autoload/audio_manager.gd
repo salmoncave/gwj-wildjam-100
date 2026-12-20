@@ -166,6 +166,7 @@ func set_new_ambient_track(new_ambient_stream: AudioStream) -> void:
 ##Will just fade in if there was no previous music stream
 func set_new_music_track(new_music_stream: AudioStream) -> void:
 	_fade_out_and_in_stream_player(_music_stream_player, new_music_stream)
+	#print(_music_stream_player.volume_db)
 
 ##Public method for spawning a new sound emitter at a location, the sound[br]
 ##NOTE: Audio may be removed by system over time, so expect unpredictable results[br]

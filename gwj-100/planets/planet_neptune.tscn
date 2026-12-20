@@ -3,6 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_125al"]
 [ext_resource type="Script" uid="uid://yaltolirwo1r" path="res://planets/planet_neptune.gd" id="2_0n73v"]
 [ext_resource type="Texture2D" uid="uid://c72fv680bairw" path="res://assets/textures/planet/neptune_texture.jpg" id="3_c8fa5"]
+[ext_resource type="Script" uid="uid://b3s2nm1hvmkyy" path="res://common/scenes/circle_spawner.gd" id="4_7vtst"]
+[ext_resource type="Theme" uid="uid://p7k0miuqevc0" path="res://assets/themes/ui_main_theme.tres" id="4_mx2fd"]
+[ext_resource type="PackedScene" uid="uid://6du2knj12su0" path="res://planets/projectiles/projectile_spawners/projectile_vert_spawner.tscn" id="5_7vtst"]
+[ext_resource type="Texture2D" uid="uid://b0wj8yehhlwc8" path="res://assets/textures/keyboard_arrows.png" id="5_udjhn"]
+[ext_resource type="Texture2D" uid="uid://b6bqnbhrs8foc" path="res://assets/textures/keyboard_shift.png" id="6_osbus"]
+[ext_resource type="Texture2D" uid="uid://dc0e3necbp066" path="res://assets/textures/keyboard_space.png" id="7_osbus"]
+[ext_resource type="Texture2D" uid="uid://bynagj780pgvt" path="res://assets/textures/keyboard_escape.png" id="10_myw1c"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wy0rt"]
 shading_mode = 0
@@ -14,8 +21,160 @@ material = SubResource("StandardMaterial3D_wy0rt")
 radius = 50.0
 height = 100.0
 
+[sub_resource type="Animation" id="Animation_myw1c"]
+length = 15.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CircleSpawner:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.5707964, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4dar4"]
+_data = {
+&"neptune_pattern": SubResource("Animation_myw1c")
+}
+
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_125al")]
 script = ExtResource("2_0n73v")
 
 [node name="PlanetMesh" parent="." index="0" unique_id=734624253]
 mesh = SubResource("SphereMesh_ybvt7")
+
+[node name="AttackPatternAnimationPlayer" parent="." index="6" unique_id=56395807]
+libraries/neptune_pattern = SubResource("AnimationLibrary_4dar4")
+
+[node name="CircleSpawner" type="Node3D" parent="." index="7" unique_id=999300154 node_paths=PackedStringArray("duplicated_scenes")]
+unique_name_in_owner = true
+script = ExtResource("4_7vtst")
+duplicated_scenes = [NodePath("ProjectileVertSpawner"), NodePath("ProjectileVertSpawner2")]
+num_scene_spawned = 4
+spawn_radius_meters = 100.0
+metadata/_custom_type_script = "uid://b3s2nm1hvmkyy"
+
+[node name="ProjectileVertSpawner" parent="CircleSpawner" index="0" unique_id=299416982 instance=ExtResource("5_7vtst")]
+speed_meters = 50.0
+interval_seconds = 0.1
+projectile_lifetime = 20.0
+
+[node name="ProjectileVertSpawner2" parent="CircleSpawner" index="1" unique_id=856675672 instance=ExtResource("5_7vtst")]
+spawn_type = 1
+speed_meters = 50.0
+interval_seconds = 0.1
+projectile_lifetime = 20.0
+
+[node name="Control" type="Control" parent="." index="8" unique_id=1663732711]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_mx2fd")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" index="0" unique_id=1971471861]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/MarginContainer" index="0" unique_id=671245448]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/PanelContainer" index="0" unique_id=1484539846]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/PanelContainer/HBoxContainer" index="0" unique_id=566223489]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" index="0" unique_id=373270910]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 32
+text = "Move:"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Control/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" index="1" unique_id=936094871]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 32
+text = "Dash:"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Control/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" index="2" unique_id=895412190]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 32
+text = "Punch:"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="Control/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" index="3" unique_id=132335386]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 32
+text = "Pause:"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/MarginContainer/PanelContainer/HBoxContainer" index="1" unique_id=1074872444]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer2" index="0" unique_id=92510572]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("5_udjhn")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="Control/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer2" index="1" unique_id=2127584364]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = ExtResource("6_osbus")
+
+[node name="TextureRect2" type="TextureRect" parent="Control/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer2" index="2" unique_id=124024519]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("7_osbus")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="Control/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer2" index="3" unique_id=1957977687]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("10_myw1c")
+expand_mode = 1
+
+[connection signal="added_scene" from="CircleSpawner" to="." method="_on_circle_spawner_added_scene"]

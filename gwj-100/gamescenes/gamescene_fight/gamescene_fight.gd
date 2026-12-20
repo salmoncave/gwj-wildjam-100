@@ -14,6 +14,7 @@ var player_current_section: int = 0
 @onready var ui_main: UIMain = %UIMain
 
 func _ready() -> void:
+	#print(scene_music)
 	player.planet = _spawn_planet(planet_data)
 	AudioManager.set_new_ambient_track(ambience_sound)
 	

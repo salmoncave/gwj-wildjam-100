@@ -59,6 +59,7 @@ var _current_stagger_health: int = 0:
 		stagger_health_changed.emit(_current_stagger_health)
 		
 		if _current_stagger_health >= _stagger_max_health and not stagger_active:
+			SignalBus.stagger_ready.emit()
 			stagger_reached.emit()
 			stagger_active = true
 
@@ -84,8 +85,8 @@ func _process(delta: float) -> void:
 	planet_mesh.position = offset
 
 func _physics_process(_delta: float) -> void:
-	#if Input.is_action_just_pressed("debug_00"):
-		#_planet_destroyed()
+	if Input.is_action_just_pressed("debug_01"):
+		_planet_destroyed()
 	pass
 
 func perform_screen_shakes(num_times: int, delay_seconds: float) -> void:
