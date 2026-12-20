@@ -94,7 +94,6 @@ _data = {
 script = ExtResource("2_vg43b")
 
 [node name="PlanetMesh" parent="." index="0" unique_id=734624253]
-visible = false
 mesh = SubResource("SphereMesh_ecwfb")
 
 [node name="AttackPatternAnimationPlayer" parent="." index="6" unique_id=56395807]
@@ -102,13 +101,11 @@ libraries/saturn = SubResource("AnimationLibrary_ecwfb")
 
 [node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("2_c2s58")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
-visible = false
 num_projectiles = 360
 ring_radius = 100.0
 
 [node name="PlanetStaticRing2" parent="." index="8" unique_id=1123670423 instance=ExtResource("2_c2s58")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, 0)
-visible = false
 num_projectiles = 360
 ring_radius = 100.0
 
@@ -118,7 +115,9 @@ num_scene_spawned = 4
 spawn_radius_meters = 100.0
 
 [node name="PringleProjectileSpawner" parent="CircleSpawner" index="0" unique_id=1639172507 instance=ExtResource("6_7aq57")]
+projectile_count = 1
 projectile_lifetime = 20.0
+interval_seconds = 0.5
 
 [node name="PatternTemplateSpawner" parent="." index="10" unique_id=613833017 instance=ExtResource("7_2f8ev")]
 speed = 2000.0
@@ -127,5 +126,9 @@ pattern_curve = ExtResource("8_2f8ev")
 interval_seconds = 5.0
 
 [node name="PatternTemplateSpawner2" parent="." index="11" unique_id=1523007161 instance=ExtResource("7_2f8ev")]
+speed = -2000.0
+projectile_lifetime_seconds = 10.0
+pattern_curve = ExtResource("8_2f8ev")
+interval_seconds = 5.0
 
 [connection signal="added_scene" from="CircleSpawner" to="." method="_on_circle_spawner_added_scene"]
