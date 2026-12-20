@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://cxjb8bjpb5ytw" path="res://gamescenes/gamescene_fight/gamescene_fight_gui/fight_gui.gd" id="2_ndmqh"]
 [ext_resource type="Texture2D" uid="uid://u8ed058qs427" path="res://assets/textures/pluto_96.png" id="4_ht0v8"]
 [ext_resource type="Shader" uid="uid://c5qn5grj01biy" path="res://common/shaders/speed_lines.gdshader" id="5_ht0v8"]
+[ext_resource type="Texture2D" uid="uid://dc0e3necbp066" path="res://assets/textures/keyboard_space.png" id="5_uukso"]
 [ext_resource type="Texture2D" uid="uid://s3py0lxpy618" path="res://assets/textures/dash_arrow.png" id="6_03sn3"]
+[ext_resource type="Texture2D" uid="uid://cubpowpv8m0m8" path="res://assets/textures/keyboard_space2.png" id="6_7fotb"]
 
 [sub_resource type="Theme" id="Theme_2a3mc"]
 default_font = ExtResource("1_0q2wx")
@@ -63,6 +65,67 @@ corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
+
+[sub_resource type="Animation" id="Animation_uukso"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_03sn3"]
+resource_name = "button"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4666667, 0.50000006, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.50000006, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7fotb"]
+_data = {
+&"RESET": SubResource("Animation_uukso"),
+&"button": SubResource("Animation_03sn3")
+}
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_nq3oe"]
 noise_type = 5
@@ -306,6 +369,41 @@ expand_mode = 2
 [node name="Control" type="Control" parent="VisRoot/MarginContainer2/HBoxContainer/VBoxContainer2" unique_id=144899344]
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="VisRoot" unique_id=141439724]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 128
+
+[node name="TextureRect" type="TextureRect" parent="VisRoot/MarginContainer3" unique_id=1211311989]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("5_uukso")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="VisRoot/MarginContainer3" unique_id=541029626]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("6_7fotb")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VisRoot/MarginContainer3" unique_id=713681003]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_7fotb")
 
 [node name="SpeedLineColorRect" type="ColorRect" parent="." unique_id=568535624]
 unique_name_in_owner = true

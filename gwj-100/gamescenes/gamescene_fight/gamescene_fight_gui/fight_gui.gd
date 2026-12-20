@@ -21,6 +21,7 @@ var _current_health_tween: Tween
 @onready var level_start_color_rect: ColorRect = %LevelStartColorRect
 
 @onready var player: Player = %Player
+@onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 var _speed_line_tween: Tween
 var _black_bar_1_y: float
@@ -49,10 +50,17 @@ func _ready() -> void:
 	_update_health_text()
 	
 	SignalBus.stagger_taken.connect(
-		func(): enabled = false
+		func(): 
+			enabled = false
+			animation_player.play("RESET")
 	)
 	SignalBus.stagger_complete.connect(
-		func(): enabled = true
+		func(): 
+			enabled = true
+	)
+	SignalBus.stagger_ready.connect(
+		func(): 
+			animation_player.play("button")
 	)
 	SignalBus.level_paused.connect(
 		func(): enabled = false

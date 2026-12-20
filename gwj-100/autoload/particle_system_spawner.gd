@@ -6,6 +6,9 @@ var is_active: bool = true
 
 var active_gpu_particles_3d: Array[GPUParticles3D]
 
+#func _ready() -> void:
+	#_compile_shaders_and_particles()
+
 func spawn_gpu_particles_3d_from_scene(gpu_particles_3d_scene: PackedScene, global_spawn_position: Vector3, 
 	_custom_scale: Vector3 = Vector3.ONE, _start_emitting_on_spawn: bool = true, _queue_free_on_finished: bool = true,
 	_custom_shader_parameters: String = '', _custom_shader_param_value: Variant = null) -> GPUParticles3D:
@@ -55,3 +58,6 @@ func on_current_level_exited() -> void:
 	for particle in active_gpu_particles_3d:
 		if particle:
 			request_particle_removal.call_deferred(particle)
+
+func _compile_shaders() -> void:
+	pass
