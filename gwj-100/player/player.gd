@@ -124,7 +124,7 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	if Input.is_action_just_pressed("dash"):
-		collision_shape_3d.disabled = true
+		_start_dash()
 	
 	var input_ud := Input.get_axis("down", "up")
 	position.y = clampf(position.y + (input_ud * move_speed * delta), -y_clamp_ud_meters, y_clamp_ud_meters)
