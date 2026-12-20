@@ -11,6 +11,8 @@ class_name PringleProjectileSpawner extends Spawner
 
 @onready var spawn_timer: Timer = $Timer
 
+var offset: float = 0.0
+
 
 
 func _ready() -> void:
@@ -20,7 +22,7 @@ func _ready() -> void:
 func start_spawning() -> void:
 	if enabled:
 		return
-	print("a")
+	#print("a")
 	spawn_timer.start(interval_seconds)
 
 func stop_spawning() -> void:
@@ -42,7 +44,7 @@ func _setting_projectile(angle: float, iterator: int) -> void:
 	var active_projectile_pivot := ObjectPool.request_projectile_from_pool(projectile_lifetime)
 	var active_projectile = active_projectile_pivot.mesh_instance_3d
 	active_projectile.rotation_degrees = Vector3(cos(angle + (projectile_dir_change_step * iterator)), sin(angle + (projectile_dir_change_step * iterator)), 0).normalized()
-	active_projectile.position = position
+	active_projectile.position = self.global_position
 	active_projectile_pivot.speed = speed
 
 func _spawn_timer_timeout() -> void:

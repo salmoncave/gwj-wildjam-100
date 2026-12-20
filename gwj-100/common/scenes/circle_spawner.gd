@@ -27,7 +27,6 @@ func _ready() -> void:
 func _arrange_in_circle(num_elements: int, radius: float, _center = Vector3.ZERO) -> Array[Vector3]:
 	var output: Array[Vector3] = []
 	var offset: float = 2.0 * PI / abs(num_elements) # could verify that n is non-zero and
-	#offset = wrapf(offset + rotation.y, 0.0, TAU)
 	for i in range(num_elements):
 		var pos = Vector2(
 			radius * cos(i * offset), 
