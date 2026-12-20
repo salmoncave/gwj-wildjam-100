@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c2o8sjkex8e0s"
+path="res://.godot/imported/Heavy Electronic Edge Main.wav-0439e53c2d9686bbf5f1be5088db69ec.sample"
+
+[deps]
+
+source_file="res://assets/audio/music/Heavy Electronic Edge Main.wav"
+dest_files=["res://.godot/imported/Heavy Electronic Edge Main.wav-0439e53c2d9686bbf5f1be5088db69ec.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-305000
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfkliyrxcmuuw"
+path="res://.godot/imported/Update Flashlight C.wav-8110e4a0dc45e43c029a2e4c5c46c374.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Update Flashlight C.wav"
+dest_files=["res://.godot/imported/Update Flashlight C.wav-8110e4a0dc45e43c029a2e4c5c46c374.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

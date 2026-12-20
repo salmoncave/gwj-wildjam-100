@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://c74up3tr88dbe" path="res://common/scenes/projectile.tscn" id="1_rhfx6"]
 [ext_resource type="Script" uid="uid://dtnfbudcuc2kj" path="res://player/player_projectile.gd" id="2_6np06"]
+[ext_resource type="AudioStream" uid="uid://b6snofbin1lm3" path="res://assets/audio/sfx/Beefy Hit Object A.wav" id="3_xuc7e"]
 
 [node name="Projectile" unique_id=1473027682 instance=ExtResource("1_rhfx6")]
 script = ExtResource("2_6np06")
+sfx_hit = Array[AudioStream]([ExtResource("3_xuc7e")])
 
 [node name="Area3D" parent="MeshInstance3D" parent_id_path=PackedInt32Array(1522552893) index="1" unique_id=1163647274]
 collision_layer = 256

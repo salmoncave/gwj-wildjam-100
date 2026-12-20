@@ -25,7 +25,7 @@ func _ready() -> void:
 		_on_level_resumed
 	)
 	SignalBus.level_ended.connect(
-		func(_did_win: bool): _return_all_projectiles_to_pool()
+		_on_level_ended
 	)
 
 func _physics_process(_delta: float) -> void:
@@ -75,15 +75,13 @@ func _enable_projectile(projectile: PlanetProjectile, _lifetime_seconds: float =
 
 func _return_projectile_to_pool(projectile: PlanetProjectile) -> void:
 	if _active_pool.has(projectile):
-		#var tween := create_tween()
-		#tween.tween_property(projectile.mesh_instance_3d, "scale", Vector3(0.05, 0.05, 0.05), 0.25)
-		#await tween.finished
 		_reset_projectile(projectile)
 		_active_pool.erase(projectile)
 		_pool.append(projectile)
 
 func _return_all_projectiles_to_pool() -> void:
-	for projectile in _active_pool:
+	var _active_pool_dupe: Array[PlanetProjectile] = _active_pool.duplicate()
+	for projectile in _active_pool_dupe:
 		projectile.projectile_timed_out_or_collided.emit(projectile)
 		_return_projectile_to_pool(projectile)
 
@@ -117,11 +115,22 @@ func _toggle_process_mode(node: Node, toggle: bool) -> void:
 func _on_signal_bus_stagger_taken() -> void:
 	_return_all_projectiles_to_pool()
 
+func _on_level_ended(_did_win: bool) -> void:
+	for projectile in _active_pool:
+		_toggle_process_mode.call_deferred(projectile, false)
+	
+	_return_all_projectiles_to_pool()
+
 func _on_level_paused() -> void:
 	for projectile in _active_pool:
 		projectile.pre_pause_speed = projectile.speed
-		projectile.speed = 0
+		_toggle_process_mode.call_deferred(projectile, false)
 
 func _on_level_resumed() -> void:
 	for projectile in _active_pool:
 		projectile.speed = projectile.pre_pause_speed
+		_toggle_process_mode.call_deferred(projectile, true)
+
+#func _clear_pool() -> void:
+	#for child in get_children():
+		#queue_free()

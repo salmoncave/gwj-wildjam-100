@@ -60,6 +60,9 @@ func _ready() -> void:
 	SignalBus.level_resumed.connect(
 		func(): enabled = true
 	)
+	SignalBus.level_ended.connect(
+		func(_did_win: bool): enabled = false
+	)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_pressed() and first_time_load:

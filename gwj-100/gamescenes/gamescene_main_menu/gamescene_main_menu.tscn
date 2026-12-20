@@ -5,3 +5,11 @@
 [node name="GameSceneMainMenu" type="Node" unique_id=784028767]
 script = ExtResource("1_hp7m8")
 metadata/_custom_type_script = "uid://ll1q27wkrjml"
+
+[node name="Control" type="Control" parent="." unique_id=1013016914]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

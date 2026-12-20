@@ -13,9 +13,9 @@ signal max_health_changed(new_max_health: int)
 #endregion
 
 @export_group("Noise")
-@export var noise_speed_shake: float = 30.0
-@export var noise_shake_strength: float = 60.0
-@export var shake_decay_rate: float = 5.0
+@export var noise_speed_shake: float = 2.0
+@export var noise_shake_strength: float = 2.0
+@export var shake_decay_rate: float = 20.0
 
 var active_weakspot: WeakspotArea = null
 var stagger_active: bool = false
@@ -73,12 +73,20 @@ var _stagger_max_health: int = 100:
 func _ready() -> void:
 	_spawn_weakpoint()
 	_setup_noise()
+	SignalBus.level_ended.connect(
+		func(_did_win): attack_pattern_animation_player.stop()
+	)
 
 func _process(delta: float) -> void:
 	shake_strength = lerp(shake_strength, 0.0, shake_decay_rate * delta)
 	
 	var offset := _get_noise_offset(delta)
 	planet_mesh.position = offset
+
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("debug_00"):
+		_planet_destroyed()
+	
 
 func perform_screen_shakes(num_times: int, delay_seconds: float) -> void:
 	for i in range(num_times):

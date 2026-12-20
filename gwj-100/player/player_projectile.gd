@@ -4,8 +4,9 @@ const STAGGER_DAMAGE_NORMAL: int = 2
 const STAGGER_DAMAGE_WEAKSPOT: int = 25
 
 var weakspot_hit: bool = false
-
 var target: Planet
+
+@export var sfx_hit: Array[AudioStream]
 
 func _physics_process(delta: float) -> void:
 	if target:
@@ -29,5 +30,5 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		var collision_position = self.global_position
 		#print(collision_position)
 		planet.take_damage(damage, STAGGER_DAMAGE_NORMAL, collision_position)
-		
+		AudioManager.spawn_sound_emitter(sfx_hit.pick_random(), self.global_position, 2.0, 0.90, 1.20)
 		queue_free()

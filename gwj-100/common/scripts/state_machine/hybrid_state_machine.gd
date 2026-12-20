@@ -42,7 +42,9 @@ func enter_state(state: States) -> void:
 		ls.planet_selected.connect(
 			_force_load_game_scene_fight
 		)
-	
+	AudioManager.set_new_music_track(
+		game_scene.scene_music
+	)
 	current_game_scene = game_scene
 	current_state = state
 	game_scene.enter()

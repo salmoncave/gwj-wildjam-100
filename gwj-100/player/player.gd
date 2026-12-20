@@ -28,6 +28,14 @@ const ATTACK_MOVE_SPEED_MULTIPLIER: float = 0.50
 @export_group("Ref")
 @export var player_pivot: PlayerPivot
 
+@export_group("SFX")
+@export var sfx_planet_shake: AudioStream
+@export var sfx_hit_planet: AudioStream
+@export var sfx_dash: AudioStream
+@export var sfx_took_damage: AudioStream
+@export var sfx_died: AudioStream
+@export var sfx_punch: AudioStream
+
 var taking_stagger: bool = false
 
 var planet: Planet
@@ -148,6 +156,7 @@ func hit_player() -> void:
 
 #region damage methods
 func _take_damage() -> void:
+	AudioManager.spawn_sound_emitter(sfx_took_damage, null, -6.0)
 	current_health -= 1
 	
 	if current_health <= 0:
@@ -291,6 +300,8 @@ func _take_stagger() -> void:
 
 func _perform_stagger_hit() -> void:
 	planet.take_percentage_health_damage(0.08)
+	AudioManager.spawn_sound_emitter(sfx_hit_planet, self.global_position, -10.0)
+	AudioManager.spawn_sound_emitter(sfx_planet_shake, Vector3.ZERO)
 	
 
 #region dash methods
@@ -303,6 +314,7 @@ func _start_dash() -> void:
 		_dash()
 
 func _dash() -> void:
+	AudioManager.spawn_sound_emitter(sfx_dash, null, -12.0, 1.1, 1.2)
 	fight_gui.tween_temporary_speed_lines(0.15)
 	_speed_rotation_degrees = dash_speed_rotation
 	move_speed = dash_speed_move
@@ -364,6 +376,7 @@ func _spawn_projectile() -> Projectile:
 #endregion
 
 func _died():
+	AudioManager.spawn_sound_emitter(sfx_died, null, -5.0)
 	player_mesh.visible = false
 	boxing_glove_l.visible = false
 	boxing_glove_r.visible = false
@@ -372,10 +385,12 @@ func _died():
 	SignalBus.level_ended.emit(false)
 
 func _level_active() -> void:
+	dash_cooldown_timer.paused = false
 	is_level_active = true
 	collision_shape_3d.disabled = false
 
 func _level_inactive(_did_win: bool) -> void:
+	dash_cooldown_timer.paused = true
 	is_level_active = false
 	collision_shape_3d.disabled = true
 
