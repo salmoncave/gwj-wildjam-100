@@ -6,7 +6,9 @@
 [resource]
 script = ExtResource("2_g7gav")
 planet_name = "EARTH"
+planet_health = 300
 num_sections = 8
 planet_packed_scene = ExtResource("1_tm5o4")
 planet_id = 5
+player_custom_spawn_rot_y = 45.0
 metadata/_custom_type_script = "uid://lrju7e6jclh3"
