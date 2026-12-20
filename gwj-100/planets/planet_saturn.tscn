@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_spawners/pringle_projectile_spawner.tscn" id="6_7aq57"]
 [ext_resource type="PackedScene" uid="uid://bp5oi42ydrmsf" path="res://planets/projectiles/projectile_spawners/pattern_template_spawner.tscn" id="7_2f8ev"]
 [ext_resource type="Curve" uid="uid://q6jrub6r64i7" path="res://common/resources/projectile_pattern_curves/positive_vertical_barrier.tres" id="8_2f8ev"]
+[ext_resource type="Curve" uid="uid://c5mimjtjm0n5g" path="res://common/resources/projectile_pattern_curves/straight_vertical_barrier.tres" id="8_e245d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vg43b"]
 shading_mode = 0
@@ -118,8 +119,8 @@ spawn_radius_meters = 100.0
 [node name="PringleProjectileSpawner" parent="CircleSpawnerHigh" index="0" unique_id=1639172507 instance=ExtResource("6_7aq57")]
 theta = 3.142
 projectile_dir_change = 0.0
-projectile_dir_change_step = 0.785
-projectile_count = 5
+projectile_dir_change_step = 0.523
+projectile_count = 7
 projectile_lifetime = 9.0
 interval_seconds = 0.5
 
@@ -131,15 +132,15 @@ spawn_radius_meters = 100.0
 
 [node name="PringleProjectileSpawner" parent="CircleSpawnerLow" index="0" unique_id=1024838740 instance=ExtResource("6_7aq57")]
 projectile_dir_change = 0.0
-projectile_dir_change_step = 0.785
-projectile_count = 5
+projectile_dir_change_step = 0.523
+projectile_count = 7
 projectile_lifetime = 9.0
 interval_seconds = 0.5
 
 [node name="PatternTemplateSpawner" parent="." index="11" unique_id=613833017 instance=ExtResource("7_2f8ev")]
 speed = 2000.0
 projectile_lifetime_seconds = 10.0
-pattern_curve = ExtResource("8_2f8ev")
+pattern_curve = ExtResource("8_e245d")
 interval_seconds = 5.0
 
 [node name="PatternTemplateSpawner2" parent="." index="12" unique_id=1523007161 instance=ExtResource("7_2f8ev")]
