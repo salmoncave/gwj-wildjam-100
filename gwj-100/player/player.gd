@@ -57,7 +57,8 @@ var max_health: int = 5:
 		max_health = value
 		max_health_changed.emit(value)
 
-var invulnerable: bool = false
+var dash_invulnerable: bool = false
+var hit_invulnerable: bool = false
 
 var can_shoot: bool = true
 var is_punching: bool = false
@@ -123,7 +124,7 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	if Input.is_action_just_pressed("dash"):
-		_start_dash()
+		collision_shape_3d.disabled = true
 	
 	var input_ud := Input.get_axis("down", "up")
 	position.y = clampf(position.y + (input_ud * move_speed * delta), -y_clamp_ud_meters, y_clamp_ud_meters)
@@ -149,7 +150,7 @@ func load_player_movement() -> void:
 	dash_speed_move = default_speed_move * move_speed_dash_multiplier
 
 func hit_player() -> void:
-	if invulnerable:
+	if dash_invulnerable or hit_invulnerable:
 		return
 	
 	_take_damage()
@@ -162,10 +163,10 @@ func _take_damage() -> void:
 	if current_health <= 0:
 		return
 	
-	invulnerable = true
+	hit_invulnerable = true
 	await _tween_hitflash().finished
 	await _tween_invulnerability_flash(0.33, 3).finished
-	invulnerable = false
+	hit_invulnerable = false
 
 func _tween_hitflash() -> Tween:
 	return _tween_flash(HITFLASH_TINT_COLOR, 0.25)
@@ -309,7 +310,7 @@ func _start_dash() -> void:
 	if can_dash and not is_punching:
 		fight_gui.toggle_grey_out_dash_indicator(true)
 		can_dash = false
-		invulnerable = true
+		dash_invulnerable = true
 		collision_shape_3d.disabled = true
 		_dash()
 
@@ -329,7 +330,7 @@ func _on_dash_cooldown_timer_timeout() -> void:
 func _on_dash_timer_timeout() -> void:
 	_speed_rotation_degrees = default_speed_rotation
 	move_speed = default_speed_move
-	invulnerable = false
+	dash_invulnerable = false
 	collision_shape_3d.disabled = false
 	_tween_invulnerability_flash(0.1, 0)
 	fight_gui.tween_temporary_speed_lines(0.15, false)
