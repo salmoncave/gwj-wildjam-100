@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b3s2nm1hvmkyy" path="res://common/scenes/circle_spawner.gd" id="5_teqlg"]
 [ext_resource type="PackedScene" uid="uid://6du2knj12su0" path="res://planets/projectiles/projectile_spawners/projectile_vert_spawner.tscn" id="6_txdr4"]
 [ext_resource type="PackedScene" uid="uid://cv666h5dt7fnm" path="res://planets/planet_static_ring.tscn" id="6_uw2ru"]
+[ext_resource type="PackedScene" uid="uid://uo71wkqhaokd" path="res://planets/projectiles/projectile_spawners/pringle_projectile_spawner.tscn" id="7_txdr4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yn1cb"]
 shading_mode = 0
@@ -22,7 +23,7 @@ height = 100.0
 radius = 50.0
 
 [sub_resource type="Animation" id="Animation_otru5"]
-length = 60.0
+length = 20.0
 loop_mode = 1
 tracks/0/type = "method"
 tracks/0/imported = false
@@ -31,7 +32,7 @@ tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 15, 30, 45, 60),
+"times": PackedFloat32Array(0, 5, 10, 15.000001, 20),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "values": [{
 "args": [],
@@ -57,7 +58,7 @@ tracks/1/path = NodePath("PlanetStaticRing:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 60),
+"times": PackedFloat32Array(0, 20),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 6.28144, 0)]
@@ -69,10 +70,33 @@ tracks/2/path = NodePath("PlanetStaticRing:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 7.5, 15, 22.5, 30, 37.5, 45, 52.5, 60),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 5, 10, 15, 20),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 40, 0), Vector3(0, 0, 0), Vector3(0, -40, 0), Vector3(0, 0, 0), Vector3(0, 40, 0), Vector3(0, 0, 0), Vector3(0, -40, 0), Vector3(0, 0, 0), Vector3(0, 40, 0)]
+"values": [Vector3(0, 40, 0), Vector3(0, 0, 0), Vector3(0, -40, 0), Vector3(0, 0, 0), Vector3(0, 40, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5, 10, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [true],
+"method": &"toggle_pringle_spawner"
+}, {
+"args": [false],
+"method": &"toggle_pringle_spawner"
+}, {
+"args": [true],
+"method": &"toggle_pringle_spawner"
+}, {
+"args": [false],
+"method": &"toggle_pringle_spawner"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_uw2ru"]
@@ -94,12 +118,12 @@ mesh = SubResource("SphereMesh_otru5")
 shape = SubResource("SphereShape3D_w6v7b")
 
 [node name="AttackPatternAnimationPlayer" parent="." index="6" unique_id=56395807]
-callback_mode_process = 0
 libraries/uranus_attacks = SubResource("AnimationLibrary_teqlg")
 
 [node name="PlanetStaticRing" parent="." index="7" unique_id=816982225 instance=ExtResource("6_uw2ru")]
 unique_name_in_owner = true
-num_projectiles = 50
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 40, 0)
+num_projectiles = 180
 ring_radius = 100.0
 
 [node name="CircleSpawner" type="Node3D" parent="PlanetStaticRing" index="1" unique_id=1764714988 node_paths=PackedStringArray("duplicated_scenes")]
@@ -112,13 +136,29 @@ metadata/_custom_type_script = "uid://b3s2nm1hvmkyy"
 
 [node name="ProjectileVertSpawner" parent="PlanetStaticRing/CircleSpawner" index="0" unique_id=299416982 instance=ExtResource("6_txdr4")]
 speed_meters = 50.0
-interval_seconds = 0.25
+interval_seconds = 0.1
 projectile_lifetime = 20.0
 
 [node name="ProjectileVertSpawner2" parent="PlanetStaticRing/CircleSpawner" index="1" unique_id=1956338498 instance=ExtResource("6_txdr4")]
 spawn_type = 1
 speed_meters = 50.0
-interval_seconds = 0.25
+interval_seconds = 0.1
 projectile_lifetime = 20.0
 
+[node name="CircleSpawner2" type="Node3D" parent="PlanetStaticRing" index="2" unique_id=1784122882 node_paths=PackedStringArray("duplicated_scenes")]
+script = ExtResource("5_teqlg")
+duplicated_scenes = [NodePath("PringleProjectileSpawner")]
+num_scene_spawned = 8
+spawn_radius_meters = 100.0
+metadata/_custom_type_script = "uid://b3s2nm1hvmkyy"
+
+[node name="PringleProjectileSpawner" parent="PlanetStaticRing/CircleSpawner2" index="0" unique_id=1639172507 instance=ExtResource("7_txdr4")]
+unique_name_in_owner = true
+projectile_dir_change_step = 1.0
+projectile_count = 1
+speed = 300.0
+projectile_lifetime = 4.0
+interval_seconds = 0.2
+
 [connection signal="added_scene" from="PlanetStaticRing/CircleSpawner" to="." method="_on_circle_spawner_added_scene"]
+[connection signal="added_scene" from="PlanetStaticRing/CircleSpawner2" to="." method="_on_circle_spawner_2_added_scene"]

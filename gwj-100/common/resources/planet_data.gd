@@ -18,6 +18,7 @@ class_name PlanetData extends Resource
 
 ##ALL PLAYER VALUES EARTH RELATIVE (50m) Radius
 @export_group("Player", "player_")
+@export_range(0.0, 360.0, 1.0) var player_custom_spawn_rot_y: float = 0.0
 @export var player_projectile_speed: float = 100.0
 @export var player_pivot_dist_meters: float = 50.0
 @export var player_move_speed_meters: float = 20.0

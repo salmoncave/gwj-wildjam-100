@@ -42,6 +42,43 @@ _data = {
 &"neptune_pattern": SubResource("Animation_myw1c")
 }
 
+[sub_resource type="Animation" id="Animation_4dar4"]
+resource_name = "AnimPlayer2"
+length = 45.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RotRoot2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.28144, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lut71"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RotRoot2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lut71"]
+_data = {
+&"AnimPlayer2": SubResource("Animation_4dar4"),
+&"RESET": SubResource("Animation_lut71")
+}
+
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_125al")]
 script = ExtResource("2_0n73v")
 
@@ -52,7 +89,11 @@ mesh = SubResource("SphereMesh_ybvt7")
 libraries/neptune_pattern = SubResource("AnimationLibrary_4dar4")
 speed_scale = 2.0
 
-[node name="RotRoot" type="Node3D" parent="." index="7" unique_id=518730088]
+[node name="AnimPlayer2" type="AnimationPlayer" parent="." index="7" unique_id=2142096667]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_lut71")
+
+[node name="RotRoot" type="Node3D" parent="." index="8" unique_id=518730088]
 
 [node name="CircleSpawner2" type="Node3D" parent="RotRoot" index="0" unique_id=460083743 node_paths=PackedStringArray("duplicated_scenes")]
 unique_name_in_owner = true
@@ -92,7 +133,24 @@ speed_meters = 50.0
 interval_seconds = 0.1
 projectile_lifetime = 20.0
 
-[node name="Control" type="Control" parent="." index="8" unique_id=1663732711]
+[node name="RotRoot2" type="Node3D" parent="." index="9" unique_id=677689093]
+
+[node name="ProjectileVertSpawner" parent="RotRoot2" index="0" unique_id=1903531970 instance=ExtResource("5_7vtst")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, 0)
+speed_meters = 50.0
+interval_seconds = 0.1
+projectile_lifetime = 20.0
+
+[node name="ProjectileVertSpawner2" parent="RotRoot2" index="1" unique_id=1007374463 instance=ExtResource("5_7vtst")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, 0)
+spawn_type = 1
+speed_meters = 50.0
+interval_seconds = 0.1
+projectile_lifetime = 20.0
+
+[node name="Control" type="Control" parent="." index="10" unique_id=1663732711]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

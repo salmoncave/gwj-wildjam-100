@@ -5,7 +5,15 @@ var _vert_spawners: Array[ProjectileVertSpawner]
 @onready var circle_spawner: CircleSpawner = %CircleSpawner
 @onready var circle_spawner_2: CircleSpawner = %CircleSpawner2
 
+@onready var projectile_vert_spawner: ProjectileVertSpawner = %ProjectileVertSpawner
+@onready var projectile_vert_spawner_2: ProjectileVertSpawner = %ProjectileVertSpawner2
+@onready var anim_player_2: AnimationPlayer = %AnimPlayer2
+
 func _on_signal_bus_level_started() -> void:
+	projectile_vert_spawner.enabled = true
+	projectile_vert_spawner_2.enabled = true
+	anim_player_2.play("AnimPlayer2")
+	
 	start_vert_spawners()
 	circle_spawner.rotation_degrees.y -= 30.0
 	circle_spawner_2.rotation_degrees.y -= 33.0
