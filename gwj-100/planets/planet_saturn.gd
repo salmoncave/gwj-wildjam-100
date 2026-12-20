@@ -3,7 +3,6 @@ class_name Saturn extends Planet
 
 @onready var planet_static_ring: PlanetStaticRing = $PlanetStaticRing
 @onready var planet_static_ring_2: PlanetStaticRing = $PlanetStaticRing2
-#@onready var pringle_projectile_spawner: PringleProjectileSpawner = $CircleSpawner/PringleProjectileSpawner
 @onready var pattern_template_spawner: PatternTemplateSpawner = $PatternTemplateSpawner
 @onready var pattern_template_spawner_2: PatternTemplateSpawner = $PatternTemplateSpawner2
 
@@ -21,4 +20,4 @@ func _on_circle_spawner_added_scene(scene: Node3D) -> void:
 	
 func start_pringle_spawners() -> void:
 	for spawner in pringle_spawner_array:
-		spawner.enabled = true
+		spawner.start_spawning()
