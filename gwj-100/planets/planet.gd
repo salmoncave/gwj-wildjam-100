@@ -84,9 +84,9 @@ func _process(delta: float) -> void:
 	planet_mesh.position = offset
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("debug_00"):
-		_planet_destroyed()
-	
+	#if Input.is_action_just_pressed("debug_00"):
+		#_planet_destroyed()
+	pass
 
 func perform_screen_shakes(num_times: int, delay_seconds: float) -> void:
 	for i in range(num_times):

@@ -1,5 +1,21 @@
 [gd_scene format=3 uid="uid://b3mm6guvsxgu4"]
 
 [ext_resource type="PackedScene" uid="uid://djrhh2xl030l4" path="res://planets/planet_base.tscn" id="1_125al"]
+[ext_resource type="Script" uid="uid://yaltolirwo1r" path="res://planets/planet_neptune.gd" id="2_0n73v"]
+[ext_resource type="Texture2D" uid="uid://c72fv680bairw" path="res://assets/textures/planet/neptune_texture.jpg" id="3_c8fa5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wy0rt"]
+shading_mode = 0
+albedo_texture = ExtResource("3_c8fa5")
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ybvt7"]
+material = SubResource("StandardMaterial3D_wy0rt")
+radius = 50.0
+height = 100.0
 
 [node name="PlanetBase" unique_id=146446565 instance=ExtResource("1_125al")]
+script = ExtResource("2_0n73v")
+
+[node name="PlanetMesh" parent="." index="0" unique_id=734624253]
+mesh = SubResource("SphereMesh_ybvt7")
