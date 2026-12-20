@@ -3,7 +3,7 @@ render_mode unshaded;
 
 global uniform vec3 camera_pos;
 
-uniform float far_distance;
+global uniform float far_distance;
 
 varying vec3 world_vertex;
 

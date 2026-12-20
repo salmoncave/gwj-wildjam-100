@@ -69,7 +69,10 @@ func _ready() -> void:
 		func(): enabled = true
 	)
 	SignalBus.level_ended.connect(
-		func(_did_win: bool): enabled = false
+		func(_did_win: bool): 
+			enabled = false
+			$VisRoot/MarginContainer3/TextureRect.visible = false
+			$VisRoot/MarginContainer3/TextureRect2.visible = false
 	)
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -46,6 +46,7 @@ func _spawn_planet(load_planet_data: PlanetData) -> Planet:
 	_set_player_parameters(load_planet_data)
 	player.load_player_movement()
 	player_pivot.rotation_degrees.y = load_planet_data.player_custom_spawn_rot_y
+	
 	spawned_planet.stagger_reached.connect(
 		player._on_planet_stagger_reached
 	)
@@ -64,6 +65,9 @@ func _spawn_planet(load_planet_data: PlanetData) -> Planet:
 	SignalBus.level_resumed.connect(
 		spawned_planet.attack_pattern_animation_player.play
 	)
+	
+	RenderingServer.global_shader_parameter_set("far_distance", player_pivot.pivot_dist_meters * 2.25)
+	
 	return spawned_planet
 
 func _set_player_parameters(pd: PlanetData) -> void:

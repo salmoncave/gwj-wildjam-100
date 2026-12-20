@@ -4,7 +4,7 @@ class_name PringleProjectileSpawner extends Spawner
 @export_range(0.0, TAU) var theta: float = 0.0
 @export_range(0.0, TAU) var projectile_dir_change: float = 0.0
 @export_range(0.0, TAU) var projectile_dir_change_step: float = 0.0
-@export	var projectile_count: int = 30
+@export var projectile_count: int = 30
 @export var speed: float
 @export var projectile_lifetime: float = 10.0
 @export var interval_seconds: float = 1.0
@@ -13,8 +13,6 @@ class_name PringleProjectileSpawner extends Spawner
 
 var offset: float = 0.0
 
-
-
 func _ready() -> void:
 	super()
 	enabled = false
@@ -22,7 +20,6 @@ func _ready() -> void:
 func start_spawning() -> void:
 	if enabled:
 		return
-	#print("a")
 	spawn_timer.start(interval_seconds)
 
 func stop_spawning() -> void:

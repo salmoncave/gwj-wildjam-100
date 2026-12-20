@@ -39,6 +39,9 @@ shading_mode = 0
 albedo_texture = ExtResource("4_l2rik")
 texture_filter = 0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uyl4e"]
+albedo_color = Color(1, 0, 0, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kxm64"]
 render_priority = 0
 shader = ExtResource("13_kxm64")
@@ -156,11 +159,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_y31oe")
 transform = Transform3D(4.3711385e-08, -0.99999994, -8.742277e-08, -0.99999994, -4.3711385e-08, 0, -3.8213705e-15, 8.742277e-08, -0.9999999, 1.443619, -0.4141817, 1)
 mesh = ExtResource("8_jruy3")
 skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_uyl4e")
 
 [node name="BoxingGloveR" type="MeshInstance3D" parent="Node3D/MeshInstance3D2" unique_id=2048761657]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -1.6781044, -0.4141817, 1)
 mesh = ExtResource("9_jtb8t")
 skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_uyl4e")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Node3D/MeshInstance3D2" unique_id=527402084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13700593, 0, 0.47475773)

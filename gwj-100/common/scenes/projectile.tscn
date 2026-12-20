@@ -6,7 +6,6 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1y3nd"]
 render_priority = 0
 shader = ExtResource("2_3r6eb")
-shader_parameter/far_distance = 225.0
 shader_parameter/close_color = Color(1, 0, 0, 1)
 shader_parameter/far_color = Color(0, 1, 1, 1)
 
@@ -29,7 +28,6 @@ _surfaces = [{
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3r6eb"]
 render_priority = 0
 shader = ExtResource("2_3r6eb")
-shader_parameter/far_distance = 75.0
 shader_parameter/close_color = Color(1, 1, 1, 1)
 shader_parameter/far_color = Color(1, 1, 1, 1)
 

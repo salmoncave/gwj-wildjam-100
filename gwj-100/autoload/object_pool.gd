@@ -27,6 +27,9 @@ func _ready() -> void:
 	SignalBus.level_ended.connect(
 		_on_level_ended
 	)
+	SignalBus.level_started.connect(
+		_return_all_projectiles_to_pool
+	)
 	SignalBus.level_quit.connect(
 		_return_all_projectiles_to_pool
 	)

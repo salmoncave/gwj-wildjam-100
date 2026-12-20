@@ -5,8 +5,8 @@
 [node name="PringleProjectileSpawner" type="Node3D" unique_id=1639172507]
 script = ExtResource("1_4wd8s")
 projectile_dir_change = 1.0
-projectile_count = 4
 projectile_dir_change_step = 90.0
+projectile_count = 4
 speed = 250.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1334568474]

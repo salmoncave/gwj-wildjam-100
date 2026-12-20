@@ -27,6 +27,7 @@ func stop_spawning() -> void:
 func pause_spawning() -> void:
 	was_enabled_before_pause = enabled
 	enabled = false
+	#print(was_enabled_before_pause)
 
 func resume_spawning() -> void:
 	if was_enabled_before_pause:

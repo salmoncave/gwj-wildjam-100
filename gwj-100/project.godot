@@ -118,3 +118,7 @@ camera_pos={
 "type": "vec3",
 "value": Vector3(0, 0, 0)
 }
+far_distance={
+"type": "float",
+"value": 0.0
+}
