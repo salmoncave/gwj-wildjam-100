@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://be2diac1l2q51" path="res://assets/textures/paper_background_texture.jpg" id="2_tmxhl"]
 [ext_resource type="AudioStream" uid="uid://d2tjv3s8okq41" path="res://assets/audio/sfx/Update Chime C.wav" id="3_e8u33"]
 [ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="3_w2ho7"]
+[ext_resource type="AudioStream" uid="uid://dmigd2inck55t" path="res://assets/audio/music/PDT Track 1.mp3" id="4_e8u33"]
 [ext_resource type="PackedScene" uid="uid://cm1n3b2lmyyq" path="res://gamescenes/gamescene_level_select/level_select_button.tscn" id="5_6dd01"]
 [ext_resource type="Resource" uid="uid://e463y82xhv2c" path="res://common/resources/planet_data/uranus.tres" id="6_qk8qi"]
 [ext_resource type="Resource" uid="uid://ca00vq5rapmnb" path="res://common/resources/planet_data/earth.tres" id="6_swe1m"]
@@ -18,6 +19,7 @@
 script = ExtResource("1_1vj7r")
 sfx_button_hover = ExtResource("2_qk8qi")
 sfx_button_click = ExtResource("3_e8u33")
+scene_music = ExtResource("4_e8u33")
 metadata/_custom_type_script = "uid://ll1q27wkrjml"
 
 [node name="Control" type="Control" parent="." unique_id=1288557562]

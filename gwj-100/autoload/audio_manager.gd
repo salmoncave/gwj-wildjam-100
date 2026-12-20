@@ -165,6 +165,8 @@ func set_new_ambient_track(new_ambient_stream: AudioStream) -> void:
 ##Starts a new music track in the background using [method _fade_out_and_in_stream_player][br]
 ##Will just fade in if there was no previous music stream
 func set_new_music_track(new_music_stream: AudioStream) -> void:
+	if new_music_stream == _music_stream_player.stream:
+		return
 	_fade_out_and_in_stream_player(_music_stream_player, new_music_stream)
 	#print(_music_stream_player.volume_db)
 
