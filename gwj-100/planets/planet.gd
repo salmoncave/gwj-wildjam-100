@@ -85,8 +85,8 @@ func _process(delta: float) -> void:
 	planet_mesh.position = offset
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("debug_01"):
-		_planet_destroyed()
+	#if Input.is_action_just_pressed("debug_01"):
+		#_planet_destroyed()
 	pass
 
 func perform_screen_shakes(num_times: int, delay_seconds: float) -> void:
@@ -119,7 +119,10 @@ func _get_noise_offset(delta: float) -> Vector3:
 #region Health Methods
 func take_percentage_health_damage(percentage: float) -> void:
 	var percentage_health := int(percentage * _max_health)
-	take_damage(percentage_health, 0)
+	#take_damage(percentage_health, 0)
+	
+	_current_health = clampi(_current_health - percentage_health, 1, _max_health)
+	_start_shake()
 
 func take_damage(damage: int, stagger_damage: int, _collision_position: Vector3 = Vector3.ZERO) -> void:
 	_current_health -= damage

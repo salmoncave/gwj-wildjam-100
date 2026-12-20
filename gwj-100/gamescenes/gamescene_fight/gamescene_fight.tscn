@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dp3yti5omhtpu" path="res://assets/textures/deep_space_skybox.jpg" id="2_2fe6p"]
 [ext_resource type="AudioStream" uid="uid://ds0tbw2mkgyno" path="res://assets/audio/sfx/Wind Loop A.wav" id="2_kn3ie"]
 [ext_resource type="Script" uid="uid://csvb76gxec81m" path="res://player/player_pivot.gd" id="3_lb0j7"]
-[ext_resource type="AudioStream" uid="uid://c2o8sjkex8e0s" path="res://assets/audio/music/Heavy Electronic Edge Main.wav" id="4_47cuf"]
+[ext_resource type="AudioStream" uid="uid://dmigd2inck55t" path="res://assets/audio/music/PDT Track 1.mp3" id="4_47cuf"]
 [ext_resource type="PackedScene" uid="uid://b7drfti4glr07" path="res://player/player.tscn" id="5_2fe6p"]
 [ext_resource type="Script" uid="uid://dxcgpeaoavxkp" path="res://player/camera_3d.gd" id="6_g2swk"]
 [ext_resource type="Script" uid="uid://bxekli8wejspa" path="res://gamescenes/gamescene_fight/test_node.gd" id="7_8reic"]
